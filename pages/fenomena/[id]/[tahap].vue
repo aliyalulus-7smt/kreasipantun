@@ -60,10 +60,13 @@
       <p v-if="!dataSiap" class="text-center font-bold text-slate-400 py-10">Memuat jawaban tersimpan…</p>
       <template v-else>
         <StimulusTahap v-if="tahapId === 'kenali'" :tipe="konten.tipe" :data="konten.data" :fenomena-id="fenomena.id" :data-tersimpan="dataTersimpan" @selesai="tandai" />
-        <KuisTahap v-else-if="tahapId === 'eksplorasi'" :tipe="konten.tipe" :data="konten.data" :fenomena-id="fenomena.id" :data-tersimpan="dataTersimpan" />
-        <EkspresikanTahap v-else-if="tahapId === 'ekspresikan'" :tipe="konten.tipe" :data="konten.data" :fenomena-id="fenomena.id" :data-tersimpan="dataTersimpan" />
-        <TulisTahap v-else-if="tahapId === 'asah'" :tipe="konten.tipe" :data="konten.data" :fenomena-id="fenomena.id" :data-tersimpan="dataTersimpan" />
-        <ChecklistTahap v-else-if="tahapId === 'evaluasi'" :data="konten.data" :fenomena-id="fenomena.id" :data-tersimpan="dataTersimpan" :pantun-asah="pantunAsah" />
+        <!-- Tahap 2 (revisi): Eksplorasi 4 misi, Ekspresikan bercabang,
+             Asah 2 tugas, Evaluasi refleksi+rapor. Konten dari data/revisi.ts
+             (bukan lagi tipe/data baseline); Kenali tidak berubah. -->
+        <MisiEksplorasi v-else-if="tahapId === 'eksplorasi'" :fenomena-id="fenomena.id" :data-tersimpan="dataTersimpan" @selesai="tandai" />
+        <CabangEkspresikan v-else-if="tahapId === 'ekspresikan'" :fenomena-id="fenomena.id" :data-tersimpan="dataTersimpan" @selesai="tandai" />
+        <AsahDuaTugas v-else-if="tahapId === 'asah'" :fenomena-id="fenomena.id" :data-tersimpan="dataTersimpan" @selesai="tandai" />
+        <RefleksiRapor v-else-if="tahapId === 'evaluasi'" :fenomena-id="fenomena.id" :data-tersimpan="dataTersimpan" @selesai="tandai" />
       </template>
     </div>
 

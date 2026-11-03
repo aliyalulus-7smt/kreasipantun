@@ -18,6 +18,25 @@
     </p>
   </section>
 
+  <!-- Galeri Lencana (revisi Tahap 2): lencana yang didapat + karya siswa -->
+  <section class="kp-card p-5 mb-5">
+    <h2 class="font-display font-bold text-lg text-slate-700 flex items-center gap-2">🏅 Galeri Lencana</h2>
+    <p class="text-slate-500 font-semibold mt-1 text-sm">Lencana didapat bila semua jawaban Eksplorasi suatu fenomena benar tanpa satu pun kesalahan.</p>
+    <div v-if="!lencanaDidapat.length" class="text-center py-6">
+      <p class="text-4xl mb-2">🪞</p>
+      <p class="font-bold text-slate-400 text-sm">Belum ada lencana — selesaikan Eksplorasi tanpa kesalahan untuk mendapatkannya!</p>
+    </div>
+    <div v-else class="grid sm:grid-cols-2 gap-3 mt-4">
+      <article v-for="l in lencanaDidapat" :key="l.fenomenaId" class="rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 to-yellow-50 p-4 text-center">
+        <p class="text-3xl">🏅</p>
+        <p class="text-amber-500 font-extrabold tracking-widest text-sm">★ ★ ★ ★ ★</p>
+        <p class="font-display font-extrabold text-slate-800">{{ l.nama }}</p>
+        <p class="text-xs font-bold text-slate-400">{{ namaFenomena(l.fenomenaId) }} • {{ formatTgl(new Date(l.waktu).toISOString()) }}</p>
+        <p class="text-sm font-semibold text-slate-600 mt-2 leading-relaxed">{{ pesanLencana(l.fenomenaId) }}</p>
+      </article>
+    </div>
+  </section>
+
   <div v-if="loading" class="text-center py-12 text-slate-400 font-bold">Memuat...</div>
   <div v-else-if="!karya.length" class="kp-card text-center py-12 px-4">
     <p class="text-5xl mb-3">📝</p>
@@ -47,11 +66,17 @@
 
 <script setup lang="ts">
 import { FENOMENA } from '~/data/fenomena'
+import { cariLencana } from '~/data/lencana'
 
 definePageMeta({ layout: 'siswa', middleware: 'auth-bff' })
 
 const karya = ref<any[]>([])
 const loading = ref(true)
+
+// Galeri Lencana (revisi Tahap 2): dari penyimpanan perangkat.
+const { daftar } = useLencana()
+const lencanaDidapat = computed(() => daftar())
+function pesanLencana(id: string) { return cariLencana(id)?.pesan || '' }
 
 onMounted(async () => {
   try {
