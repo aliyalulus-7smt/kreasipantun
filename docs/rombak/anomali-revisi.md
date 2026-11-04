@@ -106,3 +106,29 @@ siap dikoreksi — tidak ada yang dibetulkan diam-diam.
   ada di kamus). Kata-kata ini interpretasi pelaksana, bukan dari
   dokumen — siap diganti bila user memberi daftar resmi.
 - File: `data/revisi.ts` (Asah F3 → `tambahanRima`).
+
+## 9. Pantun contoh dokumen tidak lolos cekPantunBenar (ditemukan Tahap 3)
+
+- Temuan (dites dengan `utils/validatePantun.ts` persis, bukan hitung
+  manual): 5 pantun contoh Paket Bawaan TIDAK valid menurut definisi
+  "pantun benar" aplikasi (4 baris, 8–12 suku kata, sajak a-b-a-b
+  dengan `bunyiAkhir` = gugus vokal terakhir + konsonan akhir):
+  - F2 refleksi: sajak akhir an/ang/ian/ang — "dahan" (an) vs
+    "kepedulian" (ian) dianggap beda oleh penghitung.
+  - F3 refleksi: am/i/iam/i — "kolam" (am) vs "diam" (iam) beda.
+  - F5 refleksi: an/u/ian/u — "hutan" (an) vs "impian" (ian) beda.
+  - F6 refleksi: an/ar/ian/ar — "rotan" (an) vs "kesenian" (ian) beda.
+  - F6 susun-benar: baris 4 "Semangat lestarikan semoga tak surut"
+    = 13 suku kata (juga 13 secara manual), di luar 8–12.
+  Akarnya: definisi rima dokumen ("keluarga -an") lebih longgar dari
+  definisi penghitung aplikasi (gugus vokal terakhir persis).
+- Dampak Tahap 3: Cek Pra-Terbit MEMBLOKIR terbit salinan Paket Bawaan
+  sampai 5 pantun ini diperbaiki — itu perilaku yang benar dari cek
+  tersebut, bukan bug cek. Pratinjau "Coba sebagai Siswa" tetap bisa
+  dibuka meski status masih draf.
+- Pilihan implementasi: cek diterapkan apa adanya (tidak dilonggarkan
+  khusus Paket Bawaan, karena akan menyembunyikan ketidaksesuaian
+  definisi). Perbaikan isi pantun MENUNGGU user/penulis: ganti kata
+  akhir yang bermasalah (mis. "kepedulian" → kata berakhiran -an murni)
+  atau putuskan definisi rima mana yang berlaku.
+- File: `utils/cekPraTerbit.ts` (cekPantun), `data/paketBawaan.ts`.
