@@ -39,6 +39,7 @@
       </div>
     </div>
     <p v-if="pesan" class="card !rounded-2xl bg-emerald-50 text-emerald-700 font-bold p-3 mb-4">{{ pesan }}</p>
+    <p v-if="gagal" class="card !rounded-2xl bg-rose-50 text-rose-700 font-bold p-3 mb-4">{{ gagal }}</p>
 
     <!-- ============ 1 · Info judul ============ -->
     <div class="card !rounded-3xl p-5 mb-6 space-y-3">
@@ -233,12 +234,12 @@
 </template>
 
 <script setup lang="ts">
-import { ambilJudul, simpanJudul, salinPaketBawaan, fenomenaDikerjakan } from '~/composables/useJudulGuru'
+import { ambilJudul, simpanJudul, salinPaketBawaan, fenomenaDikerjakan, pesanGalat } from '~/composables/useJudulGuru'
 import { TEMPLATE_GURU, GRUP_TEMPLATE, tplGuru, tahapBaru, fenomenaBaru } from '~/data/judulGuru'
 import type { JudulGuru } from '~/data/judulGuru'
 import { cekPraTerbit } from '~/utils/cekPraTerbit'
 
-definePageMeta({ layout: 'app', middleware: 'judul-auth' })
+definePageMeta({ layout: 'app', middleware: 'guru-susun' })
 
 const route = useRoute()
 const router = useRouter()
@@ -248,6 +249,7 @@ const fenId = ref<string | null>(null)
 const tahapId = ref<string | null>(null)
 const kelasBaru = ref('')
 const pesan = ref('')
+const gagal = ref('')
 
 const fenomenaAktif = computed(() => judul.value?.fenomena.find(f => f.id === fenId.value) || null)
 const tahapAktif = computed(() => fenomenaAktif.value?.tahap.find(t => t.id === tahapId.value) || null)
@@ -266,15 +268,36 @@ function namaTemplate(id: string) { return tplGuru(id)?.nama || id }
 function deskripsiTemplate(id: string) { return tplGuru(id)?.desc || '' }
 function layoutTemplate(id: string) { return tplGuru(id)?.layout || '—' }
 
-function simpan(pesanTampil = 'Tersimpan ✓') {
+async function simpan(pesanTampil = 'Tersimpan ✓') {
   if (!judul.value) return
-  simpanJudul(judul.value)
-  pesan.value = pesanTampil
-  setTimeout(() => { pesan.value = '' }, 3000)
+  // Ingat posisi pilihan (indeks) — id anak bisa berubah saat simpan pertama.
+  const fenLama = judul.value.fenomena.findIndex(f => f.id === fenId.value)
+  const tahapLama = fenLama >= 0 ? judul.value.fenomena[fenLama].tahap.findIndex(t => t.id === tahapId.value) : -1
+  try {
+    const baru = await simpanJudul(judul.value)
+    judul.value = baru
+    if (baru.fenomena.length) {
+      const fi = fenLama >= 0 && fenLama < baru.fenomena.length ? fenLama : 0
+      fenId.value = baru.fenomena[fi].id
+      const ti = tahapLama >= 0 && tahapLama < baru.fenomena[fi].tahap.length ? tahapLama : -1
+      tahapId.value = ti >= 0 ? baru.fenomena[fi].tahap[ti].id : null
+    } else {
+      fenId.value = null
+      tahapId.value = null
+    }
+    pesan.value = pesanTampil
+    gagal.value = ''
+  } catch (e) {
+    gagal.value = pesanGalat(e)
+    pesan.value = ''
+  }
+  setTimeout(() => { pesan.value = ''; gagal.value = '' }, 3000)
 }
-function salin() {
-  const j = salinPaketBawaan()
-  router.push(`/susun-judul/${j.id}`)
+async function salin() {
+  try {
+    const j = await salinPaketBawaan()
+    router.push(`/susun-judul/${j.id}`)
+  } catch (e) { gagal.value = pesanGalat(e) }
 }
 function tambahKelas() {
   const k = kelasBaru.value.trim()
@@ -359,8 +382,12 @@ function mulaiKosong() {
   simpan('Judul dikosongkan — mulai dari 1 fenomena kosong ✓')
 }
 
-onMounted(() => {
-  judul.value = ambilJudul(route.params.id as string)
+onMounted(async () => {
+  try {
+    judul.value = await ambilJudul(route.params.id as string)
+  } catch (e) {
+    gagal.value = pesanGalat(e)
+  }
   if (judul.value && judul.value.fenomena.length) fenId.value = judul.value.fenomena[0].id
   loading.value = false
 })

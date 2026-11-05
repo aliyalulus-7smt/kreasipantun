@@ -2,6 +2,7 @@
   <div v-if="loading" class="card p-8 text-center">Memuat pratinjau...</div>
   <div v-else-if="!judul" class="card p-8 text-center">
     <p class="font-bold">Judul tidak ditemukan.</p>
+    <p v-if="galat" class="text-rose-600 text-sm font-bold mt-2">{{ galat }}</p>
     <NuxtLink to="/susun-judul" class="btn-primary mt-4">← Kembali ke Daftar Judul</NuxtLink>
   </div>
 
@@ -81,15 +82,16 @@
 </template>
 
 <script setup lang="ts">
-import { ambilJudul, fenomenaAktif, progresJudul, tahapTerkunci, resetProgresJudul } from '~/composables/useJudulGuru'
+import { ambilJudul, fenomenaAktif, progresJudul, tahapTerkunci, resetProgresJudul, pesanGalat } from '~/composables/useJudulGuru'
 import { tplGuru } from '~/data/judulGuru'
 import type { JudulGuru } from '~/data/judulGuru'
 import type { ProgresJudul } from '~/composables/useJudulGuru'
 
-definePageMeta({ layout: 'app', middleware: 'judul-auth' })
+definePageMeta({ layout: 'app', middleware: 'guru-susun' })
 
 const route = useRoute()
 const loading = ref(true)
+const galat = ref('')
 const judul = ref<JudulGuru | null>(null)
 const prog = ref<ProgresJudul>({ selesai: {}, pernahSalah: {}, jawaban: {}, lencana: [], karya: [] })
 const fenIdx = ref(0)
@@ -150,8 +152,12 @@ function reset() {
   judulSelesai.value = false
 }
 
-onMounted(() => {
-  judul.value = ambilJudul(route.params.id as string)
+onMounted(async () => {
+  try {
+    judul.value = await ambilJudul(route.params.id as string)
+  } catch (e) {
+    galat.value = pesanGalat(e)
+  }
   muatProg()
   loading.value = false
 })

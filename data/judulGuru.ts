@@ -1,9 +1,10 @@
 /**
  * Model Judul Pembelajaran buatan guru (Tahap 3 — rombak).
  * Hierarki: Guru → Judul Pembelajaran → Fenomena → Tahap (template) → Soal.
- * Penyimpanan preview: localStorage via composables/useJudulGuru.ts
- * (pola prototipe: data di browser). Migrasi SQL ada di
- * supabase/migrasi-judul-guru.sql dan TIDAK diterapkan ke database mana pun.
+ * Penyimpanan (model A): API /api/v1/judul per akun guru (Supabase);
+ * localStorage hanya dipakai untuk progres pratinjau + impor satu kali
+ * judul lokal lama (lihat composables/useJudulGuru.ts).
+ * Migrasi SQL ada di supabase/migrasi-judul-guru.sql.
  *
  * Katalog template: dari prototipe-dashboard-guru-kreasi-pantun.html
  * (17 template; brief menyebut 16 — file prototipe memuat 17 karena
@@ -38,7 +39,7 @@ export interface FenomenaGuru {
   ilustrasi: string
   warna: string
   ikon: string
-  lencana: { nama: string; pesan: string }
+  lencana: { nama: string; pesan: string; gambar_url?: string }
   tahap: TahapGuru[]
   arsip?: boolean
 }
@@ -53,6 +54,7 @@ export interface JudulGuru {
   mode: 'wajib' | 'bebas'
   status: 'draf' | 'terbit' | 'arsip'
   kelas: string[]
+  suplemen?: string
   fenomena: FenomenaGuru[]
   dibuat: number
   diubah: number

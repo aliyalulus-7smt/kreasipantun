@@ -4,8 +4,8 @@
     <InstallBanner />
     <div class="flex-1 flex items-center justify-center px-4 py-10">
     <!-- Shell generik Ruang Guru: layout, judul, penjelasan, dan tombol di sini
-         sengaja dibuat netral — tahap berikut cukup menukar BLOK AKSES di bawah
-         dengan formulir login akun guru, tanpa mengubah shell ini. -->
+         sengaja dibuat netral — BLOK AKSES di bawah adalah formulir login
+         akun guru (model A: akun + database). -->
     <div class="card max-w-md w-full p-6 md:p-10 text-center relative overflow-hidden">
       <div class="relative w-[72px] h-[72px] mx-auto mb-4">
         <div class="w-full h-full rounded-3xl bg-con flex items-center justify-center text-primary">
@@ -36,21 +36,31 @@
         </li>
         <li class="flex items-start gap-2 text-sm font-semibold text-slate-600">
           <span class="material-symbols-outlined text-[18px] text-sky-600 shrink-0" aria-hidden="true">save</span>
-          Judulmu tersimpan di browser ini dan bisa dilanjutkan kapan saja.
+          Judulmu tersimpan di akunmu dan bisa dibuka dari perangkat mana saja.
         </li>
       </ul>
 
-      <!-- ============ BLOK AKSES (dapat ditukar tahap berikut) ============
-           Saat ini: kode guru harian. Tahap berikut: ganti blok ini saja
-           dengan formulir login akun guru; shell di atas dan di bawah tetap. -->
-      <form @submit.prevent="masuk" class="text-left space-y-4 mt-6 pt-6 border-t border-slate-100">
+      <!-- ============ BLOK AKSES: login akun guru ============ -->
+      <div v-if="siswaLogin" class="text-left mt-6 pt-6 border-t border-slate-100">
+        <p class="text-sm font-bold text-slate-700">Akun ini adalah akun siswa.</p>
+        <p class="text-sm text-slate-500 font-semibold mt-1">Susun Judul hanya untuk akun guru. Keluar dulu, lalu masuk dengan akun guru.</p>
+        <button class="btn-secondary w-full mt-4" @click="keluar">🚪 Keluar</button>
+      </div>
+      <form v-else @submit.prevent="masuk" class="text-left space-y-4 mt-6 pt-6 border-t border-slate-100">
         <div>
-          <label class="block font-bold text-slate-700 mb-1.5">Kode Guru</label>
-          <input v-model="kode" type="password" class="w-full h-12 bg-conlow rounded-xl px-4 text-center font-display font-bold tracking-[0.3em] placeholder:text-muted focus:bg-white focus:outline-none focus:shadow-md transition" placeholder="••••••" autocomplete="off" />
-          <p class="text-xs text-slate-400 font-semibold mt-1.5">Kode hari ini = tanggal hari ini (contoh: 05112026).</p>
+          <label class="block font-bold text-slate-700 mb-1.5">Username Guru</label>
+          <input v-model="username" type="text" class="w-full h-12 bg-conlow rounded-xl px-4 font-semibold placeholder:text-muted focus:bg-white focus:outline-none focus:shadow-md transition" placeholder="Username akun gurumu" autocomplete="username" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1.5">Password</label>
+          <input v-model="password" type="password" class="w-full h-12 bg-conlow rounded-xl px-4 font-semibold placeholder:text-muted focus:bg-white focus:outline-none focus:shadow-md transition" placeholder="••••••" autocomplete="current-password" />
         </div>
         <p v-if="error" class="text-rose-500 text-sm font-bold">{{ error }}</p>
-        <button type="submit" class="btn-primary w-full !mt-6">Masuk 🔑</button>
+        <button type="submit" class="btn-primary w-full !mt-6" :disabled="memuat">{{ memuat ? 'Memeriksa…' : 'Masuk 🔑' }}</button>
+        <p class="text-sm text-slate-500 font-semibold text-center">
+          Belum punya akun guru?
+          <NuxtLink to="/masuk" class="font-bold text-primary">Daftar di halaman Masuk →</NuxtLink>
+        </p>
       </form>
       <!-- ============ Akhir BLOK AKSES ============ -->
 
@@ -63,42 +73,45 @@
 </template>
 
 <script setup lang="ts">
-// Gerbang area Susun Judul — TANPA middleware (publik), supaya tidak
-// mewarisi auth-bff dari /guru (pages/guru.vue tidak punya <NuxtPage>).
-// Lihat docs/rombak/tahap-3.md (catatan routing).
+// Gerbang area Susun Judul (model A) — TANPA middleware (publik).
+// Bila sudah login sebagai guru → langsung ke daftar judul.
+// Gerbang kode tanggal sudah DIHAPUS (diganti login akun guru).
 definePageMeta({ layout: false })
 
-const { guruAuthed, save, logout } = useSession()
-const kode = ref('')
+const { user, siap, me, login, logout } = useAuth()
+const username = ref('')
+const password = ref('')
 const error = ref('')
+const memuat = ref(false)
+const siswaLogin = computed(() => user.value?.role === 'siswa')
 
-// Sudah authed (mis. dari localStorage yang dipulihkan saat aplikasi
-// dimulai) → langsung ke daftar judul.
-onMounted(() => {
-  if (guruAuthed.value) navigateTo('/susun-judul')
+onMounted(async () => {
+  if (!siap.value) await me()
+  if (user.value?.role === 'guru') navigateTo('/susun-judul')
 })
 
-// Kode guru = tanggal hari ini (DDMMYYYY), ganti otomatis tiap hari.
-// Contoh: 3 Okt 2026 -> "03102026". Dihitung dari tanggal di perangkat.
-// Env NUXT_PUBLIC_GURU_CODE (bila diisi) tetap diterima sebagai kode cadangan.
-function kodeHariIni() {
-  const d = new Date()
-  const dd = String(d.getDate()).padStart(2, '0')
-  const mm = String(d.getMonth() + 1).padStart(2, '0')
-  return `${dd}${mm}${d.getFullYear()}`
+async function masuk() {
+  error.value = ''
+  if (!username.value.trim() || !password.value) {
+    error.value = 'Isi username dan password.'
+    return
+  }
+  memuat.value = true
+  try {
+    const u = await login(username.value.trim().toLowerCase(), password.value)
+    if (u.role === 'guru') {
+      navigateTo('/susun-judul')
+    } else {
+      error.value = 'Akun ini bukan akun guru. Masuk dengan akun guru, atau daftar dulu.'
+    }
+  } catch (e: any) {
+    error.value = e?.data?.message || e?.message || 'Gagal masuk. Coba lagi.'
+  } finally {
+    memuat.value = false
+  }
 }
 
-function masuk() {
-  const config = useRuntimeConfig()
-  const diterima = [kodeHariIni(), (config.public.guruCode as string) || ''].filter(Boolean)
-  if (diterima.includes(kode.value.trim())) {
-    // Mode saling eksklusif: login guru membersihkan sesi siswa (perangkat bersama)
-    logout()
-    guruAuthed.value = true
-    save()
-    navigateTo('/susun-judul')
-  } else {
-    error.value = 'Kode salah. Kode guru adalah tanggal hari ini (contoh: 03102026).'
-  }
+async function keluar() {
+  await logout()
 }
 </script>

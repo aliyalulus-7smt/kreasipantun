@@ -3,8 +3,10 @@
   <div class="mb-6">
     <span class="pill bg-sky-100 text-sky-700">👩‍🏫 SUSUN JUDUL</span>
     <h1 class="page-title mt-2">Judul Pembelajaran 📘</h1>
-    <p class="page-sub">Buat judul pembelajaran sendiri, isi kontennya, pratinjau sebagai siswa, lalu terbitkan ke kelasmu. Judul yang kamu buat tersimpan di browser ini.</p>
+    <p class="page-sub">Buat judul pembelajaran sendiri, isi kontennya, pratinjau sebagai siswa, lalu terbitkan ke kelasmu. Judul yang kamu buat tersimpan di akunmu dan bisa dibuka dari perangkat mana saja.</p>
   </div>
+
+  <p v-if="galat" class="card !rounded-2xl bg-rose-50 text-rose-700 font-bold p-3 mb-4">{{ galat }}</p>
 
   <!-- Alur terpandu: 5 langkah menyusun judul -->
   <ol class="card !rounded-3xl p-4 mb-6 flex flex-wrap items-center gap-x-2 gap-y-2">
@@ -42,7 +44,10 @@
     <h2 class="text-lg font-extrabold">Judulku ({{ daftar.length }})</h2>
     <p class="text-sm text-slate-500 font-semibold">Klik Edit untuk melanjutkan menyusun.</p>
   </div>
-  <div v-if="!daftar.length" class="card p-8 text-center">
+  <div v-if="memuat" class="card p-8 text-center">
+    <p class="font-bold text-slate-700">Memuat judulmu…</p>
+  </div>
+  <div v-else-if="!daftar.length" class="card p-8 text-center">
     <p class="text-4xl mb-2">📝</p>
     <p class="font-bold text-slate-700">Belum ada judul buatanmu.</p>
     <p class="text-sm text-slate-500 mt-1">Salin Paket Bawaan untuk mulai dari contoh terisi, atau buat judul baru dari kosong.</p>
@@ -77,21 +82,29 @@
 </template>
 
 <script setup lang="ts">
-import { daftarJudul, judulBaru, salinPaketBawaan, hapusJudul } from '~/composables/useJudulGuru'
+import { daftarJudul, judulBaru, salinPaketBawaan, hapusJudul, pesanGalat } from '~/composables/useJudulGuru'
 import { paketBawaan } from '~/data/paketBawaan'
 import { cekPraTerbit } from '~/utils/cekPraTerbit'
 import type { JudulGuru } from '~/data/judulGuru'
 
-definePageMeta({ layout: 'app', middleware: 'judul-auth' })
+definePageMeta({ layout: 'app', middleware: 'guru-susun' })
 
 // Alur terpandu yang ditampilkan di atas daftar (hanya label, tanpa logika).
 const LANGKAH = ['Buat judul', 'Tambah fenomena', 'Isi tahap', 'Pratinjau', 'Terbitkan']
 
 const bawaan = paketBawaan()
-const daftar = ref(daftarJudul())
+const daftar = ref<JudulGuru[]>([])
+const memuat = ref(true)
+const galat = ref('')
 const router = useRouter()
 
-function muat() { daftar.value = daftarJudul() }
+async function muat() {
+  memuat.value = true
+  galat.value = ''
+  try { daftar.value = await daftarJudul() }
+  catch (e) { galat.value = pesanGalat(e) }
+  finally { memuat.value = false }
+}
 /** Jumlah tahap pada fenomena aktif (arsip tidak dihitung). */
 function totalTahap(j: JudulGuru) {
   return j.fenomena.filter(f => !f.arsip).reduce((a, f) => a + f.tahap.length, 0)
@@ -101,18 +114,24 @@ function pra(j: JudulGuru) {
   const h = cekPraTerbit(j)
   return { siap: h.bisaTerbit, jumlah: h.error.length }
 }
-function buatBaru() {
-  const j = judulBaru()
-  router.push(`/susun-judul/${j.id}`)
+async function buatBaru() {
+  try {
+    const j = await judulBaru()
+    router.push(`/susun-judul/${j.id}`)
+  } catch (e) { galat.value = pesanGalat(e) }
 }
-function salin() {
-  const j = salinPaketBawaan()
-  router.push(`/susun-judul/${j.id}`)
+async function salin() {
+  try {
+    const j = await salinPaketBawaan()
+    router.push(`/susun-judul/${j.id}`)
+  } catch (e) { galat.value = pesanGalat(e) }
 }
-function hapus(id: string, nama: string) {
+async function hapus(id: string, nama: string) {
   if (!confirm(`Hapus judul "${nama}" beserta progres pratinjaunya?`)) return
-  hapusJudul(id)
-  muat()
+  try {
+    await hapusJudul(id)
+    await muat()
+  } catch (e) { galat.value = pesanGalat(e) }
 }
 onMounted(muat)
 </script>

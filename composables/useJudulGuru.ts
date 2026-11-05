@@ -1,19 +1,21 @@
 /**
- * Penyimpanan judul buatan guru (Tahap 3 — pratinjau lokal).
- * Pola yang sama seperti prototipe: data hanya di browser (localStorage),
- * tanpa menyentuh Supabase / tabel yang sudah ada.
- * - 'kp-judul-guru': daftar JudulGuru milik guru lokal.
- * - 'kp-judul-progres': progres pratinjau siswa per judul, dikunci
- *   per judul+fenomena+tahap (tidak bentrok dengan kunci lama fenomena:tahap).
- * Pemilik: semua judul lokal milik 'guru-lokal'; Paket Bawaan milik
- * 'sistem' dan tidak bisa diedit — hanya disalin.
+ * Judul buatan guru (model A: akun + database).
+ *
+ * - CRUD judul lewat API /api/v1/judul (per akun guru; kepemilikan dicek
+ *   server dari sesi BFF). Paket Bawaan tetap built-in (data/paketBawaan)
+ *   dan tidak pernah ditulis ke database — hanya salinannya.
+ * - Progres pratinjau siswa tetap localStorage ('kp-judul-progres'):
+ *   progres pratinjau bersifat per perangkat dan tidak ikut ke server.
+ * - Impor satu kali: bila localStorage masih menyimpan judul lokal lama
+ *   ('kp-judul-guru', mis. contoh dari sesi browser sebelum model A),
+ *   judul itu diimpor ke akun guru lewat API saat daftar pertama dimuat,
+ *   lalu dihapus dari lokal per judul yang berhasil — tidak hilang diam-diam
+ *   dan tidak terduplikasi saat login berikutnya (kunci lokal sudah bersih).
  */
 import type { JudulGuru, FenomenaGuru } from '~/data/judulGuru'
-import { uidGuru, fenomenaBaru } from '~/data/judulGuru'
 import { paketBawaan, ID_PAKET_BAWAAN } from '~/data/paketBawaan'
 
-export const PEMILIK_GURU = 'guru-lokal'
-const K_JUDUL = 'kp-judul-guru'
+const K_JUDUL_LEGASI = 'kp-judul-guru'
 const K_PROGRES = 'kp-judul-progres'
 
 export interface ProgresJudul {
@@ -37,64 +39,164 @@ function tulis(kunci: string, nilai: unknown) {
   try { window.localStorage.setItem(kunci, JSON.stringify(nilai)) } catch { /* abaikan */ }
 }
 
-export function daftarJudul(): JudulGuru[] {
-  return baca<JudulGuru[]>(K_JUDUL, [])
+/** Pesan error $fetch yang layak tampil ke guru. */
+export function pesanGalat(e: any): string {
+  return e?.data?.message || e?.message || 'Terjadi kesalahan. Coba lagi.'
 }
 
-export function simpanJudul(j: JudulGuru) {
-  const semua = daftarJudul()
-  const i = semua.findIndex(x => x.id === j.id)
-  const simpan = { ...j, diubah: Date.now() }
-  if (i >= 0) semua[i] = simpan
-  else semua.push(simpan)
-  tulis(K_JUDUL, semua)
-  return simpan
+function kodeGalat(e: any): number | undefined {
+  return e?.statusCode ?? e?.status
 }
 
-export function hapusJudul(id: string) {
-  tulis(K_JUDUL, daftarJudul().filter(x => x.id !== id))
+/* ---------------- Judul via API ---------------- */
+
+function judulLokal(): JudulGuru[] {
+  return baca<JudulGuru[]>(K_JUDUL_LEGASI, [])
+}
+
+function hapusJudulLokal(id: string) {
+  tulis(K_JUDUL_LEGASI, judulLokal().filter(x => x.id !== id))
+}
+
+function buangKunciLokal() {
+  if (typeof window === 'undefined') return
+  try { window.localStorage.removeItem(K_JUDUL_LEGASI) } catch { /* abaikan */ }
+}
+
+/** Buang field yang hanya milik client (id/pemilik/bawaan/timestamp) sebelum kirim ke API. */
+function dokumenKirim(j: JudulGuru): Record<string, any> {
+  const { id: _id, pemilik: _p, bawaan: _b, dibuat: _d1, diubah: _d2, ...doc } = j as any
+  return doc
+}
+
+/**
+ * Impor judul lokal lama ke akun guru (sekali saja, per judul).
+ * Judul berstatus terbit yang ditolak gerbang pra-terbit server diimpor
+ * sebagai draf. Judul yang gagal diimpor DIBIARKAN di lokal agar bisa
+ * dicoba lagi saat login berikutnya (tidak hilang diam-diam).
+ */
+export async function imporLokalJikaAda(): Promise<{ diimpor: number; jadiDraf: number }> {
+  let diimpor = 0
+  let jadiDraf = 0
+  for (const j of [...judulLokal()]) {
+    if (j.bawaan) { hapusJudulLokal(j.id); continue }
+    const doc = dokumenKirim(j)
+    try {
+      await $fetch('/api/v1/judul', { method: 'POST', body: doc })
+      diimpor++
+    } catch (e: any) {
+      if (doc.status === 'terbit' && kodeGalat(e) === 422) {
+        try {
+          await $fetch('/api/v1/judul', { method: 'POST', body: { ...doc, status: 'draf' } })
+          diimpor++
+          jadiDraf++
+        } catch (e2) {
+          console.warn('[judul] impor judul lokal gagal, dilewati:', j.nama, e2)
+          continue
+        }
+      } else {
+        console.warn('[judul] impor judul lokal gagal, dilewati:', j.nama, e)
+        continue
+      }
+    }
+    hapusJudulLokal(j.id)
+  }
+  if (!judulLokal().length) buangKunciLokal()
+  return { diimpor, jadiDraf }
+}
+
+/** Daftar judul milik guru yang login (impor lokal dulu bila ada). */
+export async function daftarJudul(): Promise<JudulGuru[]> {
+  await imporLokalJikaAda()
+  const r = await $fetch<{ data: { judul: JudulGuru[] } }>('/api/v1/judul')
+  return r.data.judul
+}
+
+export async function ambilJudul(id: string): Promise<JudulGuru | null> {
+  if (id === ID_PAKET_BAWAAN) return paketBawaan()
+  try {
+    const r = await $fetch<{ data: { judul: JudulGuru } }>(`/api/v1/judul/${id}`)
+    return r.data.judul
+  } catch (e: any) {
+    if (kodeGalat(e) === 404) {
+      // Fallback: judul lokal yang belum sempat diimpor (tautan dalam lama).
+      const lokal = judulLokal().find(x => x.id === id)
+      if (lokal) {
+        try {
+          const r = await $fetch<{ data: { judul: JudulGuru } }>(
+            '/api/v1/judul', { method: 'POST', body: dokumenKirim(lokal) },
+          )
+          hapusJudulLokal(id)
+          return r.data.judul
+        } catch { return null }
+      }
+      return null
+    }
+    throw e
+  }
+}
+
+export async function simpanJudul(j: JudulGuru): Promise<JudulGuru> {
+  if (j.bawaan) throw new Error('Paket Bawaan tidak bisa diedit langsung — salin dulu.')
+  const r = await $fetch<{ data: { judul: JudulGuru } }>(
+    `/api/v1/judul/${j.id}`, { method: 'PUT', body: dokumenKirim(j) },
+  )
+  return r.data.judul
+}
+
+/** Judul baru kosong (pola prototipe "Mulai dari Kosong": 1 fenomena, 0 tahap). */
+export async function judulBaru(): Promise<JudulGuru> {
+  const r = await $fetch<{ data: { judul: JudulGuru } }>('/api/v1/judul', {
+    method: 'POST',
+    body: {
+      nama: 'Judul Pembelajaran Baru',
+      deskripsi: '',
+      cover: '📘',
+      mode: 'wajib',
+      status: 'draf',
+      kelas: ['VII-A'],
+      fenomena: [{
+        nama: 'Fenomena Baru',
+        deskripsi: '',
+        ilustrasi: '',
+        warna: 'sky',
+        ikon: '🌿',
+        lencana: { nama: 'Lencana Baru', pesan: 'Hebat! Kamu menyelesaikan fenomena ini.' },
+        tahap: [],
+        arsip: false,
+      }],
+    },
+  })
+  return r.data.judul
+}
+
+/** Salinan Paket Bawaan yang bisa diedit (aslinya tidak bisa diedit). */
+export async function salinPaketBawaan(): Promise<JudulGuru> {
+  const p = paketBawaan()
+  const doc = JSON.parse(JSON.stringify(p))
+  delete doc.id
+  delete doc.pemilik
+  delete doc.bawaan
+  delete doc.dibuat
+  delete doc.diubah
+  doc.nama = `${p.nama} (Salinan)`
+  doc.status = 'draf'
+  doc.kelas = []
+  const r = await $fetch<{ data: { judul: JudulGuru } }>(
+    '/api/v1/judul', { method: 'POST', body: doc },
+  )
+  return r.data.judul
+}
+
+export async function hapusJudul(id: string) {
+  if (id === ID_PAKET_BAWAAN) return
+  await $fetch(`/api/v1/judul/${id}`, { method: 'DELETE' })
   const p = baca<Record<string, ProgresJudul>>(K_PROGRES, {})
   delete p[id]
   tulis(K_PROGRES, p)
 }
 
-/** Judul baru kosong (pola prototipe "Mulai dari Kosong": 1 fenomena, 0 tahap). */
-export function judulBaru(): JudulGuru {
-  const j: JudulGuru = {
-    id: uidGuru(),
-    pemilik: PEMILIK_GURU,
-    nama: 'Judul Pembelajaran Baru',
-    deskripsi: '',
-    cover: '📘',
-    mode: 'wajib',
-    status: 'draf',
-    kelas: ['VII-A'],
-    fenomena: [fenomenaBaru()],
-    dibuat: Date.now(),
-    diubah: Date.now(),
-  }
-  return simpanJudul(j)
-}
-
-/** Salinan Paket Bawaan yang bisa diedit (aslinya tidak bisa diedit). */
-export function salinPaketBawaan(): JudulGuru {
-  const p = paketBawaan()
-  const j: JudulGuru = JSON.parse(JSON.stringify(p))
-  j.id = uidGuru()
-  j.pemilik = PEMILIK_GURU
-  j.bawaan = false
-  j.nama = `${p.nama} (Salinan)`
-  j.status = 'draf'
-  j.kelas = []
-  j.dibuat = Date.now()
-  j.diubah = Date.now()
-  return simpanJudul(j)
-}
-
-export function ambilJudul(id: string): JudulGuru | null {
-  if (id === ID_PAKET_BAWAAN) return paketBawaan()
-  return daftarJudul().find(x => x.id === id) || null
-}
+/* ---------------- Util tampilan (tidak berubah) ---------------- */
 
 /** Fenomena aktif (bukan arsip) — yang tampil di pratinjau & cek pra-terbit. */
 export function fenomenaAktif(j: JudulGuru): FenomenaGuru[] {
@@ -104,6 +206,8 @@ export function fenomenaAktif(j: JudulGuru): FenomenaGuru[] {
 export function kunciTahap(judulId: string, fenomenaId: string, tahapId: string): string {
   return `${judulId}:${fenomenaId}:${tahapId}`
 }
+
+/* ---------------- Progres pratinjau (tetap localStorage) ---------------- */
 
 export function progresJudul(judulId: string): ProgresJudul {
   const p = baca<Record<string, ProgresJudul>>(K_PROGRES, {})
