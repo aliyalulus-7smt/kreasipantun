@@ -45,6 +45,23 @@ body {
   .btn-soft {
     @apply btn bg-white text-[#006591] border-2 border-sky-200 hover:bg-sky-50;
   }
+  /* Tombol sekunder — dipakai luas di area guru (sebelumnya belum terdefinisi,
+     sehingga tombol sekunder tampil tanpa gaya). Selaras dengan .btn-soft. */
+  .btn-secondary {
+    @apply btn bg-white text-[#006591] border-2 border-sky-200 hover:bg-sky-50;
+  }
+  /* Pilihan kecil (chip): dipakai untuk daftar fenomena/tahap di editor. */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-bold bg-white border-2 border-slate-200 text-slate-700 hover:border-sky-300 transition active:scale-95;
+  }
+  /* Label status kecil (draf/terbit/arsip) — warna diisi pemakai. */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap;
+  }
+  /* Kolom isian standar area guru. */
+  .input {
+    @apply w-full rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 font-semibold text-[#111C29] placeholder:text-slate-400 focus:outline-none focus:border-[#0EA5E9] focus:ring-4 focus:ring-sky-100 transition;
+  }
   .input-cute {
     @apply w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 font-semibold text-[#111C29] placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:border-[#0EA5E9] focus:ring-4 focus:ring-sky-100 transition;
   }

@@ -1,5 +1,8 @@
 <template>
-  <div v-if="loading" class="card p-8 text-center">Memuat editor...</div>
+  <!-- Rute anak (pratinjau) dirender di sini — tanpa outlet ini, /susun-judul/:id/pratinjau
+       hanya menampilkan editor lagi. Bila rute anak tidak aktif, editor di bawah yang tampil. -->
+  <NuxtPage v-if="anakAktif" />
+  <div v-else-if="loading" class="card p-8 text-center">Memuat editor...</div>
   <div v-else-if="!judul" class="card p-8 text-center">
     <p class="font-bold">Judul tidak ditemukan.</p>
     <NuxtLink to="/susun-judul" class="btn-primary mt-4">← Kembali ke Daftar Judul</NuxtLink>
@@ -18,26 +21,32 @@
   </div>
 
   <div v-else>
+    <!-- Kepala editor: status + isi judul terlihat sekilas, aksi utama menonjol -->
     <div class="mb-6 flex flex-wrap items-start justify-between gap-3">
-      <div>
+      <div class="min-w-0">
         <span class="pill bg-sky-100 text-sky-700">✏️ EDITOR JUDUL</span>
         <h1 class="page-title mt-2">{{ judul.nama }}</h1>
-        <p class="page-sub">Status: <b>{{ judul.status }}</b> · mode: {{ judul.mode === 'wajib' ? 'wajib urut' : 'bebas' }} · semua perubahan disimpan lewat tombol Simpan.</p>
+        <p class="page-sub mt-2">
+          <span class="badge mr-2" :class="judul.status === 'terbit' ? 'bg-emerald-100 text-emerald-700' : judul.status === 'arsip' ? 'bg-slate-200 text-slate-600' : 'bg-amber-100 text-amber-700'">{{ judul.status === 'terbit' ? 'Terbit' : judul.status === 'arsip' ? 'Arsip' : 'Draf' }}</span>
+          {{ ringkas.fen }} fenomena · {{ ringkas.tahap }} tahap · {{ judul.mode === 'wajib' ? 'urutan wajib' : 'urutan bebas' }} · kelas: {{ judul.kelas.join(', ') || '—' }}
+        </p>
+        <p class="text-sm text-slate-500 font-semibold mt-1">Semua perubahan disimpan lewat tombol Simpan. Coba dulu lewat “Coba sebagai Siswa” sebelum diterbitkan.</p>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <button class="btn-primary" @click="simpan">💾 Simpan</button>
+      <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+        <button class="btn-primary w-full sm:w-auto" @click="simpan">💾 Simpan</button>
         <NuxtLink :to="`/susun-judul/${judul.id}/pratinjau`" class="btn-secondary">👀 Coba sebagai Siswa</NuxtLink>
         <NuxtLink to="/susun-judul" class="btn-secondary">← Daftar Judul</NuxtLink>
       </div>
     </div>
     <p v-if="pesan" class="card !rounded-2xl bg-emerald-50 text-emerald-700 font-bold p-3 mb-4">{{ pesan }}</p>
 
-    <!-- ============ Info judul ============ -->
+    <!-- ============ 1 · Info judul ============ -->
     <div class="card !rounded-3xl p-5 mb-6 space-y-3">
-      <h2 class="font-extrabold">📘 Info Judul</h2>
+      <h2 class="font-extrabold">1 · 📘 Info Judul</h2>
+      <p class="text-sm text-slate-500 font-semibold -mt-2">Nama, sampul, dan kelas yang memakai judul ini.</p>
       <div class="grid md:grid-cols-2 gap-3">
         <label class="block text-sm font-bold">Nama judul <input v-model="judul.nama" class="input mt-1" /></label>
-        <label class="block text-sm font-bold">Cover (emoji / tautan gambar) <input v-model="judul.cover" class="input mt-1" /></label>
+        <label class="block text-sm font-bold">Sampul (emoji atau tautan gambar) <input v-model="judul.cover" class="input mt-1" /></label>
       </div>
       <label class="block text-sm font-bold">Deskripsi <textarea v-model="judul.deskripsi" rows="2" class="input mt-1" /></label>
       <div class="grid md:grid-cols-2 gap-3">
@@ -48,7 +57,7 @@
           </select>
         </label>
         <div>
-          <p class="text-sm font-bold mb-1">Kelas yang dipasangi</p>
+          <p class="text-sm font-bold mb-1">Kelas yang memakai judul ini</p>
           <div class="flex flex-wrap gap-2">
             <span v-for="(k, i) in judul.kelas" :key="i" class="chip">{{ k }} <button @click="judul.kelas.splice(i, 1)">✕</button></span>
           </div>
@@ -60,15 +69,16 @@
       </div>
     </div>
 
-    <!-- ============ Fenomena ============ -->
+    <!-- ============ 2 · Fenomena & tahap ============ -->
     <div class="card !rounded-3xl p-5 mb-6">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-extrabold">🌿 Fenomena ({{ judul.fenomena.length }})</h2>
+        <h2 class="font-extrabold">2 · 🌿 Fenomena ({{ judul.fenomena.length }})</h2>
         <button class="btn-secondary !px-3" @click="tambahFenomena">+ Fenomena</button>
       </div>
+      <p class="text-sm text-slate-500 font-semibold mt-1">Pilih satu fenomena untuk mengatur tahap-tahap di dalamnya. Angka di chip = jumlah tahap fenomena itu.</p>
       <div class="flex flex-wrap gap-2 mt-3">
         <button v-for="(f, i) in judul.fenomena" :key="f.id" class="chip" :class="fenId === f.id ? '!bg-sky-500 !text-white' : f.arsip ? '!bg-slate-200 !text-slate-500 line-through' : ''" @click="fenId = f.id; tahapId = null">
-          {{ f.ikon }} {{ f.nama }}{{ f.arsip ? ' (arsip)' : '' }}
+          {{ f.ikon }} {{ f.nama }} · {{ f.tahap.length }} tahap{{ f.arsip ? ' (arsip)' : '' }}
         </button>
       </div>
 
@@ -120,7 +130,7 @@
               </label>
             </div>
             <div class="grid md:grid-cols-3 gap-3">
-              <label class="block text-sm font-bold">Syarat lulus
+              <label class="block text-sm font-bold">Syarat selesai
                 <select v-model="tahapAktif.syarat" class="input mt-1">
                   <option value="semua">Semua benar / selesai</option>
                   <option value="baca">Cukup dibaca / dibuka</option>
@@ -201,9 +211,10 @@
       </div>
     </div>
 
-    <!-- ============ Cek Pra-Terbit ============ -->
+    <!-- ============ 3 · Cek Pra-Terbit ============ -->
     <div class="card !rounded-3xl p-5 mb-6" :class="hasil.error.length ? 'border-2 border-rose-300' : 'border-2 border-emerald-300'">
-      <h2 class="font-extrabold">✅ Cek Pra-Terbit (otomatis)</h2>
+      <h2 class="font-extrabold">3 · ✅ Langkah Terakhir: Cek Pra-Terbit (otomatis)</h2>
+      <p class="text-sm text-slate-500 font-semibold mt-1">Daftar ini diperbarui otomatis setiap ada perubahan. Selama masih ada kekurangan, tombol Terbit terkunci.</p>
       <p v-if="hasil.error.length" class="text-sm font-bold text-rose-600 mt-2">⛔ {{ hasil.error.length }} kekurangan — tombol Terbit diblokir sampai semua diperbaiki.</p>
       <p v-else class="text-sm font-bold text-emerald-600 mt-2">✓ Semua cek lolos — judul bisa diterbitkan.</p>
       <ul class="mt-2 space-y-1">
@@ -241,6 +252,15 @@ const pesan = ref('')
 const fenomenaAktif = computed(() => judul.value?.fenomena.find(f => f.id === fenId.value) || null)
 const tahapAktif = computed(() => fenomenaAktif.value?.tahap.find(t => t.id === tahapId.value) || null)
 const hasil = computed(() => judul.value ? cekPraTerbit(judul.value) : { error: [], peringatan: [], bisaTerbit: false })
+// Rute anak aktif (mis. /susun-judul/:id/pratinjau) → tampilkan outlet anak,
+// bukan editor. Tanpa ini, halaman anak tidak pernah ter-render.
+const anakAktif = computed(() => route.path.endsWith('/pratinjau'))
+/** Ringkasan isi judul untuk kepala editor (hanya hitungan tampilan). */
+const ringkas = computed(() => {
+  if (!judul.value) return { fen: 0, tahap: 0 }
+  const aktif = judul.value.fenomena.filter(f => !f.arsip)
+  return { fen: aktif.length, tahap: aktif.reduce((a, f) => a + f.tahap.length, 0) }
+})
 
 function namaTemplate(id: string) { return tplGuru(id)?.nama || id }
 function deskripsiTemplate(id: string) { return tplGuru(id)?.desc || '' }

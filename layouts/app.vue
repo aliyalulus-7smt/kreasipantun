@@ -28,6 +28,7 @@
                 </div>
                 <template v-if="guruAuthed">
                   <NuxtLink to="/guru/dashboard" class="menu-item" @click="menuBuka = false">📊 Dashboard</NuxtLink>
+                  <NuxtLink to="/susun-judul" class="menu-item" @click="menuBuka = false">✏️ Susun Judul</NuxtLink>
                   <button class="menu-item !text-rose-600" @click="keluarGuru">🚪 Keluar</button>
                 </template>
                 <template v-else>

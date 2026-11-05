@@ -162,3 +162,44 @@ tugas. Peringatan (tidak memblokir): deskripsi judul kosong.
 - Belum terverifikasi (urusan parent): klik browser final di
   /susun-judul (daftar, editor, pratinjau, alur Terbit), viewport HP,
   dan deploy preview. TIDAK ada deploy yang dilakukan.
+
+## Redesain + menu guru + perbaikan rute pratinjau (5 Nov 2026, commit menyusul)
+
+- **Redesain area susun-judul (poles, bukan rebrand)**: hierarki visual,
+  label Bahasa Indonesia polos, alur terpandu 5 langkah di daftar (Buat
+  judul → Tambah fenomena → Isi tahap → Pratinjau → Terbitkan), status
+  terlihat (badge Draf/Terbit/Arsip, jumlah fenomena/tahap, ringkasan
+  cek pra-terbit di tiap kartu daftar), aksi utama vs sekunder konsisten,
+  mobile-first (tombol Simpan selebar layar di HP). Semua fungsi
+  dipertahankan: 17 template, cek pra-terbit yang memblokir Terbit,
+  Paket Bawaan hanya-disalin, aturan arsip fenomena yang sudah dikerjakan,
+  localStorage (kp-judul-guru/kp-judul-progres).
+- **Temuan gaya yang diperbaiki**: kelas `btn-secondary`, `chip`, `badge`,
+  dan `input` dipakai luas di area guru tapi TIDAK terdefinisi di mana pun
+  — tombol sekunder tampil tanpa gaya. Kini didefinisikan di
+  `assets/css/main.css` (@layer components, selaras dengan `.btn-soft`).
+- **Perbaikan rute pratinjau (bug terverifikasi browser)**: editor
+  `pages/susun-judul/[id].vue` tidak punya `<NuxtPage>`, sehingga anak
+  `[id]/pratinjau.vue` tidak pernah ter-render (URL pratinjau menampilkan
+  editor lagi). Perbaikan minimal: editor merender `<NuxtPage>` bila rute
+  anak aktif (`route.path` berakhir `/pratinjau`), editor bila tidak —
+  tanpa memindahkan rute dan tanpa mengubah perilaku editor.
+- **Menu guru**: `pages/guru.vue` — entri "Susun Judul" (ikon `edit_note`)
+  ditambahkan ke array `menu`; item menu kini mendukung field `to`
+  (render NuxtLink bila ada, button bila tidak) di sidebar desktop DAN
+  bar atas mobile. `layouts/app.vue` — tautan "Susun Judul" ditambahkan
+  ke dropdown cabang guru (setelah Dashboard). Middleware auth-bff,
+  logika dashboard, konten tab, dan file auth TIDAK diubah; kartu Susun
+  Judul di `pages/guru/dashboard.vue` dibiarkan apa adanya.
+- **Shell masuk.vue dibuat generik untuk tahap berikut**: layout, judul,
+  penjelasan, dan daftar kemampuan di sekitar formulir sengaja netral,
+  dengan komentar penanda BLOK AKSES — tahap berikut (model A: login
+  akun guru + data pindah ke database) cukup menukar blok formulir kode
+  tanggal itu saja. Model localStorage + gerbang kode tanggal tetap
+  berlaku di commit ini.
+- **CATATAN VERIFIKASI (penting)**: aplikasi ini `ssr: false` (SPA) —
+  curl HANYA mengembalikan app shell yang sama untuk semua rute, jadi
+  bukti HTML "COBA SEBAGAI SISWA" lewat curl TIDAK MUNGKIN. Bukti yang
+  dipakai: build hijau + struktur rute bersarang + template outlet +
+  curl status 200. Konfirmasi klik pratinjau tetap menjadi urusan parent
+  lewat verifikasi browser setelah redeploy.

@@ -11,7 +11,17 @@
       <h1 class="page-title mt-2">{{ judul.cover || '📘' }} {{ judul.nama }}</h1>
       <p class="page-sub">{{ judul.deskripsi || '—' }}</p>
       <p class="text-xs text-slate-500 mt-1">Status judul: <b>{{ judul.status }}</b> · mode: {{ judul.mode === 'wajib' ? 'wajib urut (kunci terkunci)' : 'bebas' }} · pratinjau bisa dibuka meski masih draf; progres pratinjau tersimpan di browser ini saja.</p>
-      <div class="flex flex-wrap gap-2 mt-3">
+      <!-- Progres pratinjau: terlihat sekilas tanpa membuka tiap fenomena -->
+      <div class="card !rounded-2xl p-4 mt-4">
+        <div class="flex flex-wrap justify-between gap-2 text-sm font-bold text-slate-700">
+          <span>Progres pratinjau: {{ tahapSelesai }} dari {{ totalTahap }} tahap selesai</span>
+          <span>{{ fenSelesai }} dari {{ fens.length }} fenomena tuntas</span>
+        </div>
+        <div class="h-2.5 rounded-full bg-slate-100 overflow-hidden mt-2">
+          <div class="h-full rounded-full bg-emerald-500 transition-all" :style="{ width: (totalTahap ? Math.round(tahapSelesai / totalTahap * 100) : 0) + '%' }" />
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-4">
         <NuxtLink v-if="!judul.bawaan" :to="`/susun-judul/${judul.id}`" class="btn-secondary">← Kembali ke Editor</NuxtLink>
         <NuxtLink to="/susun-judul" class="btn-secondary">← Daftar Judul</NuxtLink>
         <button class="btn-secondary !text-rose-600" @click="reset">↻ Reset Progres Pratinjau</button>
@@ -89,6 +99,10 @@ const judulSelesai = ref(false)
 const fens = computed(() => judul.value ? fenomenaAktif(judul.value) : [])
 const fenomena = computed(() => fens.value[fenIdx.value] || null)
 const tahap = computed(() => fenomena.value?.tahap[tahapIdx.value] || null)
+/** Hitungan progres pratinjau untuk bilah di kepala halaman (hanya tampilan). */
+const totalTahap = computed(() => fens.value.reduce((a, f) => a + f.tahap.length, 0))
+const tahapSelesai = computed(() => fens.value.reduce((a, f) => a + f.tahap.filter(t => prog.value.selesai[`${f.id}:${t.id}`]).length, 0))
+const fenSelesai = computed(() => fens.value.filter((_, fi) => selesaiFenomena(fi)).length)
 
 function namaTemplate(id: string) { return tplGuru(id)?.nama || id }
 function muatProg() { if (judul.value) prog.value = progresJudul(judul.value.id) }
