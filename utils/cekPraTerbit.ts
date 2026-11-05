@@ -6,14 +6,15 @@
  * - fenomena tanpa tahap → error
  * - tahap tanpa soal/aktivitas, soal tanpa kunci, pasangan rima
  *   kosong/duplikat → error
- * - pantun contoh tidak valid (cekPantunBenar yang sama dengan Asah) → error
  * - lencana tanpa nama → error (nama wajib diisi, §13)
  * Fenomena yang diarsipkan tidak ikut dicek (bukan bagian judul aktif).
- * CATATAN: cek ini juga menemukan bahwa 5 pantun contoh Paket Bawaan
- * tidak lolos cekPantunBenar (anomali #9, docs/rombak/anomali-revisi.md) —
- * salinan Paket Bawaan baru bisa terbit setelah pantun itu diperbaiki.
+ * ATURAN VALIDASI (keputusan user 5 Nov 2026): pantun contoh/kunci jawaban
+ * guru TIDAK divalidasi cekPantunBenar — jawaban siswa dicocokkan dengan
+ * kunci jawaban guru. cekPantunBenar hanya berlaku di halaman Asah
+ * Kemampuan (tulisan bebas siswa) dan gerbang karya siswa, bukan di sini.
+ * (Dulu cek ini memblokir terbit karena 5 pantun contoh Paket Bawaan —
+ * anomali #9 — kini tidak lagi, karena contoh guru bukan objek validasi.)
  */
-import { cekPantunBenar } from '~/utils/validatePantun'
 import type { JudulGuru, FenomenaGuru, TahapGuru } from '~/data/judulGuru'
 
 export interface TemuanPraTerbit {
@@ -29,20 +30,6 @@ export interface HasilPraTerbit {
 
 const kosong = (v: any) => typeof v !== 'string' || !v.trim()
 const daftarBersih = (v: any): string[] => Array.isArray(v) ? v.filter(x => typeof x === 'string' && x.trim()) : []
-
-function cekPantun(lokasi: string, baris: string[], out: TemuanPraTerbit[]) {
-  if (baris.length !== 4 || baris.some(b => kosong(b))) {
-    out.push({ lokasi, pesan: 'Pantun contoh harus 4 baris terisi.' })
-    return
-  }
-  const c = cekPantunBenar(baris)
-  if (!c.valid) {
-    const sebab: string[] = []
-    if (!c.sukuOk) sebab.push(`jumlah suku kata per baris ${c.suku.join('/')} (harus 8–12)`)
-    if (!c.sajakOk) sebab.push(`sajak akhir ${c.akhir.join('/')} bukan a-b-a-b menurut penghitung bunyi akhir`)
-    out.push({ lokasi, pesan: `Pantun contoh tidak valid: ${sebab.join('; ')}.` })
-  }
-}
 
 /** Validasi isi satu tahap menurut template-nya. `lokasi` = "Fenomena › Tahap". */
 export function cekTahap(t: TahapGuru, lokasi: string, out: TemuanPraTerbit[]) {
@@ -101,7 +88,6 @@ export function cekTahap(t: TahapGuru, lokasi: string, out: TemuanPraTerbit[]) {
       else {
         if (new Set(benar).size !== 4) err('Urutan benar susun larik harus 4 baris berbeda.')
         if (acak.length === 4 && [...acak].sort().join('|') !== [...benar].sort().join('|')) err('Baris acak dan urutan benar susun larik harus berisi baris yang sama.')
-        if (benar.length === 4) cekPantun(lokasi, benar, out)
       }
       break
     }
@@ -171,7 +157,6 @@ export function cekTahap(t: TahapGuru, lokasi: string, out: TemuanPraTerbit[]) {
       if (pantun.length === 4 && !pantun.some((b: any) => kosong(b)) && !kosong(k1) && !kosong(k2)) {
         const terisi = pantun.map((b: string) => b.replace(/\(1\)\s*_+/, k1).replace(/\(2\)\s*_+/, k2))
         if (terisi.join('') === pantun.join('')) err('Pantun isi rumpang tidak memuat penanda (1) ________ / (2) ________.')
-        else cekPantun(lokasi, terisi, out)
       }
       break
     }
@@ -181,8 +166,7 @@ export function cekTahap(t: TahapGuru, lokasi: string, out: TemuanPraTerbit[]) {
       break
     case 'refleksiApresiasi': {
       const pantun = Array.isArray(d.pantun) ? d.pantun : []
-      if (pantun.length === 4 && !pantun.some((b: any) => kosong(b))) cekPantun(lokasi, pantun, out)
-      else err('Refleksi/Apresiasi butuh pantun 4 baris terisi.')
+      if (pantun.length !== 4 || pantun.some((b: any) => kosong(b))) err('Refleksi/Apresiasi butuh pantun 4 baris terisi.')
       const kunci = d.kunci || {}
       const wajib = ['jumlahBaris', 'sampiran', 'isi', 'sajak', 'rimaBaris1', 'rimaBaris2', 'sukuBaris3']
       wajib.forEach(k => { if (kosong(kunci[k])) err(`Refleksi/Apresiasi kunci "${k}" belum diisi.`) })
