@@ -2,7 +2,7 @@
   <div v-if="loading" class="card p-8 text-center">Memuat pratinjau...</div>
   <div v-else-if="!judul" class="card p-8 text-center">
     <p class="font-bold">Judul tidak ditemukan.</p>
-    <NuxtLink to="/guru/judul" class="btn-primary mt-4">← Kembali ke Daftar Judul</NuxtLink>
+    <NuxtLink to="/susun-judul" class="btn-primary mt-4">← Kembali ke Daftar Judul</NuxtLink>
   </div>
 
   <div v-else>
@@ -12,8 +12,8 @@
       <p class="page-sub">{{ judul.deskripsi || '—' }}</p>
       <p class="text-xs text-slate-500 mt-1">Status judul: <b>{{ judul.status }}</b> · mode: {{ judul.mode === 'wajib' ? 'wajib urut (kunci terkunci)' : 'bebas' }} · pratinjau bisa dibuka meski masih draf; progres pratinjau tersimpan di browser ini saja.</p>
       <div class="flex flex-wrap gap-2 mt-3">
-        <NuxtLink v-if="!judul.bawaan" :to="`/guru/judul/${judul.id}`" class="btn-secondary">← Kembali ke Editor</NuxtLink>
-        <NuxtLink to="/guru/judul" class="btn-secondary">← Daftar Judul</NuxtLink>
+        <NuxtLink v-if="!judul.bawaan" :to="`/susun-judul/${judul.id}`" class="btn-secondary">← Kembali ke Editor</NuxtLink>
+        <NuxtLink to="/susun-judul" class="btn-secondary">← Daftar Judul</NuxtLink>
         <button class="btn-secondary !text-rose-600" @click="reset">↻ Reset Progres Pratinjau</button>
       </div>
     </div>
@@ -76,7 +76,7 @@ import { tplGuru } from '~/data/judulGuru'
 import type { JudulGuru } from '~/data/judulGuru'
 import type { ProgresJudul } from '~/composables/useJudulGuru'
 
-definePageMeta({ layout: 'app', middleware: 'guru-auth' })
+definePageMeta({ layout: 'app', middleware: 'judul-auth' })
 
 const route = useRoute()
 const loading = ref(true)

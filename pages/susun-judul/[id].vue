@@ -2,7 +2,7 @@
   <div v-if="loading" class="card p-8 text-center">Memuat editor...</div>
   <div v-else-if="!judul" class="card p-8 text-center">
     <p class="font-bold">Judul tidak ditemukan.</p>
-    <NuxtLink to="/guru/judul" class="btn-primary mt-4">← Kembali ke Daftar Judul</NuxtLink>
+    <NuxtLink to="/susun-judul" class="btn-primary mt-4">← Kembali ke Daftar Judul</NuxtLink>
   </div>
 
   <!-- Paket Bawaan: hanya bisa disalin, tidak diedit -->
@@ -12,8 +12,8 @@
     <p class="page-sub">Paket Bawaan tidak bisa diedit langsung. Salin dulu, lalu edit salinannya.</p>
     <div class="flex flex-wrap justify-center gap-3 mt-4">
       <button class="btn-primary" @click="salin">📋 Salin & Edit</button>
-      <NuxtLink :to="`/guru/judul/${judul.id}/pratinjau`" class="btn-secondary">👀 Pratinjau sebagai Siswa</NuxtLink>
-      <NuxtLink to="/guru/judul" class="btn-secondary">← Daftar Judul</NuxtLink>
+      <NuxtLink :to="`/susun-judul/${judul.id}/pratinjau`" class="btn-secondary">👀 Pratinjau sebagai Siswa</NuxtLink>
+      <NuxtLink to="/susun-judul" class="btn-secondary">← Daftar Judul</NuxtLink>
     </div>
   </div>
 
@@ -26,8 +26,8 @@
       </div>
       <div class="flex flex-wrap gap-2">
         <button class="btn-primary" @click="simpan">💾 Simpan</button>
-        <NuxtLink :to="`/guru/judul/${judul.id}/pratinjau`" class="btn-secondary">👀 Coba sebagai Siswa</NuxtLink>
-        <NuxtLink to="/guru/judul" class="btn-secondary">← Daftar Judul</NuxtLink>
+        <NuxtLink :to="`/susun-judul/${judul.id}/pratinjau`" class="btn-secondary">👀 Coba sebagai Siswa</NuxtLink>
+        <NuxtLink to="/susun-judul" class="btn-secondary">← Daftar Judul</NuxtLink>
       </div>
     </div>
     <p v-if="pesan" class="card !rounded-2xl bg-emerald-50 text-emerald-700 font-bold p-3 mb-4">{{ pesan }}</p>
@@ -227,7 +227,7 @@ import { TEMPLATE_GURU, GRUP_TEMPLATE, tplGuru, tahapBaru, fenomenaBaru } from '
 import type { JudulGuru } from '~/data/judulGuru'
 import { cekPraTerbit } from '~/utils/cekPraTerbit'
 
-definePageMeta({ layout: 'app', middleware: 'guru-auth' })
+definePageMeta({ layout: 'app', middleware: 'judul-auth' })
 
 const route = useRoute()
 const router = useRouter()
@@ -254,7 +254,7 @@ function simpan(pesanTampil = 'Tersimpan ✓') {
 }
 function salin() {
   const j = salinPaketBawaan()
-  router.push(`/guru/judul/${j.id}`)
+  router.push(`/susun-judul/${j.id}`)
 }
 function tambahKelas() {
   const k = kelasBaru.value.trim()

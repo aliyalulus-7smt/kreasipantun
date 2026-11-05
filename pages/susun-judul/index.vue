@@ -7,7 +7,6 @@
 
   <div class="flex flex-wrap gap-3 mb-6">
     <button class="btn-primary" @click="buatBaru">＋ Buat Judul Baru</button>
-    <NuxtLink to="/guru/dashboard" class="btn-secondary">← Dashboard Guru</NuxtLink>
   </div>
 
   <!-- Paket Bawaan -->
@@ -22,7 +21,7 @@
       </div>
       <div class="flex flex-col gap-2">
         <button class="btn-primary" @click="salin">📋 Salin & Edit</button>
-        <NuxtLink :to="`/guru/judul/${bawaan.id}/pratinjau`" class="btn-secondary text-center">👀 Pratinjau sebagai Siswa</NuxtLink>
+        <NuxtLink :to="`/susun-judul/${bawaan.id}/pratinjau`" class="btn-secondary text-center">👀 Pratinjau sebagai Siswa</NuxtLink>
       </div>
     </div>
   </div>
@@ -44,8 +43,8 @@
       </div>
       <p class="text-xs text-slate-500 mt-3">{{ j.fenomena.filter(f => !f.arsip).length }} fenomena · mode {{ j.mode === 'wajib' ? 'wajib urut' : 'bebas' }} · kelas: {{ j.kelas.join(', ') || '—' }}</p>
       <div class="flex flex-wrap gap-2 mt-3">
-        <NuxtLink :to="`/guru/judul/${j.id}`" class="btn-primary !px-4">✏️ Edit</NuxtLink>
-        <NuxtLink :to="`/guru/judul/${j.id}/pratinjau`" class="btn-secondary !px-4">👀 Pratinjau</NuxtLink>
+        <NuxtLink :to="`/susun-judul/${j.id}`" class="btn-primary !px-4">✏️ Edit</NuxtLink>
+        <NuxtLink :to="`/susun-judul/${j.id}/pratinjau`" class="btn-secondary !px-4">👀 Pratinjau</NuxtLink>
         <button class="btn-secondary !px-4 !text-rose-600" @click="hapus(j.id, j.nama)">🗑️ Hapus</button>
       </div>
     </div>
@@ -56,7 +55,7 @@
 import { daftarJudul, judulBaru, salinPaketBawaan, hapusJudul } from '~/composables/useJudulGuru'
 import { paketBawaan } from '~/data/paketBawaan'
 
-definePageMeta({ layout: 'app', middleware: 'guru-auth' })
+definePageMeta({ layout: 'app', middleware: 'judul-auth' })
 
 const bawaan = paketBawaan()
 const daftar = ref(daftarJudul())
@@ -65,11 +64,11 @@ const router = useRouter()
 function muat() { daftar.value = daftarJudul() }
 function buatBaru() {
   const j = judulBaru()
-  router.push(`/guru/judul/${j.id}`)
+  router.push(`/susun-judul/${j.id}`)
 }
 function salin() {
   const j = salinPaketBawaan()
-  router.push(`/guru/judul/${j.id}`)
+  router.push(`/susun-judul/${j.id}`)
 }
 function hapus(id: string, nama: string) {
   if (!confirm(`Hapus judul "${nama}" beserta progres pratinjaunya?`)) return

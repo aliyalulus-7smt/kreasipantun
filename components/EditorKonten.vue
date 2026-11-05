@@ -1,6 +1,6 @@
 /**
  * EditorKonten — formulir isi satu tahap menurut template-nya.
- * Dipakai editor tahap (pages/guru/judul/[id].vue) dan, secara rekursif,
+ * Dipakai editor tahap (pages/susun-judul/[id].vue) dan, secara rekursif,
  * untuk misi di dalam eksplorasi4 / tugas di dalam tulis2.
  * Tahap baru selalu mulai dari def() KOSONG (aturan prototipe).
  */

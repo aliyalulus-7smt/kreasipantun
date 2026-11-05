@@ -5,7 +5,7 @@
     <p class="page-sub">Lihat semua karya pantun, filter per kelas, dan pantau progres siswa.</p>
   </div>
 
-  <NuxtLink to="/guru/judul" class="card !rounded-3xl p-5 mb-6 border-2 border-sky-300 bg-sky-50 flex items-center gap-4 hover:border-sky-500">
+  <NuxtLink to="/susun-judul" class="card !rounded-3xl p-5 mb-6 border-2 border-sky-300 bg-sky-50 flex items-center gap-4 hover:border-sky-500">
     <span class="text-4xl">📘</span>
     <span>
       <span class="font-extrabold">Susun Judul Pembelajaran →</span>

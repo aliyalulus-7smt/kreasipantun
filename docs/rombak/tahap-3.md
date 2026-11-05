@@ -5,18 +5,36 @@ template) → Soal/Aktivitas, diimplementasikan di aplikasi Nuxt.
 Semua lokal: TANPA push, TANPA deploy, TANPA perubahan Supabase,
 TANPA perubahan .env, TANPA secret.
 
-## Rute baru (middleware guru-auth, layout app)
+## Rute baru (middleware judul-auth, layout app)
 
-- `/guru/judul` — daftar judul guru + kartu Paket Bawaan (Salin & Edit,
+- `/susun-judul/masuk` — gerbang kode guru (publik, TANPA middleware):
+  kode = tanggal hari ini (DDMMYYYY) + cadangan NUXT_PUBLIC_GURU_CODE;
+  sukses → ke `/susun-judul`; bila sudah authed langsung diarahkan.
+- `/susun-judul` — daftar judul guru + kartu Paket Bawaan (Salin & Edit,
   Pratinjau). Tombol "Buat Judul Baru" (1 fenomena kosong, 0 tahap —
   pola prototipe "Mulai dari Kosong").
-- `/guru/judul/[id]` — editor judul. Untuk id `bawaan` tampil pesan
+- `/susun-judul/[id]` — editor judul. Untuk id `bawaan` tampil pesan
   "tidak bisa diedit langsung" + tombol Salin.
-- `/guru/judul/[id]/pratinjau` — "Coba sebagai Siswa": daftar fenomena
+- `/susun-judul/[id]/pratinjau` — "Coba sebagai Siswa": daftar fenomena
   + tahap dengan kunci terkunci (mode wajib) / terbuka (mode bebas),
   player tahap, Galeri pratinjau (lencana + karya), reset progres.
 - Dashboard guru (`/guru/dashboard`) mendapat kartu tautan ke
-  `/guru/judul`.
+  `/susun-judul`.
+
+### Catatan routing: kenapa pindah dari /guru/* (5 Nov 2026)
+
+Verifikasi browser di preview membuktikan halaman /guru/judul TIDAK
+PERNAH bisa dibuka — masalah struktural v2, bukan Tahap 3:
+pages/guru.vue tidak punya outlet <NuxtPage> DAN memakai middleware
+auth-bff, sehingga semua anak /guru/* mewarisi auth-bff (dialihkan ke
+/masuk tanpa login akun BFF) dan bahkan setelah login tidak pernah
+ter-render, sementara guru-auth memutar buntu ke /guru karena formulir
+kode tidak pernah tampil. Perbaikan: area Susun Judul pindah ke rute
+mandiri /susun-judul/* dengan gerbang masuk.vue sendiri (tanpa login
+akun) + middleware judul-auth sendiri. Auth v2 TIDAK diubah:
+pages/guru.vue, middleware/auth-bff.ts, middleware/guru-auth.ts,
+pages/guru/index.vue, dan pages/guru/karya/ tidak disentuh; URL
+/guru/judul lama ditinggalkan (tidak ada redirect).
 
 ## File baru / diubah
 
@@ -42,15 +60,17 @@ TANPA perubahan .env, TANPA secret.
 - `components/EditorKonten.vue` — formulir isi per template (dipakai
   editor tahap dan rekursif untuk misi/tugas kontainer); mutasi
   in-place pada objek judul reaktif, disimpan lewat tombol Simpan.
-- `pages/guru/judul/index.vue`, `pages/guru/judul/[id].vue` (editor:
+- `pages/susun-judul/index.vue`, `pages/susun-judul/[id].vue` (editor:
   info judul, fenomena, tahap, setting tahap, pratinjau mini per
   tahap, panel Cek Pra-Terbit, aksi Terbit/Tarik/Arsip/Mulai dari
-  Kosong), `pages/guru/judul/[id]/pratinjau.vue`.
+  Kosong), `pages/susun-judul/[id]/pratinjau.vue`,
+  `pages/susun-judul/masuk.vue` (gerbang kode, tanpa middleware),
+  `middleware/judul-auth.ts` (gerbang ke /susun-judul/masuk).
 - `supabase/migrasi-judul-guru.sql` — DDL tabel judul_pembelajaran,
   fenomena_guru, lencana_guru, tahap_guru, butir_tahap, progres_judul.
   TIDAK DITERAPKAN ke database mana pun; tabel lama tidak diubah.
-- `pages/guru/dashboard.vue` — kartu tautan (satu-satunya ubahan file
-  lama).
+- `pages/guru/dashboard.vue` — kartu tautan ke /susun-judul
+  (satu-satunya ubahan file lama).
 
 ## Editor: yang bisa dilakukan guru
 
@@ -124,14 +144,21 @@ tugas. Peringatan (tidak memblokir): deskripsi judul kosong.
 - `npm run build` HIJAU (exit 0; "Build complete!"; 2.91 MB / 683 kB
   gzip). String rute baru terverifikasi ada di bundle klien hasil
   build (grep `.output/public/_nuxt/`: "Susun Judul",
-  "Coba sebagai Siswa", "Cek Pra-Terbit", "Mulai dari Kosong").
-- Dev server port 3100 + curl: `/` 200, `/guru/judul` 200,
-  `/guru/judul/bawaan/pratinjau` 200 (SPA shell; isi dirender klien).
+  "Coba sebagai Siswa", "Cek Pra-Terbit", "Mulai dari Kosong",
+  "susun-judul").
+- Perbaikan routing 5 Nov 2026 (pindah ke /susun-judul/*): build
+  HIJAU lagi (exit 0; "Build complete!"; 2.91 MB / 683 kB gzip);
+  dev server port 3100 + curl: `/susun-judul/masuk` 200,
+  `/susun-judul` 200, `/susun-judul/bawaan/pratinjau` 200.
+  CATATAN JUJUR: curl hanya membuktikan status HTTP (shell SSR),
+  bukan gerbang klien judul-auth (redirect ke /susun-judul/masuk bila
+  belum authed) maupun alur formulir kode — itu baru bisa dibuktikan
+  lewat klik browser di preview setelah redeploy.
 - Skrip uji (esbuild, `/tmp/test-tahap3.mts`): paketBawaan() = 8
   fenomena × 5 tahap dengan template sesuai pemetaan; katalog = 17;
   cekPraTerbit(Paket Bawaan) = 5 error pantun persis (anomali #9);
   judul minimal valid → bisaTerbit true; fenomena tanpa tahap →
   diblokir; pasangan rima duplikat → diblokir.
 - Belum terverifikasi (urusan parent): klik browser final di
-  /guru/judul (daftar, editor, pratinjau, alur Terbit), viewport HP,
+  /susun-judul (daftar, editor, pratinjau, alur Terbit), viewport HP,
   dan deploy preview. TIDAK ada deploy yang dilakukan.
