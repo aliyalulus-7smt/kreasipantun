@@ -63,9 +63,15 @@
             <span v-for="(k, i) in judul.kelas" :key="i" class="chip">{{ k }} <button @click="judul.kelas.splice(i, 1)">✕</button></span>
           </div>
           <div class="flex gap-2 mt-2">
-            <input v-model="kelasBaru" class="input" placeholder="cth: VII-B" @keyup.enter="tambahKelas" />
-            <button class="btn-secondary !px-3" @click="tambahKelas">+ Kelas</button>
+            <select v-model="kelasPilih" class="input">
+              <option value="">— Pilih kelas —</option>
+              <option v-for="k in daftarKelas" :key="k.id" :value="k.nama" :disabled="judul.kelas.includes(k.nama)">{{ k.nama }}{{ k.kode ? ' · ' + k.kode : '' }}</option>
+            </select>
+            <button class="btn-secondary !px-3" :disabled="!kelasPilih" @click="tambahKelas">+ Kelas</button>
           </div>
+          <p v-if="kelasGagal" class="text-xs text-slate-400 font-semibold mt-1.5">Daftar kelas tidak bisa dimuat — coba muat ulang halaman.</p>
+          <p v-else-if="!daftarKelas.length" class="text-xs text-slate-400 font-semibold mt-1.5">Belum ada kelas — buat dulu di <NuxtLink to="/guru" class="text-primary">Panel Guru</NuxtLink>.</p>
+          <p v-else class="text-xs text-slate-400 font-semibold mt-1.5">Hanya kelas yang kamu buat di Panel Guru yang bisa dipilih.</p>
         </div>
       </div>
     </div>
@@ -247,7 +253,9 @@ const loading = ref(true)
 const judul = ref<JudulGuru | null>(null)
 const fenId = ref<string | null>(null)
 const tahapId = ref<string | null>(null)
-const kelasBaru = ref('')
+const kelasPilih = ref('')
+const daftarKelas = ref<any[]>([])
+const kelasGagal = ref(false)
 const pesan = ref('')
 const gagal = ref('')
 
@@ -300,10 +308,10 @@ async function salin() {
   } catch (e) { gagal.value = pesanGalat(e) }
 }
 function tambahKelas() {
-  const k = kelasBaru.value.trim()
+  const k = kelasPilih.value
   if (!judul.value || !k) return
   if (!judul.value.kelas.includes(k)) judul.value.kelas.push(k)
-  kelasBaru.value = ''
+  kelasPilih.value = ''
 }
 function tambahFenomena() {
   if (!judul.value) return
@@ -389,6 +397,14 @@ onMounted(async () => {
     gagal.value = pesanGalat(e)
   }
   if (judul.value && judul.value.fenomena.length) fenId.value = judul.value.fenomena[0].id
+  // Daftar kelas milik guru (dari API kelas, sesi yang sama) untuk dropdown
+  // "Kelas yang memakai judul ini" — hanya kelas guru ini yang bisa dipilih.
+  try {
+    const r: any = await $fetch('/api/v1/classes')
+    daftarKelas.value = r?.data?.kelas || []
+  } catch {
+    kelasGagal.value = true
+  }
   loading.value = false
 })
 </script>
