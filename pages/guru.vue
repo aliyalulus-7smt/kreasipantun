@@ -269,7 +269,10 @@ const menu = [
   { id: 'susun', label: 'Susun Judul', icon: 'edit_note', to: '/susun-judul' },
 ]
 const ikonStat = ['group', 'school', 'trending_up', 'stars']
-const tab = ref('dash')
+// Tab awal dari query (?tab=kelas / ?tab=siswa) agar tautan sidebar
+// halaman modul mendarat di tab yang dimaksud; default Dashboard.
+const tabAwal = useRoute().query.tab
+const tab = ref(['dash', 'kelas', 'siswa'].includes(tabAwal as string) ? (tabAwal as string) : 'dash')
 const daftarKelas = ref<any[]>([])
 const tampilBuat = ref(false)
 const namaKelas = ref('')
