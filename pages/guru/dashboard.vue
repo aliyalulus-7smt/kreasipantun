@@ -5,14 +5,6 @@
     <p class="page-sub">Lihat semua karya pantun, filter per kelas, dan pantau progres siswa.</p>
   </div>
 
-  <NuxtLink to="/susun-judul" class="card !rounded-3xl p-5 mb-6 border-2 border-sky-300 bg-sky-50 flex items-center gap-4 hover:border-sky-500">
-    <span class="text-4xl">📘</span>
-    <span>
-      <span class="font-extrabold">Susun Judul Pembelajaran →</span>
-      <span class="block text-sm text-slate-600">Buat judul sendiri dari katalog template, isi kontennya, cek pra-terbit, lalu terbitkan ke kelasmu. Paket Bawaan bisa disalin & diedit.</span>
-    </span>
-  </NuxtLink>
-
   <div v-if="!supabaseReady" class="card p-8 text-center max-w-xl mx-auto">
     <p class="font-bold text-slate-500">Dashboard membutuhkan koneksi Supabase.</p>
   </div>

@@ -13,12 +13,7 @@
       </div>
       <nav class="flex-1 px-3 space-y-1">
         <template v-for="m in menu" :key="m.id">
-          <!-- Entri bertaut (mis. Susun Judul) bernavigasi, bukan ganti tab -->
-          <NuxtLink v-if="m.to" :to="m.to"
-            class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-3 text-slate-500 hover:bg-panel">
-            <span class="material-symbols-outlined text-[20px] w-5 text-center" aria-hidden="true">{{ m.icon }}</span>{{ m.label }}
-          </NuxtLink>
-          <button v-else @click="tab = m.id"
+          <button @click="tab = m.id"
             :class="['w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-3',
               tab === m.id ? 'bg-pfixed text-primary' : 'text-slate-500 hover:bg-panel']">
             <span class="material-symbols-outlined text-[20px] w-5 text-center" aria-hidden="true">{{ m.icon }}</span>{{ m.label }}
@@ -42,9 +37,7 @@
       </div>
       <div class="flex gap-1">
         <template v-for="m in menu" :key="m.id">
-          <NuxtLink v-if="m.to" :to="m.to"
-            class="flex-1 px-3 py-1.5 rounded-lg text-xs font-bold text-center text-slate-500 bg-panel">{{ m.label }}</NuxtLink>
-          <button v-else @click="tab = m.id"
+          <button @click="tab = m.id"
             :class="['flex-1 px-3 py-1.5 rounded-lg text-xs font-bold', tab === m.id ? 'bg-psky text-white' : 'text-slate-500 bg-panel']">{{ m.label }}</button>
         </template>
       </div>
@@ -265,8 +258,6 @@ const menu = [
   { id: 'dash', label: 'Dashboard', icon: 'dashboard' },
   { id: 'kelas', label: 'Kelas', icon: 'school' },
   { id: 'siswa', label: 'Siswa', icon: 'group' },
-  // Entri bertaut: bernavigasi ke area Susun Judul (bukan tab panel ini).
-  { id: 'susun', label: 'Susun Judul', icon: 'edit_note', to: '/susun-judul' },
 ]
 const ikonStat = ['group', 'school', 'trending_up', 'stars']
 // Tab awal dari query (?tab=kelas / ?tab=siswa) agar tautan sidebar
