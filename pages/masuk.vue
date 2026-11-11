@@ -187,6 +187,38 @@
           </div>
         </div>
       </div>
+      <!-- Identitas media, petunjuk penggunaan, tujuan pembelajaran (Hlm 1 konsep) -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm mb-4">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-7 h-7 rounded-lg bg-[#0EA5E9]/15 flex items-center justify-center text-[#006591]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_stories</span>
+          </div>
+          <h2 class="font-display font-bold text-lg text-ink">Tentang Media Ini</h2>
+        </div>
+        <p class="text-[13px] font-medium text-muted mb-3 leading-relaxed">
+          Kreasi Pantun adalah media pembelajaran interaktif untuk belajar menulis pantun
+          melalui 8 fenomena kehidupan sehari-hari — dari Bijak Berteknologi sampai Hidup Sehat.
+        </p>
+        <h3 class="font-display font-bold text-sm text-ink flex items-center gap-1.5 mb-1.5">
+          <span class="material-symbols-outlined text-[16px] text-psky" aria-hidden="true">list_alt</span>
+          Petunjuk Penggunaan
+        </h3>
+        <ol class="text-[13px] font-medium text-muted leading-relaxed list-decimal list-inside space-y-1 mb-3">
+          <li>Daftar dengan kode kelas dari gurumu (atau masuk bila sudah punya akun).</li>
+          <li>Pilih fenomena, lalu kerjakan 5 tahap secara berurutan: Kenali, Eksplorasi, Ekspresikan, Asah, dan Evaluasi.</li>
+          <li>Tulis pantunmu di Asah Kreativitas dan kumpulkan karyamu.</li>
+          <li>Lihat lencana dan semua karyamu di Galeri Karya.</li>
+        </ol>
+        <h3 class="font-display font-bold text-sm text-ink flex items-center gap-1.5 mb-1.5">
+          <span class="material-symbols-outlined text-[16px] text-[#8B5CF6]" aria-hidden="true">flag</span>
+          Tujuan Pembelajaran
+        </h3>
+        <ul class="text-[13px] font-medium text-muted leading-relaxed list-disc list-inside space-y-1">
+          <li>Menyusun pantun empat baris: dua baris sampiran dan dua baris isi.</li>
+          <li>Menggunakan pola rima akhir a-b-a-b dan 8–12 suku kata tiap baris.</li>
+          <li>Menyampaikan pesan tentang fenomena melalui pantun yang menarik.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </template>
