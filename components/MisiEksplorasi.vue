@@ -34,7 +34,7 @@
           </button>
         </div>
         <div v-if="hasilItem(si) !== null" :class="['mt-3 rounded-xl p-3 text-sm font-semibold', hasilItem(si) ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800']">
-          <p>{{ hasilItem(si) ? '✅ Jawabanmu benar!' : `❌ Masih kurang tepat — jawaban yang benar: ${teksKunci(s, si)}.` }}</p>
+          <p>{{ hasilItem(si) ? '✅ Jawabanmu benar!' : '❌ Masih kurang tepat — coba lagi ya.' }}</p>
           <p v-if="s.penjelasan" class="mt-1 font-medium">💡 {{ s.penjelasan }}</p>
           <p v-if="!hasilItem(si)" class="mt-1 font-medium">Silakan perbaiki jawaban ini, lalu periksa lagi ya.</p>
         </div>
@@ -117,8 +117,10 @@
       </div>
       <div class="flex flex-wrap gap-2 justify-center">
         <button v-for="k in kataKelompokAcak" :key="k" @click="toggleKelompok(k)"
-          :class="['pill !px-4 !py-2 border-2 transition text-sm', st.dipilih.includes(k) ? '!bg-violet-100 !border-violet-400' : 'bg-white hover:border-violet-300',
-            st.diPeriksa ? (benarKataKelompok(k) ? '!bg-emerald-100 !border-emerald-400' : (st.dipilih.includes(k) ? '!bg-rose-100 !border-rose-400' : '')) : '']">{{ k }}</button>
+          :class="['pill !px-4 !py-2 border-2 transition text-sm',
+            st.diPeriksa && st.dipilih.includes(k)
+              ? (benarKataKelompok(k) ? '!bg-emerald-100 !border-emerald-400' : '!bg-rose-100 !border-rose-400')
+              : (st.dipilih.includes(k) ? '!bg-violet-100 !border-violet-400' : 'bg-white hover:border-violet-300')]">{{ k }}</button>
       </div>
       <button v-if="st.dipilih.length && !misiSelesai[misiAktif]" class="btn-primary w-full" @click="periksaKelompok">🔍 Periksa Pilihan</button>
       <p v-if="st.diPeriksa && !kelompokBenar" class="text-center font-bold text-sm text-rose-500">Belum tepat — perbaiki pilihanmu, lalu periksa lagi.</p>
@@ -136,7 +138,7 @@
             {{ Number(st.hitungan[i]) === l.kunci ? '✓ Benar' : '✗ Belum tepat' }}
           </span>
         </div>
-        <p v-if="st.terbukti.includes(i) && l.pecah" class="mt-2 text-xs font-bold text-emerald-600">Pecahan: {{ l.pecah }} = {{ l.kunci }} suku kata ✓</p>
+        <p v-if="semuaMisiSelesai && st.terbukti.includes(i) && l.pecah" class="mt-2 text-xs font-bold text-emerald-600">Pecahan: {{ l.pecah }} = {{ l.kunci }} suku kata ✓</p>
       </div>
       <button v-if="!st.dicek" class="btn-soft w-full" @click="cekHitung">🔍 Cek Jawaban</button>
       <button v-if="st.dicek && !hitungBenar" class="btn-soft w-full" @click="ulangiHitung">🔄 Ulangi</button>
@@ -216,6 +218,18 @@
     <div v-if="semuaMisiSelesai" class="card !rounded-2xl p-4 bg-emerald-50 text-center">
       <p class="font-display font-bold text-emerald-700">🎉 Semua misi selesai!</p>
       <p class="text-sm font-semibold text-emerald-600 mt-1">Simpan jawabanmu untuk membuka tahap berikutnya.</p>
+    </div>
+
+    <!-- Kunci jawaban — baru tampil setelah SEMUA misi selesai. -->
+    <div v-if="semuaMisiSelesai" class="card !rounded-2xl p-5">
+      <p class="font-display font-bold text-slate-700">🔑 Kunci Jawaban</p>
+      <p class="text-sm font-semibold text-slate-500">Bandingkan dengan jawabanmu, ya.</p>
+      <div v-for="(m, i) in misi" :key="i" class="mt-4">
+        <p class="font-bold text-sm text-slate-700">{{ m.judul }}</p>
+        <ul class="mt-1 space-y-1">
+          <li v-for="(k, ki) in kunciMisi(m)" :key="ki" class="text-sm font-semibold text-slate-600">• {{ k }}</li>
+        </ul>
+      </div>
     </div>
     <button v-if="tersimpan" class="btn-soft w-full" @click="tersimpan = false">✏️ Ubah Jawaban</button>
     <button v-if="semuaMisiSelesai && !tersimpan" class="btn-primary w-full" @click="simpan">💾 Simpan Jawaban</button>
@@ -322,16 +336,66 @@ function teksKunci(s: any, si: number): string {
   const p = pilihanSoal(s)
   return `${['a', 'b', 'c', 'd'][s.kunci]}. ${p[s.kunci]}`
 }
+
+/**
+ * Kunci jawaban satu misi, sebagai daftar teks — HANYA dipakai di
+ * ringkasan akhir (semuaMisiSelesai). Selama misi berjalan kunci
+ * disembunyikan, jadi fungsi ini tidak dipanggil dari template misi.
+ */
+function kunciMisi(m: any): string[] {
+  const d = m?.data || {}
+  const huruf = ['a', 'b', 'c', 'd']
+  switch (m?.tipe) {
+    case 'benar-salah': {
+      const lb = d.labelBenar || 'Benar'
+      const ls = d.labelSalah || 'Salah'
+      return (d.pernyataan || []).map((s: any, i: number) => `${i + 1}. ${s.teks} — ${s.benar ? lb : ls}`)
+    }
+    case 'kuis':
+    case 'pilih-tindakan': {
+      const soal = d.soal || d.situasi || []
+      return soal.map((s: any, i: number) => `${i + 1}. ${s.teks} — ${huruf[s.kunci]}. ${(s.pilihan || [])[s.kunci]}`)
+    }
+    case 'pilah': {
+      return (d.kelompok || []).map((k: string) => `${k}: ${(d.item || []).filter((it: any) => it.kelompok === k).map((it: any) => it.teks).join(', ')}`)
+    }
+    case 'susun-larik': {
+      return (d.benar || []).map((b: string, i: number) => `${i + 1}. ${b}`)
+    }
+    case 'pasang-rima': {
+      return (d.pasangan || []).map((p: string[]) => `${p[0]} = ${p[1]}`)
+    }
+    case 'pasang-rima-kelompok': {
+      return [`Kata utama: ${d.utama}`, `Kata yang berima: ${(d.kelompok || []).join(', ')}`]
+    }
+    case 'hitung-suku-kata': {
+      return (d.larik || []).map((l: any) => `${l.teks} — ${l.kunci} suku kata${l.pecah ? ` (${l.pecah})` : ''}`)
+    }
+    case 'kelompok-suku-kata': {
+      return (d.keranjang || []).map((k: string) => `${k}: ${(d.baris || []).filter((b: any) => b.kelompok === k).map((b: any) => b.teks).join(', ')}`)
+    }
+    case 'isi-rumpang': {
+      const k = d.kunci || {}
+      return [`Rumpang (1): ${k[1] || ''}`, `Rumpang (2): ${k[2] || ''}`]
+    }
+    case 'perbaiki-suku-kata': {
+      return [`Kata yang tepat: ${d.kunci}`, `Baris yang benar: ${(d.baris || '').replace(d.kataTarget, d.kunci)}`]
+    }
+    default:
+      return []
+  }
+}
 function kelasPilihan(si: number, pi: number, _p: any) {
   const dasar = tipeAktif.value === 'benar-salah'
     ? 'pill !px-5 !py-2 border-2 transition text-sm'
     : 'w-full text-left rounded-xl px-4 py-2.5 border-2 transition text-sm bg-white flex items-center gap-2.5 font-semibold text-slate-700'
   const dipilih = st.value.jawaban[si] === (tipeAktif.value === 'benar-salah' ? pi === 0 : pi)
+  // Kunci disembunyikan selama misi: hanya pilihan siswa yang ditandai
+  // (benar = hijau, salah = merah); pilihan benar yang tidak dipilih
+  // tidak disorot. Kunci lengkap tampil di akhir (lihat kunciMisi).
   if (st.value.diPeriksa && st.value.jawaban[si] !== undefined) {
     const kunci = kunciSoal(soalAktif.value[si], si)
-    const nilaiBenar = tipeAktif.value === 'benar-salah' ? (pi === 0 ? true : false) : pi
     if (dipilih) return [dasar, st.value.jawaban[si] === kunci ? '!bg-emerald-100 !border-emerald-400' : '!bg-rose-100 !border-rose-400']
-    if (nilaiBenar === kunci) return [dasar, '!bg-emerald-50 !border-emerald-300']
   }
   return [dasar, dipilih ? '!bg-teal-100 !border-teal-400' : 'hover:border-teal-300']
 }
@@ -554,13 +618,17 @@ function periksaPerbaiki() {
 
 /* ── Simpan ── */
 function simpan() {
-  const { pernahSalah } = usePernahSalah()
+  const { pernahSalah, tetapkan } = usePernahSalah()
   const flag = pernahSalah(props.fenomenaId)
+  const finalFlag = flag === null ? false : flag
+  // Tulis penanda akhir ke perangkat: tanpa ini gerbang Ekspresikan
+  // tidak pernah melihat `false`, sehingga lencana tidak pernah keluar.
+  tetapkan(props.fenomenaId, finalFlag)
   antrekan({
     phenomenon_id: props.fenomenaId, stage_id: 'eksplorasi', content_version: 'v2-revisi', base_version: 0,
     response_payload: {
       misiSelesai: misiSelesai.value,
-      pernahSalah: flag === null ? false : flag,
+      pernahSalah: finalFlag,
       jawaban: stAll.value,
     },
     context: { activity_id: `${props.fenomenaId}-eksplorasi`, activity_version: 'v2-revisi' },

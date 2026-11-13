@@ -32,11 +32,26 @@ export function usePernahSalah() {
     } catch {}
   }
 
+  /**
+   * Tetapkan penanda ke nilai tertentu. Dipakai saat Eksplorasi disimpan:
+   * bila siswa tidak pernah salah, penanda ditulis `false` agar gerbang
+   * Ekspresikan bisa ke Ruang Apresiasi (lencana). Tanpa ini penanda
+   * hanya pernah `true`/kosong, sehingga lencana tidak pernah keluar.
+   */
+  function tetapkan(fenomenaId: string, nilai: boolean) {
+    if (!import.meta.client) return
+    try {
+      const peta = baca()
+      peta[fenomenaId] = nilai
+      localStorage.setItem(KUNCI, JSON.stringify(peta))
+    } catch {}
+  }
+
   function pernahSalah(fenomenaId: string): boolean | null {
     const peta = baca()
     if (!(fenomenaId in peta)) return null
     return !!peta[fenomenaId]
   }
 
-  return { tandai, pernahSalah }
+  return { tandai, tetapkan, pernahSalah }
 }
