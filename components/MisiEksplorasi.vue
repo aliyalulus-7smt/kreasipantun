@@ -35,7 +35,7 @@
         </div>
         <div v-if="hasilItem(si) !== null" :class="['mt-3 rounded-xl p-3 text-sm font-semibold', hasilItem(si) ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800']">
           <p>{{ hasilItem(si) ? '✅ Jawabanmu benar!' : '❌ Masih kurang tepat — coba lagi ya.' }}</p>
-          <p v-if="s.penjelasan" class="mt-1 font-medium">💡 {{ s.penjelasan }}</p>
+          <p v-if="semuaMisiSelesai && s.penjelasan" class="mt-1 font-medium">💡 {{ s.penjelasan }}</p>
           <p v-if="!hasilItem(si)" class="mt-1 font-medium">Silakan perbaiki jawaban ini, lalu periksa lagi ya.</p>
         </div>
       </div>
@@ -186,7 +186,7 @@
       <button v-if="st.pilihan[1] && st.pilihan[2] && !misiSelesai[misiAktif]" class="btn-primary w-full" @click="periksaRumpang">🔍 Periksa Jawaban</button>
       <div v-if="st.diPeriksa && !rumpangBenar" class="rounded-xl p-3 text-sm font-semibold bg-rose-50 text-rose-800">
         <p>Belum tepat — perbaiki pilihanmu, lalu periksa lagi.</p>
-        <p v-if="misiAktifData.data.alasan" class="mt-1 font-medium">💡 {{ misiAktifData.data.alasan.join(' ') }}</p>
+        <p v-if="semuaMisiSelesai && misiAktifData.data.alasan" class="mt-1 font-medium">💡 {{ misiAktifData.data.alasan.join(' ') }}</p>
       </div>
     </template>
 
@@ -204,7 +204,7 @@
       <button v-if="st.pilihan && !misiSelesai[misiAktif]" class="btn-primary w-full" @click="periksaPerbaiki">🔍 Periksa Jawaban</button>
       <div v-if="st.diPeriksa && !perbaikiBenar" class="rounded-xl p-3 text-sm font-semibold bg-rose-50 text-rose-800">
         <p>Belum tepat — coba kata lain.</p>
-        <p class="mt-1 font-medium">💡 {{ misiAktifData.data.penjelasan }}</p>
+        <p v-if="semuaMisiSelesai" class="mt-1 font-medium">💡 {{ misiAktifData.data.penjelasan }}</p>
       </div>
     </template>
 
@@ -349,12 +349,22 @@ function kunciMisi(m: any): string[] {
     case 'benar-salah': {
       const lb = d.labelBenar || 'Benar'
       const ls = d.labelSalah || 'Salah'
-      return (d.pernyataan || []).map((s: any, i: number) => `${i + 1}. ${s.teks} — ${s.benar ? lb : ls}`)
+      const out: string[] = []
+      ;(d.pernyataan || []).forEach((s: any, i: number) => {
+        out.push(`${i + 1}. ${s.teks} — ${s.benar ? lb : ls}`)
+        if (s.penjelasan) out.push(`💡 ${s.penjelasan}`)
+      })
+      return out
     }
     case 'kuis':
     case 'pilih-tindakan': {
       const soal = d.soal || d.situasi || []
-      return soal.map((s: any, i: number) => `${i + 1}. ${s.teks} — ${huruf[s.kunci]}. ${(s.pilihan || [])[s.kunci]}`)
+      const out: string[] = []
+      soal.forEach((s: any, i: number) => {
+        out.push(`${i + 1}. ${s.teks} — ${huruf[s.kunci]}. ${(s.pilihan || [])[s.kunci]}`)
+        if (s.penjelasan) out.push(`💡 ${s.penjelasan}`)
+      })
+      return out
     }
     case 'pilah': {
       return (d.kelompok || []).map((k: string) => `${k}: ${(d.item || []).filter((it: any) => it.kelompok === k).map((it: any) => it.teks).join(', ')}`)
@@ -376,10 +386,14 @@ function kunciMisi(m: any): string[] {
     }
     case 'isi-rumpang': {
       const k = d.kunci || {}
-      return [`Rumpang (1): ${k[1] || ''}`, `Rumpang (2): ${k[2] || ''}`]
+      const out: string[] = [`Rumpang (1): ${k[1] || ''}`, `Rumpang (2): ${k[2] || ''}`]
+      ;(d.alasan || []).forEach((a: string) => out.push(`💡 ${a}`))
+      return out
     }
     case 'perbaiki-suku-kata': {
-      return [`Kata yang tepat: ${d.kunci}`, `Baris yang benar: ${(d.baris || '').replace(d.kataTarget, d.kunci)}`]
+      const out: string[] = [`Kata yang tepat: ${d.kunci}`, `Baris yang benar: ${(d.baris || '').replace(d.kataTarget, d.kunci)}`]
+      if (d.penjelasan) out.push(`💡 ${d.penjelasan}`)
+      return out
     }
     default:
       return []
