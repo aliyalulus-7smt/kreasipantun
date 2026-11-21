@@ -49,14 +49,16 @@ export interface ValidateResult {
 }
 
 // ── Syllable counting (Indonesian) ─────────────────────────
+// Diftong ai/au/oi hanya dihitung satu suku kata bila di AKHIR kata
+// (mis. pan-tai, pu-lau, ga-wai). Di tengah kata, "naik" = na-ik (2),
+// "baik" = ba-ik (2), "daun" = da-un (2) — vokal dihitung terpisah.
 export function countSyllablesInWord(word: string): number {
   const w = word.toLowerCase().replace(/[^a-z]/g, '')
   if (!w) return 0
   const matches = w.match(/[aiueo]/g)
   if (!matches) return 1
   let count = matches.length
-  const diphthongs = w.match(/(ai|au|oi)/g)
-  if (diphthongs) count -= diphthongs.length
+  if (/(ai|au|oi)$/.test(w)) count -= 1
   return Math.max(1, count)
 }
 
@@ -263,9 +265,13 @@ export function validatePantun({ lines, rima, pola }: ValidateInput): ValidateRe
 // Aturan ini SAMA dengan penilaian otomatis tahap Evaluasi: 4 baris
 // terisi, tiap baris 8–12 suku kata, dan sajak a-b-a-b (bunyi akhir
 // baris 1 = 3 dan 2 = 4). Satu-satunya sumber aturan — jangan duplikasi.
+// Bunyi akhir = vokal TERAKHIR + konsonan ikutannya (satu vokal saja).
+// "kecanduan" dan "kauutangan" sama-sama berakhir -an; "becak" dan
+// "bijak" sama-sama -ak. Versi lama memakai gugus vokal ([aiueo]+)
+// sehingga "kecanduan" jadi "uan" dan gagal bersajak dengan "-an".
 export function bunyiAkhir(line: string): string {
   const kata = (line || '').trim().split(/\s+/).pop()?.toLowerCase().replace(/[^a-z]/g, '') || ''
-  const m = kata.match(/[aiueo]+[^aiueo]*$/)
+  const m = kata.match(/[aiueo][^aiueo]*$/)
   return m ? m[0] : kata.slice(-2)
 }
 

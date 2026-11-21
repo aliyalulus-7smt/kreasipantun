@@ -1,7 +1,9 @@
 /**
- * Kartu Suplemen Materi Pantun — 8 bagian, SAMA untuk semua fenomena.
+ * Kartu Suplemen Materi Pantun — 5 bagian, SAMA untuk semua fenomena.
  * Sumber: Kartu_Apresiasi_dan_Lencana.html (file revisi, 3 Nov 2026).
  * Ditampilkan di Ruang Refleksi maupun Ruang Apresiasi (tahap Ekspresikan).
+ * Bagian 5–7 dihapus atas permintaan pemilik (17 Nov 2026): Langkah
+ * Menyusun Pantun, Latihan, dan Rubrik Penilaian tidak diperlukan.
  */
 
 export interface BagianSuplemen {
@@ -51,36 +53,6 @@ export const SUPLEMEN: BagianSuplemen[] = [
   },
   {
     nomor: 5,
-    judul: 'Langkah Menyusun Pantun',
-    isi: [
-      'Tentukan pesan yang ingin disampaikan (nasihat, pujian, atau canda).',
-      'Tulis isi pada baris 3 dan 4.',
-      'Catat bunyi akhir baris 3 dan 4.',
-      'Cari sampiran untuk baris 1 dan 2 dengan bunyi akhir yang sama (a-b-a-b).',
-      'Hitung suku kata tiap baris (sekitar 8 sampai 12).',
-      'Bacakan keras-keras, lalu perbaiki irama dan pilihan katanya.',
-      'Contoh: pesan "rajin belajar" menjadi isi, lalu sampirannya "burung bangau terbang tinggi" dipilih karena bunyi akhirnya cocok.',
-    ],
-  },
-  {
-    nomor: 6,
-    judul: 'Latihan',
-    isi: [
-      'Lengkapi baris terakhir: "Burung bangau terbang tinggi, / Hinggap sebentar di tepi kali. / Rajin belajar setiap hari, / ................................" (Contoh jawaban: "Pasti cita-cita tercapai nanti.")',
-      'Pada pantun di bawah, tulis baris mana yang sampiran dan mana yang isi, lalu tentukan pola sajaknya: "Menanam pohon di tepi taman, / Pagi hari disiram air. / Kamu peduli pada lingkungan, / Semoga kebiasaan baik terus mengalir."',
-      'Buat satu pantun tentang salah satu tema: Bijak Berteknologi, Cinta Lingkungan, Tolong Menolong, Stop Perundungan!, Semangat Belajar, Lestarikan Budaya!, Berbeda Itu Istimewa, atau Hidup Sehat.',
-    ],
-  },
-  {
-    nomor: 7,
-    judul: 'Rubrik Penilaian Pantun',
-    isi: [
-      'Kriteria (skor 1–4): jumlah baris (4 baris); sajak a-b-a-b; sampiran dan isi tepat; jumlah suku kata sekitar 8 sampai 12; isi sesuai tema dan santun.',
-      'Skor 4 = sangat baik, 3 = baik, 2 = cukup, 1 = perlu bimbingan.',
-    ],
-  },
-  {
-    nomor: 8,
     judul: 'Pantun di Ruang Apresiasi dan Ruang Refleksi',
     isi: [
       'Ruang Apresiasi: peserta didik membacakan atau menyusun pantun pujian untuk teman atau diri sendiri, misalnya tentang tema yang sudah dikuasai.',

@@ -95,6 +95,16 @@ siap dikoreksi — tidak ada yang dibetulkan diam-diam.
   gambar tanpa mengubah logika.
 - File: `data/lencana.ts`, `components/CabangEkspresikan.vue`,
   `pages/karya.vue` (Galeri Karya).
+- **Update 17 Nov 2026 — syarat terpenuhi, gambar dipakai**: user menunjuk
+  gambar lencana di aplikasi masih emoji 🏅 dan meminta disesuaikan dengan
+  yang dikirim. Berkas gambar lencana berhasil diunduh dari tautan Drive di
+  dokumen revisi (lembar PNG 1536×1024 berisi 8 badge) dan disimpan di
+  `~/workspace/user/files/kreasi-pantun-gambar/lencana-8-badge.png`;
+  dipotong jadi 8 PNG berlatar transparan di `public/lencana/`
+  (`<fenomenaId>.png`). Kartu lencana kini menampilkan gambar asli per
+  fenomena (Ruang Apresiasi, Rapor, Galeri Lencana) — logika tidak berubah,
+  hanya `data/lencana.ts` mendapat kolom `gambar`. Gambar-gambar ini berkas
+  milik user dari dokumennya sendiri, bukan gambar AI buatan asisten.
 
 ## 8. Kata tambahan kamus rima F3 (rima -ong/-li) tidak dirinci
 

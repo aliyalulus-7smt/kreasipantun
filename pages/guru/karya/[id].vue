@@ -25,8 +25,8 @@
     <div v-else class="max-w-3xl mx-auto space-y-5">
       <!-- Kepala -->
       <div class="text-center">
-        <span class="pill" :class="karya.app === 'kotak' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'">
-          {{ karya.app === 'kotak' ? '📦 KOTAK KREASI' : '🌟 KREASI PANTUN 5E' }}
+        <span class="pill bg-emerald-100 text-emerald-700">
+          🌟 KREASI PANTUN
         </span>
         <h1 class="page-title mt-2">Detail Karya 📜</h1>
       </div>
@@ -136,13 +136,11 @@
 
 <script setup lang="ts">
 import { pertanyaanRefleksi } from '~/data/konten'
-import { fetchSatuKarya } from '~/composables/useKarya'
 
-definePageMeta({ layout: 'app', middleware: 'guru-auth' })
+definePageMeta({ layout: 'app', middleware: 'auth-bff' })
 
 const route = useRoute()
 const supabase = useSupabase()
-const sync = useSync()
 const id = route.params.id as string
 
 const karya = ref<any | null>(null)
@@ -182,16 +180,17 @@ function jawabanRefleksi(kunci: string) {
 async function muat() {
   memuat.value = true
   try {
-    if (!supabase) return
-    const { data, fitur: f } = await fetchSatuKarya(supabase, id)
-    karya.value = data
-    fitur.value = f
+    // Detail karya dari tabel works via BFF (bukan lagi tabel lawas `karya`).
+    const r = await $fetch<{ data: { karya: any; fiturPenilaian: boolean } }>(`/api/v1/works/${id}`)
+    karya.value = r.data.karya
+    fitur.value = { skor: r.data.karya?.skor !== null && r.data.karya?.skor !== undefined, penilaian: r.data.fiturPenilaian }
+    const data = karya.value
     if (data?.nilai_guru !== null && data?.nilai_guru !== undefined) {
       nilaiInput.value = data.nilai_guru
       komentarInput.value = data.komentar_guru ?? ''
     }
-    const sid = data?.siswa_id
-    if (sid) {
+    const sid = data?.user_id
+    if (sid && supabase) {
       const rp = await supabase.from('peta_ide')
         .select('gagasan, pesan, created_at, fenomena:fenomena_id(nama)')
         .eq('siswa_id', sid).order('created_at', { ascending: false }).limit(1).maybeSingle()
@@ -218,32 +217,29 @@ async function simpan() {
     pesanError.value = 'Nilai harus di antara 0 sampai 100.'
     return
   }
-  if (!supabase) return
   menyimpan.value = true
   try {
-    // Offline → diantrekan dan terkirim otomatis saat online (last-write-wins)
-    const res = await sync.tulisTertunda('karya', 'update', {
-      nilai_guru: Math.round(nilaiInput.value),
-      komentar_guru: komentarInput.value?.trim() ? komentarInput.value.trim() : null,
-      dinilai_at: new Date().toISOString(),
-    }, { id })
-    if (!res.ok && !res.queued) throw new Error(res.error)
-    pesanSukses.value = res.queued
-      ? 'Penilaian dicatat! ⏳ Akan terkirim otomatis saat online.'
-      : 'Penilaian tersimpan! 🎉'
+    // Penilaian via BFF ke tabel works (POST /api/v1/works/[id]/nilai).
+    const r = await $fetch<{ data: { penilaian: any } }>(`/api/v1/works/${id}/nilai`, {
+      method: 'POST',
+      body: {
+        nilai: Math.round(nilaiInput.value),
+        komentar: komentarInput.value?.trim() ? komentarInput.value.trim() : '',
+      },
+    })
+    pesanSukses.value = 'Penilaian tersimpan! 🎉'
     sfx.success()
-    // Perbarui tampilan lokal langsung (tanpa menunggu sinkron)
+    // Perbarui tampilan lokal langsung (tanpa menunggu muat ulang).
     if (karya.value) {
-      karya.value.nilai_guru = Math.round(nilaiInput.value)
-      karya.value.komentar_guru = komentarInput.value?.trim() ? komentarInput.value.trim() : null
-    }
-    if (!res.queued) {
-      const { data } = await fetchSatuKarya(supabase, id)
-      if (data) karya.value = data
+      karya.value.nilai_guru = r.data.penilaian.nilai_guru
+      karya.value.komentar_guru = r.data.penilaian.komentar_guru
+      karya.value.dinilai_at = r.data.penilaian.dinilai_at
     }
   } catch (e: any) {
     console.error(e)
-    pesanError.value = /nilai_guru/i.test(String(e?.message ?? ''))
+    const status = e?.response?.status ?? e?.statusCode
+    const pesan = e?.data?.message || e?.message || ''
+    pesanError.value = status === 503 || /kolom penilaian belum tersedia/i.test(pesan)
       ? 'Kolom penilaian belum tersedia di database. Minta admin menjalankan migrasi terbaru.'
       : 'Gagal menyimpan penilaian. Coba lagi ya!'
   }
