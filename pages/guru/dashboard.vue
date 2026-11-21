@@ -23,14 +23,14 @@
         <p class="text-xs font-bold text-slate-400">TOTAL KARYA</p>
       </div>
       <div class="card p-4 md:p-5 text-center">
-        <div class="text-3xl mb-1">📦</div>
-        <p class="font-display text-2xl md:text-3xl font-extrabold text-amber-600">{{ stats.kotak }}</p>
-        <p class="text-xs font-bold text-slate-400">KOTAK KREASI</p>
+        <div class="text-3xl mb-1">✅</div>
+        <p class="font-display text-2xl md:text-3xl font-extrabold text-violet-600">{{ stats.dinilai }}</p>
+        <p class="text-xs font-bold text-slate-400">SUDAH DINILAI</p>
       </div>
       <div class="card p-4 md:p-5 text-center">
-        <div class="text-3xl mb-1">🌟</div>
-        <p class="font-display text-2xl md:text-3xl font-extrabold text-emerald-600">{{ stats.limaE }}</p>
-        <p class="text-xs font-bold text-slate-400">KREASI 5E</p>
+        <div class="text-3xl mb-1">⏳</div>
+        <p class="font-display text-2xl md:text-3xl font-extrabold text-amber-600">{{ stats.belumDinilai }}</p>
+        <p class="text-xs font-bold text-slate-400">BELUM DINILAI</p>
       </div>
       <div class="card p-4 md:p-5 text-center col-span-2 lg:col-span-1">
         <div class="text-3xl mb-1">🪞</div>
@@ -50,11 +50,11 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1.5">APLIKASI</label>
-          <select v-model="filterApp" class="input-cute">
+          <label class="block text-xs font-bold text-slate-500 mb-1.5">PENILAIAN</label>
+          <select v-model="filterNilai" class="input-cute">
             <option value="">Semua</option>
-            <option value="kotak">📦 Kotak Kreasi</option>
-            <option value="5e">🌟 Kreasi 5E</option>
+            <option value="sudah">✅ Sudah dinilai</option>
+            <option value="belum">⏳ Belum dinilai</option>
           </select>
         </div>
         <div>
@@ -84,7 +84,7 @@
         </div>
       </div>
       <div v-else-if="!karyaTampil.length" class="text-center text-slate-400 font-bold py-8">
-        Belum ada karya yang cocok dengan filter.
+        {{ galatKarya || 'Belum ada karya yang cocok dengan filter.' }}
       </div>
       <div v-else>
         <!-- Desktop: tabel -->
@@ -94,9 +94,8 @@
             <tr class="text-left text-xs text-slate-400 border-b border-slate-100">
               <th class="pb-2 pr-3 font-bold">SISWA</th>
               <th class="pb-2 pr-3 font-bold">KELAS</th>
-              <th class="pb-2 pr-3 font-bold">APP</th>
               <th class="pb-2 pr-3 font-bold">FENOMENA</th>
-              <th v-if="adaSkor" class="pb-2 pr-3 font-bold">SKOR</th>
+              <th class="pb-2 pr-3 font-bold">NILAI</th>
               <th class="pb-2 pr-3 font-bold">TANGGAL</th>
               <th class="pb-2 font-bold">AKSI</th>
             </tr>
@@ -105,13 +104,8 @@
             <tr v-for="k in karyaTampil" :key="k.id" class="border-b border-slate-50 last:border-0">
               <td class="py-2.5 pr-3 font-bold text-slate-700">{{ k.siswa?.nama_lengkap ?? '—' }}</td>
               <td class="py-2.5 pr-3 font-semibold text-slate-500">{{ k.siswa?.kelas ?? '—' }}</td>
-              <td class="py-2.5 pr-3">
-                <span class="pill" :class="k.app === 'kotak' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'">
-                  {{ k.app === 'kotak' ? '📦' : '🌟' }}
-                </span>
-              </td>
-              <td class="py-2.5 pr-3 font-semibold text-slate-500">{{ fenomenaMap[k.fenomena_id] ?? '—' }}</td>
-              <td v-if="adaSkor" class="py-2.5 pr-3 font-extrabold" :class="skorClass(k.skor)">{{ k.skor ?? '—' }}</td>
+              <td class="py-2.5 pr-3 font-semibold text-slate-500">{{ fenomenaMap[k.phenomenon_id] ?? '—' }}</td>
+              <td class="py-2.5 pr-3 font-extrabold" :class="k.nilai_guru !== null && k.nilai_guru !== undefined ? 'text-violet-600' : 'text-slate-400'">{{ k.nilai_guru ?? '—' }}</td>
               <td class="py-2.5 pr-3 font-semibold text-slate-500 whitespace-nowrap">{{ formatTanggal(k.created_at) }}</td>
               <td class="py-2.5">
                 <span class="inline-flex items-center gap-1.5">
@@ -133,13 +127,13 @@
                 <p class="font-extrabold text-slate-700 truncate">{{ k.siswa?.nama_lengkap ?? '—' }}</p>
                 <p class="text-xs font-bold text-slate-400 mt-0.5 truncate">{{ k.siswa?.kelas ?? '—' }} • {{ fenomenaMap[k.fenomena_id] ?? '—' }}</p>
               </div>
-              <span class="pill shrink-0" :class="k.app === 'kotak' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'">{{ k.app === 'kotak' ? '📦' : '🌟' }}</span>
+              <span class="pill shrink-0 bg-emerald-100 text-emerald-700">🌟</span>
             </div>
             <div class="flex items-center justify-between mt-3">
               <p class="text-xs font-bold text-slate-400">{{ formatTanggal(k.created_at) }}</p>
               <p class="text-sm font-extrabold flex items-center gap-1.5">
-                <span v-if="adaSkor" :class="skorClass(k.skor)">Skor {{ k.skor ?? '—' }}</span>
-                <span v-if="k.nilai_guru !== null && k.nilai_guru !== undefined" class="text-violet-600">✓</span>
+                <span v-if="k.nilai_guru !== null && k.nilai_guru !== undefined" class="text-violet-600">Nilai {{ k.nilai_guru }} ✓</span>
+                <span v-else class="text-slate-400">Belum dinilai</span>
                 <span>👁️</span>
               </p>
             </div>
@@ -206,7 +200,9 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'app', middleware: 'guru-auth' })
+import { FENOMENA } from '~/data/fenomena'
+
+definePageMeta({ layout: 'app', middleware: 'auth-bff' })
 
 const supabase = useSupabase()
 const supabaseReady = useSupabaseReady()
@@ -214,20 +210,22 @@ const supabaseReady = useSupabaseReady()
 const memuat = ref(false)
 const daftarSiswa = ref<any[]>([])
 const daftarKarya = ref<any[]>([])
-const fenomenaMap = ref<Record<number, string>>({})
+// Nama fenomena dari data lokal (phenomenon_id works berupa slug teks).
+const fenomenaMap = ref<Record<string, string>>(
+  Object.fromEntries(FENOMENA.map(f => [f.id, f.nama])),
+)
 const jmlRefleksi = ref(0)
-// false bila kolom `skor` belum ada di database → kolom skor disembunyikan
-const adaSkor = ref(true)
+const galatKarya = ref('')
 
 const filterKelas = ref('')
-const filterApp = ref('')
+const filterNilai = ref('')
 const cariNama = ref('')
 
 const stats = computed(() => ({
   siswa: daftarSiswa.value.length,
   karya: daftarKarya.value.length,
-  kotak: daftarKarya.value.filter(k => k.app === 'kotak').length,
-  limaE: daftarKarya.value.filter(k => k.app === '5e').length,
+  dinilai: daftarKarya.value.filter(k => k.nilai_guru !== null && k.nilai_guru !== undefined).length,
+  belumDinilai: daftarKarya.value.filter(k => k.nilai_guru === null || k.nilai_guru === undefined).length,
   refleksi: jmlRefleksi.value,
 }))
 
@@ -241,7 +239,8 @@ const karyaTampil = computed(() => {
   const q = cariNama.value.toLowerCase().trim()
   return daftarKarya.value.filter(k => {
     if (filterKelas.value && (k.siswa?.kelas ?? '') !== filterKelas.value) return false
-    if (filterApp.value && k.app !== filterApp.value) return false
+    if (filterNilai.value === 'sudah' && (k.nilai_guru === null || k.nilai_guru === undefined)) return false
+    if (filterNilai.value === 'belum' && (k.nilai_guru !== null && k.nilai_guru !== undefined)) return false
     if (q && !(k.siswa?.nama_lengkap ?? '').toLowerCase().includes(q)) return false
     return true
   })
@@ -251,7 +250,7 @@ const siswaTampil = computed(() => {
   const q = cariNama.value.toLowerCase().trim()
   return daftarSiswa.value
     .map(s => {
-      const karya = daftarKarya.value.filter(k => k.siswa_id === s.id)
+      const karya = daftarKarya.value.filter(k => k.user_id === s.id)
       const terakhir = karya.length
         ? karya.map(k => k.created_at).sort().reverse()[0]
         : null
@@ -264,61 +263,46 @@ const siswaTampil = computed(() => {
     })
 })
 
-function skorClass(s: number | null) {
-  if (s === null || s === undefined) return 'text-slate-400'
-  if (s >= 80) return 'text-emerald-600'
-  if (s >= 60) return 'text-amber-600'
-  return 'text-slate-500'
-}
-
 function formatTanggal(s: string) {
   return new Date(s).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
 async function muatSemua() {
-  if (!supabase) return
   memuat.value = true
-  // Tiap query ditangani terpisah: satu kegagalan tidak boleh mengosongkan semuanya.
+  galatKarya.value = ''
+  // Daftar karya dari tabel works via BFF (role guru: karya siswa di
+  // kelasnya, hanya pantun valid). Gagal -> pesan ramah, bukan crash.
   try {
-    const rs = await supabase
-      .from('siswa')
-      .select('id, nama_lengkap, no_absen, kelas, created_at')
-      .order('kelas')
-      .order('nama_lengkap')
-    if (rs.error) throw rs.error
-    daftarSiswa.value = rs.data ?? []
-  } catch (e) { console.error('[dashboard] siswa:', e) }
+    const r = await $fetch<{ data: { items: any[] } }>('/api/v1/works?limit=500')
+    daftarKarya.value = (r.data.items || []).map(w => ({
+      ...w,
+      siswa: { nama_lengkap: w.users?.nama_lengkap ?? '—', kelas: w.kelas ?? null },
+    }))
+  } catch (e) {
+    console.error('[dashboard] karya:', e)
+    daftarKarya.value = []
+    galatKarya.value = 'Karya belum bisa dimuat. Periksa koneksi lalu tekan Muat Ulang.'
+  }
 
-  try {
-    const FIELDS = 'id, siswa_id, app, fenomena_id, pola_id, created_at, siswa:siswa_id(nama_lengkap, kelas)'
-    const { data, fitur } = await fetchKaryaList(
-      [
-        { fields: `${FIELDS}, skor, nilai_guru`, fitur: { skor: true, penilaian: true } },
-        { fields: `${FIELDS}, skor`, fitur: { skor: true, penilaian: false } },
-        { fields: FIELDS, fitur: { skor: false, penilaian: false } },
-      ],
-      (fields) => supabase.from('karya')
-        .select(fields)
-        .order('created_at', { ascending: false })
-        .limit(500),
-    )
-    daftarKarya.value = data
-    adaSkor.value = fitur.skor
-  } catch (e) { console.error('[dashboard] karya:', e) }
+  // Tiap query langsung ke Supabase ditangani terpisah: satu kegagalan
+  // tidak boleh mengosongkan semuanya.
+  if (supabase) {
+    try {
+      const rs = await supabase
+        .from('siswa')
+        .select('id, nama_lengkap, no_absen, kelas, created_at')
+        .order('kelas')
+        .order('nama_lengkap')
+      if (rs.error) throw rs.error
+      daftarSiswa.value = rs.data ?? []
+    } catch (e) { console.error('[dashboard] siswa:', e) }
 
-  try {
-    const rf = await supabase.from('fenomena').select('id, nama')
-    if (rf.error) throw rf.error
-    const m: Record<number, string> = {}
-    for (const f of (rf.data ?? [])) m[f.id] = f.nama
-    fenomenaMap.value = m
-  } catch (e) { console.error('[dashboard] fenomena:', e) }
-
-  try {
-    const rr = await supabase.from('refleksi').select('id', { count: 'exact', head: true })
-    if (rr.error) throw rr.error
-    jmlRefleksi.value = rr.count ?? 0
-  } catch (e) { console.error('[dashboard] refleksi:', e) }
+    try {
+      const rr = await supabase.from('refleksi').select('id', { count: 'exact', head: true })
+      if (rr.error) throw rr.error
+      jmlRefleksi.value = rr.count ?? 0
+    } catch (e) { console.error('[dashboard] refleksi:', e) }
+  }
 
   memuat.value = false
 }

@@ -3,29 +3,41 @@
      Periksa / setelah penyelesaian). Setiap pemeriksaan/penyelesaian yang
      belum semua benar menandai "pernah salah" (penentu gerbang Ekspresikan).
      Misi selesai hanya bila semua jawaban benar — salah bisa diperbaiki
-     sampai benar, seperti perilaku v2. -->
+     sampai benar, seperti perilaku v2.
+     Tampilan: tiap misi punya warna + emoji sendiri (GAYA_MISI di
+     utils/fenomena-ui.ts, konsisten di semua fenomena); kartu judul memakai
+     gradasi warna fenomena (GAYA_FENOMENA) sebagai aksen dasar. UI saja —
+     logika misi/penilaian tidak berubah. -->
 <template>
   <div class="space-y-5">
     <!-- Navigasi misi -->
     <div class="flex gap-2 justify-center flex-wrap">
       <button v-for="(m, i) in misi" :key="i" @click="bukaMisi(i)" :disabled="!bisaBuka(i)"
         :class="['pill !px-4 !py-2 border-2 transition text-sm',
-          i === misiAktif ? '!bg-teal-600 !text-white !border-teal-600' :
-          misiSelesai[i] ? '!bg-emerald-100 !border-emerald-400 text-emerald-700' :
-          bisaBuka(i) ? 'bg-white border-slate-200 hover:border-teal-300' : 'bg-slate-100 border-slate-200 text-slate-400']">
-        {{ misiSelesai[i] ? '✓ ' : '' }}Misi {{ i + 1 }}
+          i === misiAktif ? gayaMisiIdx(i).aktif :
+          misiSelesai[i] ? gayaMisiIdx(i).selesai :
+          bisaBuka(i) ? 'bg-white border-slate-200 ' + gayaMisiIdx(i).hoverBorder : 'bg-slate-100 border-slate-200 text-slate-400']">
+        {{ gayaMisiIdx(i).emoji }} {{ misiSelesai[i] ? '✓ ' : '' }}Misi {{ i + 1 }}
       </button>
     </div>
 
-    <div v-if="misiAktifData" class="card !rounded-2xl p-5">
-      <p class="font-display font-bold text-slate-700">{{ misiAktifData.judul }}</p>
-      <p v-if="misiAktifData.instruksi" class="text-sm font-semibold text-slate-500 mt-1">{{ misiAktifData.instruksi }}</p>
+    <div v-if="misiAktifData" class="card !rounded-2xl p-5 border-2 bg-gradient-to-br" :class="gayaFenomena.tile">
+      <div class="h-1.5 rounded-full mb-3" :class="gayaMisi.bar" />
+      <div class="flex items-start gap-3">
+        <span class="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-sm" :class="gayaMisi.cincin">{{ gayaMisi.emoji }}</span>
+        <div class="min-w-0">
+          <p class="font-display font-bold text-slate-700">{{ misiAktifData.judul }}</p>
+          <p class="text-xs font-bold mt-0.5" :class="gayaMisi.teks">Misi {{ misiAktif + 1 }} dari 4 • {{ fenomena?.icon }} {{ fenomena?.nama }}</p>
+          <p v-if="misiAktifData.instruksi" class="text-sm font-semibold text-slate-500 mt-1">{{ misiAktifData.instruksi }}</p>
+        </div>
+      </div>
     </div>
 
     <!-- ══════════ BENAR-SALAH / KUIS / PILIH-TINDAKAN ══════════ -->
     <template v-if="tipeAktif === 'benar-salah' || tipeAktif === 'kuis' || tipeAktif === 'pilih-tindakan'">
       <div v-for="(s, si) in soalAktif" :key="si" class="card !rounded-2xl p-4">
-        <p class="font-semibold text-slate-700 text-sm mb-3">{{ si + 1 }}. {{ s.teks }}</p>
+        <div class="h-1.5 rounded-full mb-3" :class="gayaMisi.bar" />
+        <p class="font-semibold text-slate-700 text-sm mb-3"><span class="inline-flex w-6 h-6 rounded-full items-center justify-center font-display font-bold text-xs mr-1.5 align-middle" :class="gayaMisi.badge">{{ si + 1 }}</span>{{ s.teks }}</p>
         <div :class="tipeAktif === 'benar-salah' ? 'flex gap-2' : 'space-y-2'">
           <button v-for="(p, pi) in pilihanSoal(s)" :key="pi" @click="jawab(si, pi)" :disabled="terkunciItem(si)"
             :class="kelasPilihan(si, pi, p)">
@@ -48,7 +60,7 @@
       <p class="text-center text-sm font-bold text-slate-500">Ketuk satu wadah untuk memilihnya, lalu ketuk barang untuk memasukkannya.</p>
       <div class="grid grid-cols-2 gap-3 items-start">
         <div v-for="k in misiAktifData.data.kelompok" :key="k" @click="st.kelompokAktif = k"
-          :class="['rounded-2xl border-2 p-3 transition cursor-pointer', st.kelompokAktif === k ? '!border-sky-400 bg-sky-50' : 'border-slate-200 bg-white']">
+          :class="['rounded-2xl border-2 p-3 transition cursor-pointer', st.kelompokAktif === k ? gayaMisi.dipilih : 'border-slate-200 bg-white']">
           <p class="text-center font-bold text-sm text-slate-700">{{ k }}</p>
           <p class="text-[11px] font-bold text-slate-500 text-center">{{ isiKelompok(k).length }} item di dalam</p>
           <div v-if="isiKelompok(k).length" class="mt-2 space-y-1.5">
@@ -62,7 +74,7 @@
       </div>
       <div class="flex flex-wrap gap-2 justify-center">
         <button v-for="(it, i) in sisaPilah" :key="i" @click="tempatkan(i)"
-          class="pill !px-4 !py-2 bg-white border-2 hover:border-sky-300 transition text-sm">{{ it.teks }}</button>
+          :class="['pill !px-4 !py-2 bg-white border-2 transition text-sm', gayaMisi.hoverBorder]">{{ it.teks }}</button>
       </div>
       <p v-if="!st.kelompokAktif && sisaPilah.length" class="text-center text-xs font-bold text-amber-600">Pilih dulu wadahnya, ya 👆</p>
       <p v-if="!sisaPilah.length" class="text-center font-bold text-sm" :class="pilahBenar ? 'text-emerald-600' : 'text-amber-600'">
@@ -76,13 +88,13 @@
       <p class="text-sm font-bold text-slate-500">Ketuk baris sesuai urutan yang benar:</p>
       <div class="space-y-2">
         <div v-for="(b, i) in st.urutan" :key="i" class="card !rounded-2xl p-3.5 flex items-center gap-3">
-          <span class="w-7 h-7 rounded-full bg-violet-100 text-violet-700 font-bold text-sm flex items-center justify-center">{{ i + 1 }}</span>
+          <span class="w-7 h-7 rounded-full font-bold text-sm flex items-center justify-center" :class="gayaMisi.badge">{{ i + 1 }}</span>
           <p class="font-display font-semibold text-slate-700">{{ b }}</p>
         </div>
       </div>
       <div class="flex flex-wrap gap-2">
         <button v-for="(b, i) in sisaAcak" :key="i" @click="pilihLarik(i)"
-          class="pill !px-4 !py-2 bg-white border-2 hover:border-violet-300 transition text-sm">{{ b }}</button>
+          :class="['pill !px-4 !py-2 bg-white border-2 transition text-sm', gayaMisi.hoverBorder]">{{ b }}</button>
       </div>
       <button v-if="st.urutan.length" class="btn-soft w-full" @click="batalLarik">↩️ Batalkan terakhir</button>
       <p v-if="hasilSusun !== null" class="text-center font-bold" :class="hasilSusun ? 'text-emerald-600' : 'text-rose-500'">
@@ -120,7 +132,7 @@
           :class="['pill !px-4 !py-2 border-2 transition text-sm',
             st.diPeriksa && st.dipilih.includes(k)
               ? (benarKataKelompok(k) ? '!bg-emerald-100 !border-emerald-400' : '!bg-rose-100 !border-rose-400')
-              : (st.dipilih.includes(k) ? '!bg-violet-100 !border-violet-400' : 'bg-white hover:border-violet-300')]">{{ k }}</button>
+              : (st.dipilih.includes(k) ? gayaMisi.dipilih : 'bg-white ' + gayaMisi.hoverBorder)]">{{ k }}</button>
       </div>
       <button v-if="st.dipilih.length && !misiSelesai[misiAktif]" class="btn-primary w-full" @click="periksaKelompok">🔍 Periksa Pilihan</button>
       <p v-if="st.diPeriksa && !kelompokBenar" class="text-center font-bold text-sm text-rose-500">Belum tepat — perbaiki pilihanmu, lalu periksa lagi.</p>
@@ -131,7 +143,7 @@
       <div v-for="(l, i) in misiAktifData.data.larik" :key="i" class="card !rounded-2xl p-4">
         <p class="font-display font-semibold text-slate-700 mb-2">{{ l.teks }}</p>
         <div class="flex items-center gap-2 flex-wrap">
-          <button :disabled="st.terbukti.includes(i)" class="pill !px-4 !py-2 bg-white border-2 hover:border-violet-300 transition text-sm font-bold disabled:opacity-50" @click="tepuk(i)">👏 Tepuk</button>
+          <button :disabled="st.terbukti.includes(i)" :class="['pill !px-4 !py-2 bg-white border-2 transition text-sm font-bold disabled:opacity-50', gayaMisi.hoverBorder]" @click="tepuk(i)">👏 Tepuk</button>
           <span class="bg-conlow rounded-xl px-3 py-2.5 font-semibold text-ink text-center min-w-14">{{ st.hitungan[i] ?? 0 }}</span>
           <span class="text-sm font-bold text-slate-500">suku kata</span>
           <span v-if="st.dicek" class="text-sm font-bold" :class="Number(st.hitungan[i]) === l.kunci ? 'text-emerald-600' : 'text-rose-500'">
@@ -149,7 +161,7 @@
       <p class="text-center text-sm font-bold text-slate-500">Ketuk satu keranjang untuk memilihnya, lalu ketuk baris untuk memasukkannya.</p>
       <div class="grid grid-cols-2 gap-3 items-start" :class="misiAktifData.data.keranjang.length > 2 ? 'sm:grid-cols-3' : ''">
         <div v-for="k in misiAktifData.data.keranjang" :key="k" @click="st.kelompokAktif = k"
-          :class="['rounded-2xl border-2 p-3 transition cursor-pointer', st.kelompokAktif === k ? '!border-sky-400 bg-sky-50' : 'border-slate-200 bg-white']">
+          :class="['rounded-2xl border-2 p-3 transition cursor-pointer', st.kelompokAktif === k ? gayaMisi.dipilih : 'border-slate-200 bg-white']">
           <p class="text-center font-bold text-sm text-slate-700">🧺 {{ k }}</p>
           <p class="text-[11px] font-bold text-slate-500 text-center">{{ isiKeranjang(k).length }} baris di dalam</p>
           <div v-if="isiKeranjang(k).length" class="mt-2 space-y-1.5">
@@ -162,7 +174,7 @@
       </div>
       <div class="flex flex-wrap gap-2 justify-center">
         <button v-for="(b, i) in sisaKeranjang" :key="i" @click="tempatkanKeranjang(i)"
-          class="pill !px-4 !py-2 bg-white border-2 hover:border-sky-300 transition text-sm">{{ b.teks }}</button>
+          :class="['pill !px-4 !py-2 bg-white border-2 transition text-sm', gayaMisi.hoverBorder]">{{ b.teks }}</button>
       </div>
       <p v-if="!st.kelompokAktif && sisaKeranjang.length" class="text-center text-xs font-bold text-amber-600">Pilih dulu keranjangnya, ya 👆</p>
       <button v-if="!sisaKeranjang.length && !misiSelesai[misiAktif]" class="btn-primary w-full" @click="periksaKeranjang">🔍 Periksa Kelompok</button>
@@ -180,7 +192,7 @@
         <p class="text-sm font-bold text-slate-600 mb-2">Rumpang ({{ n }}):</p>
         <div class="flex flex-wrap gap-2">
           <button v-for="p in misiAktifData.data.pilihan" :key="p" @click="st.pilihan[n] = p"
-            :class="['pill !px-4 !py-2 border-2 transition text-sm', st.pilihan[n] === p ? (st.diPeriksa ? (p === misiAktifData.data.kunci[n] ? '!bg-emerald-100 !border-emerald-400' : '!bg-rose-100 !border-rose-400') : '!bg-violet-100 !border-violet-400') : 'bg-white hover:border-violet-300']">{{ p }}</button>
+            :class="['pill !px-4 !py-2 border-2 transition text-sm', st.pilihan[n] === p ? (st.diPeriksa ? (p === misiAktifData.data.kunci[n] ? '!bg-emerald-100 !border-emerald-400' : '!bg-rose-100 !border-rose-400') : gayaMisi.dipilih) : 'bg-white ' + gayaMisi.hoverBorder]">{{ p }}</button>
         </div>
       </div>
       <button v-if="st.pilihan[1] && st.pilihan[2] && !misiSelesai[misiAktif]" class="btn-primary w-full" @click="periksaRumpang">🔍 Periksa Jawaban</button>
@@ -199,7 +211,7 @@
       </div>
       <div class="flex flex-wrap gap-2 justify-center">
         <button v-for="p in misiAktifData.data.pilihan" :key="p" @click="st.pilihan = p"
-          :class="['pill !px-4 !py-2 border-2 transition text-sm', st.pilihan === p ? (st.diPeriksa ? (p === misiAktifData.data.kunci ? '!bg-emerald-100 !border-emerald-400' : '!bg-rose-100 !border-rose-400') : '!bg-violet-100 !border-violet-400') : 'bg-white hover:border-violet-300']">{{ p }}</button>
+          :class="['pill !px-4 !py-2 border-2 transition text-sm', st.pilihan === p ? (st.diPeriksa ? (p === misiAktifData.data.kunci ? '!bg-emerald-100 !border-emerald-400' : '!bg-rose-100 !border-rose-400') : gayaMisi.dipilih) : 'bg-white ' + gayaMisi.hoverBorder]">{{ p }}</button>
       </div>
       <button v-if="st.pilihan && !misiSelesai[misiAktif]" class="btn-primary w-full" @click="periksaPerbaiki">🔍 Periksa Jawaban</button>
       <div v-if="st.diPeriksa && !perbaikiBenar" class="rounded-xl p-3 text-sm font-semibold bg-rose-50 text-rose-800">
@@ -239,6 +251,8 @@
 
 <script setup lang="ts">
 import { cariRevisi } from '~/data/revisi'
+import { FENOMENA } from '~/data/fenomena'
+import { GAYA_FENOMENA, GAYA_MISI } from '~/utils/fenomena-ui'
 
 const props = defineProps<{ fenomenaId: string; dataTersimpan?: Record<string, any> | null }>()
 const emit = defineEmits(['selesai'])
@@ -247,9 +261,15 @@ const { tandai } = usePernahSalah()
 
 const revisi = computed(() => cariRevisi(props.fenomenaId))
 const misi = computed(() => revisi.value?.misi || [])
+// Aksen dasar: warna + ikon fenomena; aksen misi: warna + emoji per misi
+// (GAYA_MISI, indeks 0–3, sama di semua fenomena).
+const fenomena = computed(() => FENOMENA.find(f => f.id === props.fenomenaId))
+const gayaFenomena = computed(() => GAYA_FENOMENA[fenomena.value?.warna || 'emerald'] || GAYA_FENOMENA.emerald)
 const misiAktif = ref(0)
 const misiSelesai = ref<boolean[]>([false, false, false, false])
 const tersimpan = ref(false)
+const gayaMisi = computed(() => GAYA_MISI[misiAktif.value % 4])
+const gayaMisiIdx = (i: number) => GAYA_MISI[i % 4]
 
 function acak<T>(arr: T[]): T[] {
   const a = [...arr]
@@ -411,7 +431,7 @@ function kelasPilihan(si: number, pi: number, _p: any) {
     const kunci = kunciSoal(soalAktif.value[si], si)
     if (dipilih) return [dasar, st.value.jawaban[si] === kunci ? '!bg-emerald-100 !border-emerald-400' : '!bg-rose-100 !border-rose-400']
   }
-  return [dasar, dipilih ? '!bg-teal-100 !border-teal-400' : 'hover:border-teal-300']
+  return [dasar, dipilih ? gayaMisi.value.dipilih : gayaMisi.value.hoverBorder]
 }
 function jawab(si: number, pi: number) {
   if (terkunciItem(si)) return
@@ -493,7 +513,7 @@ const pasangBenar = computed(() => semuaTerpasang.value && [...petaPasang.value.
 function kelasPasang(sisi: 'kiri' | 'kanan', kata: string) {
   const terikat = sisi === 'kiri' ? kata in (st.value.pasangan || {}) : Object.values(st.value.pasangan || {}).includes(kata)
   const aktif = st.value.aktif?.sisi === sisi && st.value.aktif?.kata === kata
-  return [aktif ? '!bg-violet-100 !border-violet-400' : terikat ? '!bg-sky-100 !border-sky-300' : 'bg-white hover:border-violet-300']
+  return [aktif ? gayaMisi.value.dipilih : terikat ? '!bg-sky-100 !border-sky-300' : 'bg-white ' + gayaMisi.value.hoverBorder]
 }
 function klikPasang(sisi: 'kiri' | 'kanan', kata: string) {
   if (misiSelesai.value[misiAktif.value]) return

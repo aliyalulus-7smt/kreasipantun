@@ -47,6 +47,56 @@ export const IKON_TAHAP: Record<string, string> = {
   evaluasi: '⭐',
 }
 
+/**
+ * Gaya per misi Eksplorasi (indeks 0–3, konsisten di semua fenomena).
+ * Satu warna + satu emoji per misi; semua kelas Tailwind tertulis lengkap
+ * sebagai string statis agar terbaca JIT (jangan dirangkai dinamis).
+ * - Misi 1 🔎 sky (mengamati), Misi 2 🧩 amber (memilah),
+ *   Misi 3 🎯 violet (membidik), Misi 4 🏆 emerald (menang).
+ */
+export interface GayaMisi {
+  emoji: string
+  /** Pil misi aktif di navigasi. */
+  aktif: string
+  /** Pil misi yang sudah selesai di navigasi. */
+  selesai: string
+  /** Hover border untuk pil/tombol yang bisa dibuka. */
+  hoverBorder: string
+  /** Keadaan terpilih (jawaban/wadah/kelompok yang dipilih). */
+  dipilih: string
+  /** Strip aksen di atas kartu soal. */
+  bar: string
+  /** Lencana kecil (nomor soal / "Misi N dari 4"). */
+  badge: string
+  /** Teks aksen. */
+  teks: string
+  /** Lingkaran emoji di kartu judul. */
+  cincin: string
+}
+
+export const GAYA_MISI: GayaMisi[] = [
+  {
+    emoji: '🔎', aktif: '!bg-sky-600 !text-white !border-sky-600',
+    selesai: '!bg-sky-100 !border-sky-400 text-sky-700', hoverBorder: 'hover:border-sky-300',
+    dipilih: '!bg-sky-100 !border-sky-400', bar: 'bg-sky-400', badge: 'bg-sky-100 text-sky-700', teks: 'text-sky-600', cincin: 'bg-sky-500 text-white',
+  },
+  {
+    emoji: '🧩', aktif: '!bg-amber-500 !text-white !border-amber-500',
+    selesai: '!bg-amber-100 !border-amber-400 text-amber-700', hoverBorder: 'hover:border-amber-300',
+    dipilih: '!bg-amber-100 !border-amber-400', bar: 'bg-amber-400', badge: 'bg-amber-100 text-amber-700', teks: 'text-amber-600', cincin: 'bg-amber-500 text-white',
+  },
+  {
+    emoji: '🎯', aktif: '!bg-violet-600 !text-white !border-violet-600',
+    selesai: '!bg-violet-100 !border-violet-400 text-violet-700', hoverBorder: 'hover:border-violet-300',
+    dipilih: '!bg-violet-100 !border-violet-400', bar: 'bg-violet-400', badge: 'bg-violet-100 text-violet-700', teks: 'text-violet-600', cincin: 'bg-violet-500 text-white',
+  },
+  {
+    emoji: '🏆', aktif: '!bg-emerald-600 !text-white !border-emerald-600',
+    selesai: '!bg-emerald-100 !border-emerald-400 text-emerald-700', hoverBorder: 'hover:border-emerald-300',
+    dipilih: '!bg-emerald-100 !border-emerald-400', bar: 'bg-emerald-400', badge: 'bg-emerald-100 text-emerald-700', teks: 'text-emerald-600', cincin: 'bg-emerald-500 text-white',
+  },
+]
+
 /** Format waktu ramah: "Hari ini, 09.41" / "Kemarin, 16.05" / "12 Okt 2026, 10.12". */
 export function waktuRamah(ms: number): string {
   const d = new Date(ms)

@@ -1,0 +1,59 @@
+import { useServiceDb } from '../../../../utils/db'
+import { getSessionUser } from '../../../../utils/session'
+import { ambilKarya, aksesKarya, isMissingColumn, kelasUntukPengguna } from '../../../../utils/works-akses'
+import { FENOMENA } from '../../../../../data/fenomena'
+
+/**
+ * GET /api/v1/works/[id] — detail satu karya untuk guru.
+ * Toleran kolom: bila kolom penilaian (nilai_guru/komentar_guru/
+ * dinilai_at) belum ada di DB, karya dikembalikan TANPA field penilaian
+ * + flag fiturPenilaian:false (bukan crash).
+ */
+export default defineEventHandler(async (event) => {
+  const user = await getSessionUser(event)
+  if (!user || user.role !== 'guru') throw createError({ statusCode: 403, message: 'Hanya guru.' })
+
+  const id = String(getRouterParam(event, 'id') || '')
+  if (!id) throw createError({ statusCode: 400, message: 'ID karya wajib diisi.' })
+  const db = useServiceDb()
+
+  const work = await ambilKarya(db, id)
+  if (!work) throw createError({ statusCode: 404, message: 'Karya tidak ditemukan.' })
+  const peran = await aksesKarya(db, user, work)
+  if (peran !== 'guru') throw createError({ statusCode: 403, message: 'Bukan siswa kelasmu.' })
+
+  // Coba varian lengkap dulu; bila kolom penilaian belum ada, mundur
+  // ke varian tanpa kolom itu.
+  let fiturPenilaian = true
+  let row: any = null
+  const lengkap = await db.from('works')
+    .select('id, user_id, phenomenon_id, judul, larik1, larik2, larik3, larik4, is_final, nilai_guru, komentar_guru, dinilai_at, created_at, updated_at, users!inner(nama_lengkap, no_absen)')
+    .eq('id', id).maybeSingle()
+  if (lengkap.error) {
+    if (!isMissingColumn(lengkap.error)) throw createError({ statusCode: 500, message: 'Gagal memuat karya.' })
+    fiturPenilaian = false
+    const minimal = await db.from('works')
+      .select('id, user_id, phenomenon_id, judul, larik1, larik2, larik3, larik4, is_final, created_at, updated_at, users!inner(nama_lengkap, no_absen)')
+      .eq('id', id).maybeSingle()
+    if (minimal.error || !minimal.data) throw createError({ statusCode: 500, message: 'Gagal memuat karya.' })
+    row = minimal.data
+  } else {
+    row = lengkap.data
+  }
+  if (!row) throw createError({ statusCode: 404, message: 'Karya tidak ditemukan.' })
+
+  const petaKelas = await kelasUntukPengguna(db, [row.user_id])
+  const karya = {
+    ...row,
+    // Bentuk yang dipakai halaman guru (kompatibel dengan tampilan lama):
+    siswa: {
+      nama_lengkap: row.users?.nama_lengkap ?? '—',
+      no_absen: row.users?.no_absen ?? null,
+      kelas: petaKelas.get(row.user_id) || null,
+    },
+    fenomena: { nama: FENOMENA.find(f => f.id === row.phenomenon_id)?.nama || row.phenomenon_id },
+    baris1: row.larik1, baris2: row.larik2, baris3: row.larik3, baris4: row.larik4,
+    skor: null,
+  }
+  return { data: { karya, fiturPenilaian } }
+})

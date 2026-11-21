@@ -165,27 +165,11 @@
           <div class="w-7 h-7 rounded-lg bg-[#A3E635]/20 flex items-center justify-center text-[#006C49]">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
           </div>
-          <h2 class="font-display font-bold text-lg text-ink">Belajar Pantun Seperti Bermain Game!</h2>
+          <h2 class="font-display font-bold text-lg text-ink">Belajar Pantun dengan Menyenangkan</h2>
         </div>
         <p class="text-[13px] font-medium text-muted mb-3 leading-relaxed">
-          Selesaikan 5 tahap seru: Kenali Fenomena, Eksplorasi Fenomena, Ekspresikan Pengetahuan, Asah Kreativitas, dan Evaluasi bait pantunmu.
+          Selesaikan 5 tahap seru: Kenali Fenomena, Eksplorasi Fenomena, Ekspresikan Pengetahuan, Asah Kreativitas, dan evaluasi karya.
         </p>
-        <div class="grid grid-cols-2 gap-2">
-          <div class="flex items-center gap-2 p-2.5 rounded-xl bg-conlow">
-            <div class="w-6 h-6 rounded-md bg-psky/20 text-psky flex items-center justify-center font-display font-bold text-xs shrink-0">A</div>
-            <div class="flex flex-col min-w-0">
-              <span class="text-xs font-bold text-ink leading-tight">8 - 12 Suku Kata</span>
-              <span class="text-[13px] font-medium text-muted leading-tight">Tiap baris pas ritmenya</span>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 p-2.5 rounded-xl bg-conlow">
-            <div class="w-6 h-6 rounded-md bg-[#8B5CF6]/20 text-[#8B5CF6] flex items-center justify-center font-display font-bold text-xs shrink-0">B</div>
-            <div class="flex flex-col min-w-0">
-              <span class="text-xs font-bold text-ink leading-tight">Pola Rima A-B-A-B</span>
-              <span class="text-[13px] font-medium text-muted leading-tight">Sampiran &amp; isi berpadu</span>
-            </div>
-          </div>
-        </div>
       </div>
       <!-- Identitas media, petunjuk penggunaan, tujuan pembelajaran (Hlm 1 konsep) -->
       <div class="bg-white rounded-2xl p-4 shadow-sm mb-4">

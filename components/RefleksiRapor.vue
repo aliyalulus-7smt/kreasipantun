@@ -44,7 +44,7 @@
     <div class="card !rounded-2xl p-5 md:p-6 text-center border-2" :class="punyaLencana ? '!border-amber-300 bg-gradient-to-br from-amber-50 to-yellow-50' : '!border-sky-200 bg-sky-50/60'">
       <p class="font-display font-bold text-slate-700 mb-3">📜 Rapor Menulis Pantun</p>
       <template v-if="punyaLencana && lencana">
-        <p class="text-5xl mb-2">🏅</p>
+        <img :src="lencana.gambar" :alt="'Lencana ' + lencana.nama" class="w-36 mx-auto mb-2" />
         <p class="text-amber-500 font-extrabold tracking-widest">★ ★ ★ ★ ★</p>
         <p class="font-display font-extrabold text-lg text-slate-800 mt-1">Kartu Apresiasi — {{ namaFenomena }}</p>
         <p class="font-display font-bold text-amber-700 mt-1">Lencana: {{ lencana.nama }}</p>
@@ -72,6 +72,11 @@ const props = defineProps<{ fenomenaId: string; dataTersimpan?: Record<string, a
 const emit = defineEmits(['selesai'])
 const { antrekan } = useOutbox()
 const { punya } = useLencana()
+const { serverFenomena, muat } = useLencanaServer()
+// Fallback server: lencana tetap tampil walau localStorage perangkat kosong
+// (mis. diraih sebelum Simpan, atau ganti perangkat). Diambil sekali saat
+// mount; gagal = dianggap tidak ada, render tidak diblokir.
+onMounted(() => { muat() })
 
 const jawaban = ref<Record<number, boolean>>({ ...(props.dataTersimpan?.pernyataan || {}) })
 const refleksiBebas = ref(props.dataTersimpan?.refleksi || '')
@@ -79,7 +84,7 @@ const tersimpan = ref(!!props.dataTersimpan)
 
 const namaFenomena = computed(() => FENOMENA.find(f => f.id === props.fenomenaId)?.nama || props.fenomenaId)
 const lencana = computed(() => cariLencana(props.fenomenaId))
-const punyaLencana = computed(() => punya(props.fenomenaId))
+const punyaLencana = computed(() => punya(props.fenomenaId) || (serverFenomena.value || []).includes(props.fenomenaId))
 const motivasi = computed(() => (props.fenomenaId === 'hidup-sehat' ? MOTIVASI_TERAKHIR : MOTIVASI_STANDAR))
 
 function jawab(i: number, v: boolean) { jawaban.value = { ...jawaban.value, [i]: v } }

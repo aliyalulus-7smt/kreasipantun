@@ -7,7 +7,8 @@
 <template>
   <div class="space-y-5">
     <div class="card !rounded-2xl p-5 text-center" :class="ruang === 'apresiasi' ? 'bg-amber-50/70 border !border-amber-200' : 'bg-sky-50/70 border !border-sky-200'">
-      <p class="text-3xl mb-2">{{ ruang === 'apresiasi' ? '🏅' : '🪞' }}</p>
+      <img v-if="ruang === 'apresiasi' && lencana" :src="lencana.gambar" :alt="'Lencana ' + lencana.nama" class="w-14 mx-auto mb-2" />
+      <p v-else class="text-3xl mb-2">🪞</p>
       <p class="font-display font-extrabold text-lg text-slate-800">
         {{ ruang === 'apresiasi' ? 'Kamu masuk Ruang Apresiasi!' : 'Kamu masuk Ruang Refleksi' }}
       </p>
@@ -20,7 +21,7 @@
 
     <!-- ── RUANG APRESIASI ── -->
     <div v-if="ruang === 'apresiasi' && lencana" class="card !rounded-2xl p-5 md:p-6 text-center border-2 !border-amber-300 bg-gradient-to-br from-amber-50 to-yellow-50">
-      <p class="text-5xl mb-2">🏅</p>
+      <img :src="lencana.gambar" :alt="'Lencana ' + lencana.nama" class="w-36 mx-auto mb-2" />
       <p class="text-amber-500 font-extrabold tracking-widest">★ ★ ★ ★ ★</p>
       <p class="font-display font-extrabold text-xl text-slate-800 mt-1">Lencana: {{ lencana.nama }}</p>
       <p class="text-sm font-semibold text-slate-600 mt-2 leading-relaxed">{{ lencana.pesan }}</p>
@@ -80,6 +81,16 @@ if (props.dataTersimpan?.ruang === 'apresiasi' || props.dataTersimpan?.ruang ===
   const flag = pernahSalah(props.fenomenaId)
   ruang.value = flag === false ? 'apresiasi' : 'refleksi'
 }
+
+// Lencana dicatat SEGERA saat ruang ditentukan 'apresiasi' — bukan hanya
+// saat "Simpan Jawaban" ditekan. Kartu Ruang Apresiasi sudah menampilkan
+// lencana dan berjanji "tersimpan di Galeri Karya dan Rapor" sebelum simpan,
+// jadi penanda harus ada sejak di sini. beri() idempotent: bila lencana
+// sudah dimiliki, panggilan berikutnya tidak menambah entri baru.
+// (Setup bisa jalan di server saat SSR — di sana beri() no-op karena
+// import.meta.client false; onMounted di bawah mengulanginya di klien.)
+if (ruang.value === 'apresiasi') beri(props.fenomenaId)
+onMounted(() => { if (ruang.value === 'apresiasi') beri(props.fenomenaId) })
 
 const jawaban = ref<string[]>([...(props.dataTersimpan?.jawaban || [])])
 while (jawaban.value.length < 7) jawaban.value.push('')
