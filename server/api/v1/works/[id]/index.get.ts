@@ -55,5 +55,16 @@ export default defineEventHandler(async (event) => {
     baris1: row.larik1, baris2: row.larik2, baris3: row.larik3, baris4: row.larik4,
     skor: null,
   }
+
+  // Centang guru (migrasi 004): bila kolom belum ada, form penilaian
+  // rubrik dianggap belum tersedia (halaman menampilkan peringatan).
+  let centangGuru: string[] | null = null
+  const probeCentang = await db.from('works').select('centang_guru').eq('id', id).maybeSingle()
+  if (probeCentang.error) {
+    if (isMissingColumn(probeCentang.error)) fiturPenilaian = false
+  } else if (Array.isArray(probeCentang.data?.centang_guru)) {
+    centangGuru = probeCentang.data.centang_guru
+  }
+  karya.centang_guru = centangGuru
   return { data: { karya, fiturPenilaian } }
 })

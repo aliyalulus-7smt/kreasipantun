@@ -1,4 +1,5 @@
 import { cekPantunBenar } from '../../utils/validatePantun'
+import { ID_ASPEK_PENILAIAN, normalisasiCentang } from '../../data/penilaian'
 
 /**
  * Helper bersama endpoint karya (galeri teman, like/komentar, penilaian
@@ -124,4 +125,41 @@ export function karyaValid(work: { larik1: string; larik2: string; larik3: strin
  */
 export function kenaliSelesai(selesai: Record<string, boolean>, fenomenaId: string): boolean {
   return !!selesai[`${fenomenaId}:kenali`]
+}
+
+/** Bentuk ringkasan penilaian teman: jumlah penilai + centang per aspek. */
+export type RingkasanPenilaian = {
+  total_penilai: number
+  per_aspek: Record<string, number>
+}
+
+/** Ringkasan kosong (semua aspek 0) — dipakai saat tabel belum ada. */
+export function ringkasanPenilaianKosong(): RingkasanPenilaian {
+  return {
+    total_penilai: 0,
+    per_aspek: Object.fromEntries(ID_ASPEK_PENILAIAN.map(id => [id, 0])),
+  }
+}
+
+/**
+ * Ringkasan penilaian teman satu karya dari tabel work_penilaian_teman.
+ * Anonim: hanya jumlah (tanpa nama penilai). Kembalikan null bila tabel
+ * belum ada (migrasi 004 belum diterapkan) — pemanggil yang memutuskan
+ * degradasinya.
+ */
+export async function ringkasanPenilaianTeman(db: any, workId: string): Promise<RingkasanPenilaian | null> {
+  const { data, error } = await db.from('work_penilaian_teman')
+    .select('centang').eq('work_id', workId)
+  if (error) {
+    if (isMissingTable(error)) return null
+    throw error
+  }
+  const ringkasan = ringkasanPenilaianKosong()
+  ringkasan.total_penilai = (data || []).length
+  for (const row of data || []) {
+    for (const id of normalisasiCentang(row?.centang)) {
+      ringkasan.per_aspek[id] = (ringkasan.per_aspek[id] ?? 0) + 1
+    }
+  }
+  return ringkasan
 }
