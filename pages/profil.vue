@@ -15,7 +15,6 @@
         <div class="min-w-0">
           <p class="font-display font-extrabold text-xl text-ink truncate">{{ user?.nama_lengkap }}</p>
           <p class="text-sm font-bold text-slate-400">@{{ user?.username }}</p>
-          <p v-if="user?.no_absen" class="mt-1.5"><span class="pill bg-pfixed text-onfixvar !px-2.5 !py-0.5 text-[11px]">No. Absen {{ user.no_absen }}</span></p>
         </div>
       </div>
     </section>
