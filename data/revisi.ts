@@ -165,7 +165,7 @@ export const REVISI: RevisiFenomena[] = [
     },
     asah: {
       tipe: 'tulis-kata-kunci',
-      instruksi: 'Tuliskan sebuah pantun berdasarkan kata kunci berikut.',
+      instruksi: 'Tuliskan sebuah pantun berdasarkan kata kunci berikut. Kata kunci ditulis pada setiap akhir baris pantun.',
       data: { kataKunci: ['Becak', 'Kayutangan', 'Bijak', 'Kecanduan'] },
     },
   },

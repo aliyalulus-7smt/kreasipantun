@@ -65,7 +65,7 @@
              (bukan lagi tipe/data baseline); Kenali tidak berubah. -->
         <MisiEksplorasi v-else-if="tahapId === 'eksplorasi'" :fenomena-id="fenomena.id" :data-tersimpan="dataTersimpan" @selesai="tandai" />
         <CabangEkspresikan v-else-if="tahapId === 'ekspresikan'" :fenomena-id="fenomena.id" :data-tersimpan="dataTersimpan" @selesai="tandai" />
-        <AsahDuaTugas v-else-if="tahapId === 'asah'" :fenomena-id="fenomena.id" :data-tersimpan="dataTersimpan" @selesai="tandai" />
+        <AsahDuaTugas v-else-if="tahapId === 'asah'" :fenomena-id="fenomena.id" :data-tersimpan="dataTersimpan" :data-kenali="dataKenali" @selesai="tandai" />
         <RefleksiRapor v-else-if="tahapId === 'evaluasi'" :fenomena-id="fenomena.id" :data-tersimpan="dataTersimpan" @selesai="tandai" />
       </template>
     </div>
@@ -140,6 +140,9 @@ const sudahSelesai = computed(() => !!selesai.value[`${route.params.id}:${tahapI
  */
 const dataTersimpan = ref<Record<string, any> | null>(null)
 const dataSiap = ref(false)
+// Khusus asah: jawaban Kenali siswa, untuk kotak pengingat Tugas 2
+// (menampilkan jawaban, bukan pertanyaan pemantik).
+const dataKenali = ref<Record<string, any> | null>(null)
 // Khusus evaluasi: pantun dari tahap Asah siswa, untuk penilaian otomatis
 // (suku kata & sajak a-b-a-b) di daftar periksa.
 const pantunAsah = ref<string[] | null>(null)
@@ -158,6 +161,10 @@ async function muatTersimpan() {
     return changes.find((x: any) => x.phenomenon_id === fid && x.stage_id === stage)?.response_payload || null
   }
   dataTersimpan.value = await ambilPayload(tahapId.value)
+  if (tahapId.value === 'asah') {
+    const kenali = await ambilPayload('kenali')
+    if (kenali?.tanggapan) dataKenali.value = kenali
+  }
   if (tahapId.value === 'evaluasi') {
     const asah = await ambilPayload('asah')
     if (Array.isArray(asah?.baris)) pantunAsah.value = asah.baris

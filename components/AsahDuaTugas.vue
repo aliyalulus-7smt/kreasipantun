@@ -20,11 +20,9 @@
 
     <div>
       <p class="font-display font-bold text-slate-700 mb-3">📝 Tugas 2 — Tulis Pantun dari Kenali</p>
-      <div v-if="kenaliPertanyaan.length" class="card !rounded-2xl p-4 bg-violet-50/70 border !border-violet-100 mb-5">
-        <p class="font-display font-bold text-slate-700 text-sm mb-2">Ingat tahap Kenali — pertanyaan pemantiknya:</p>
-        <ol class="list-decimal list-inside space-y-1 text-sm font-semibold text-slate-600">
-          <li v-for="(t, i) in kenaliPertanyaan" :key="i">{{ t }}</li>
-        </ol>
+      <div v-if="kenaliJawaban" class="card !rounded-2xl p-4 bg-violet-50/70 border !border-violet-100 mb-5">
+        <p class="font-display font-bold text-slate-700 text-sm mb-2">Ingat tahap Kenali — jawabanmu:</p>
+        <p class="text-sm font-semibold text-slate-600 leading-relaxed whitespace-pre-line">{{ kenaliJawaban }}</p>
       </div>
       <TulisForm instruksi="Tuliskan sebuah pantun berdasarkan apa yang kamu pelajari di tahap Kenali fenomena ini." :data="{}" :model-value="baris2" :disabled="tersimpan"
         @update:model-value="baris2 = $event" />
@@ -65,6 +63,11 @@
       </ul>
     </div>
 
+    <div v-if="galatSimpan" class="card !rounded-2xl p-5 border-2 !border-rose-300 bg-rose-50/70">
+      <p class="font-display font-bold text-rose-600">⚠️ Karya belum tersimpan</p>
+      <p class="text-sm font-semibold text-rose-500 mt-1">{{ galatSimpan }}</p>
+    </div>
+
     <button v-if="tersimpan" class="btn-soft w-full" @click="tersimpan = false">✏️ Ubah Karya</button>
     <button v-else class="btn-primary w-full" :disabled="!bisaSimpan" @click="simpan">💾 Simpan Karya</button>
     <p v-if="tersimpan" class="text-center text-emerald-600 font-bold text-sm">✓ Tersimpan</p>
@@ -77,7 +80,7 @@ import { FENOMENA } from '~/data/fenomena'
 import { cekPantunBenar, countLineSyllables, bunyiAkhir } from '~/utils/validatePantun'
 import { barisAwal, cekAkhir, type ModeAkhir } from '~/utils/tugasTulis'
 
-const props = defineProps<{ fenomenaId: string; dataTersimpan?: Record<string, any> | null }>()
+const props = defineProps<{ fenomenaId: string; dataTersimpan?: Record<string, any> | null; dataKenali?: Record<string, any> | null }>()
 const emit = defineEmits(['selesai'])
 const { antrekan } = useOutbox()
 
@@ -85,7 +88,10 @@ const revisi = computed(() => cariRevisi(props.fenomenaId))
 const asah = computed(() => revisi.value?.asah || { tipe: '', instruksi: '', data: {} })
 const fenomena = computed(() => FENOMENA.find(f => f.id === props.fenomenaId))
 const checklist = computed(() => checklistAsah(fenomena.value?.nama || ''))
-const kenaliPertanyaan = computed(() => (fenomena.value?.tahap.kenali.data.pertanyaan || []) as string[])
+// Kotak pengingat Tugas 2 menampilkan JAWABAN siswa di tahap Kenali
+// (tanggapan yang ia tulis), bukan pertanyaan pemantiknya (2 Des 2026).
+// Bila belum ada jawaban tersimpan, kotak disembunyikan.
+const kenaliJawaban = computed(() => String(props.dataKenali?.tanggapan || '').trim())
 
 const judulTugas1 = computed(() => ({
   'tulis-kata-kunci': 'Tulis dari Kata Kunci',
@@ -108,6 +114,7 @@ if (Array.isArray(props.dataTersimpan?.checklist)) {
   props.dataTersimpan!.checklist.forEach((v: any, i: number) => { centang.value[i] = !!v })
 }
 const tersimpan = ref(!!props.dataTersimpan)
+const galatSimpan = ref('')
 
 function pilihTantangan(idx: number) { tantanganKe.value = idx; tantanganDipilih.value = true }
 
@@ -152,6 +159,7 @@ const daftarKurang = computed(() => {
 
 async function simpan() {
   if (!bisaSimpan.value) return
+  galatSimpan.value = ''
   const tugas = [
     { judul: judulTugas1.value, baris: baris1.value.map(b => b.trim()), tantangan: asah.value.data.tantangan?.[tantanganKe.value] || null, tantanganKe: tantanganKe.value },
     { judul: 'Tulis Pantun dari Kenali', baris: baris2.value.map(b => b.trim()) },
@@ -161,8 +169,20 @@ async function simpan() {
     response_payload: { tugas, checklist: checklist.value.map((_, i) => nilaiChecklist(i)) },
     context: { activity_id: `${props.fenomenaId}-asah`, activity_version: 'v2-revisi' },
   })
-  // Simpan kedua karya via BFF (seperti TulisTahap: hanya pantun lolos cek).
+  // Simpan kedua karya via BFF. JANGAN klaim "Tersimpan" bila ada POST
+  // yang gagal (2 Des 2026: kegagalan yang dulu ditelan diam-diam membuat
+  // tahap "Tersimpan" tapi Karya tetap kosong). Karya yang sudah ada di
+  // galeri (larik sama) tidak diposting ulang — cegah duplikat saat
+  // simpan ulang via "Ubah Karya".
+  let sudahAda = new Set<string>()
+  try {
+    const r = await $fetch<{ data: { items: any[] } }>(`/api/v1/works?phenomenon_id=${encodeURIComponent(props.fenomenaId)}&limit=100`)
+    sudahAda = new Set((r.data.items || []).map((w: any) => [w.larik1, w.larik2, w.larik3, w.larik4].map((s: any) => String(s || '').trim()).join('\n')))
+  } catch {}
+  const gagal: string[] = []
   for (const t of tugas) {
+    const kunci = t.baris.join('\n')
+    if (sudahAda.has(kunci)) continue
     try {
       await $fetch('/api/v1/works', {
         method: 'POST',
@@ -172,9 +192,22 @@ async function simpan() {
           is_final: true,
         },
       })
-    } catch {}
+    } catch (e: any) {
+      gagal.push(pesanGalatKarya(e))
+    }
+  }
+  if (gagal.length) {
+    galatSimpan.value = gagal[0]
+    return
   }
   tersimpan.value = true
   emit('selesai')
+}
+function pesanGalatKarya(e: any): string {
+  const status = e?.response?.status || e?.statusCode
+  if (status === 401 || status === 403) return 'Sesi login berakhir. Masuk lagi, lalu tekan Simpan Karya.'
+  const pesan = e?.data?.message || e?.message
+  if (status === 422 && pesan) return String(pesan)
+  return 'Karya gagal tersimpan (gangguan jaringan/server). Periksa koneksi, lalu tekan Simpan Karya lagi.'
 }
 </script>

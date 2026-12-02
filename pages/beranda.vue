@@ -13,7 +13,7 @@
           Siswa Aktif
         </p>
         <div class="mt-4">
-          <RingkasanProgres :fenomena-selesai="fenomenaSelesai" :total-tahap="totalTahap" />
+          <RingkasanProgres :fenomena-selesai="fenomenaSelesai" :total-tahap="totalTahap" :siap="pernahMuat" />
         </div>
       </div>
     </section>

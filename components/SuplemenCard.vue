@@ -1,4 +1,4 @@
-<!-- Kartu Suplemen Materi Pantun — 5 bagian, sama untuk semua fenomena.
+<!-- Kartu Suplemen Materi Pantun — 3 bagian, sama untuk semua fenomena.
      Dipakai di Ruang Refleksi dan Ruang Apresiasi (tahap Ekspresikan). -->
 <template>
   <div class="card !rounded-2xl p-5">

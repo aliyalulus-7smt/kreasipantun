@@ -7,7 +7,7 @@
         </span>
         <div class="min-w-0">
           <p class="font-display font-bold text-sm text-ink leading-tight">Petualangan Pantun</p>
-          <p class="text-[13px] font-semibold text-slate-500 leading-tight">{{ fenomenaSelesai }} dari 8 Fenomena Tuntas</p>
+          <p class="text-[13px] font-semibold text-slate-500 leading-tight">{{ siap ? fenomenaSelesai : '…' }} dari 8 Fenomena Tuntas</p>
         </div>
       </div>
       <span class="px-2.5 py-0.5 rounded-full bg-pfixed text-onfixvar text-xs font-extrabold shrink-0">{{ persen }}%</span>
@@ -18,7 +18,7 @@
     <div class="flex items-center justify-between gap-2 pt-0.5">
       <span class="text-[13px] font-semibold text-slate-500 flex items-center gap-1">
         <span class="material-symbols-outlined text-[16px] text-amber-500">task_alt</span>
-        <strong class="text-ink">{{ totalTahap }} / 40</strong> Tahap Selesai
+        <strong class="text-ink">{{ siap ? totalTahap : '…' }} / 40</strong> Tahap Selesai
       </span>
       <span class="text-[13px] font-bold text-primary text-right">{{ teksSemangat }}</span>
     </div>
@@ -26,9 +26,10 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ fenomenaSelesai: number; totalTahap: number }>()
-const persen = computed(() => Math.round(props.totalTahap / 40 * 100))
+const props = withDefaults(defineProps<{ fenomenaSelesai: number; totalTahap: number; siap?: boolean }>(), { siap: true })
+const persen = computed(() => props.siap ? Math.round(props.totalTahap / 40 * 100) : 0)
 const teksSemangat = computed(() => {
+  if (!props.siap) return 'Memuat progres…'
   if (props.totalTahap >= 40) return 'Luar biasa, semua tuntas! 🎉'
   if (props.totalTahap > 0) return 'Hebat, lanjut terus!'
   return 'Ayo mulai petualanganmu!'

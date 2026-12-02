@@ -51,6 +51,11 @@
 
   <!-- ======== TAB: KARYA SAYA ======== -->
   <template v-if="tab === 'saya'">
+    <div v-if="!loading && asahTanpaKarya.length" class="kp-card p-4 mb-4 border-2 !border-amber-300 bg-amber-50/70">
+      <p class="font-display font-bold text-amber-700 text-sm">⚠️ Ada karya yang belum masuk galeri</p>
+      <p class="text-sm font-semibold text-slate-600 mt-1">Kamu sudah menyelesaikan tahap Asah <b class="text-slate-700">{{ namaFenomena(asahTanpaKarya[0].id) }}</b>, tapi pantunnya belum tersimpan sebagai karya. Buka lagi tahap Asah-nya, lalu tekan Simpan Karya.</p>
+      <NuxtLink :to="`/fenomena/${asahTanpaKarya[0].id}/asah`" class="kp-btn-primary !px-4 !py-2 text-sm mt-3">Buka Tahap Asah →</NuxtLink>
+    </div>
     <div v-if="loading" class="text-center py-12 text-slate-400 font-bold">Memuat...</div>
     <div v-else-if="!karya.length" class="kp-card text-center py-12 px-4">
       <p class="text-5xl mb-3">📝</p>
@@ -142,6 +147,11 @@ const { pernahMuat, muat, selesai } = useProgresSiswa()
 const kenaliTerbuka = (fid: string) => !!selesai.value[`${fid}:kenali`]
 
 const tab = ref<'saya' | 'teman'>('saya')
+
+// Petunjuk perbaikan (2 Des 2026): tahap Asah sudah tuntas tapi karyanya
+// belum masuk galeri (dulu POST works bisa gagal diam-diam) — arahkan
+// siswa kembali ke Asah untuk simpan ulang.
+const asahTanpaKarya = computed(() => FENOMENA.filter(f => selesai.value[`${f.id}:asah`] && !karya.value.some(w => w.phenomenon_id === f.id)))
 const fenomenaTeman = ref('')
 const karyaTeman = ref<any[]>([])
 const memuatTeman = ref(false)
