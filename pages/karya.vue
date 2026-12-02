@@ -174,7 +174,10 @@ async function pilihFenomenaTeman(fid: string) {
   try {
     const r = await $fetch<{ data: { items: any[] } }>(
       `/api/v1/works?scope=kelas&phenomenon_id=${encodeURIComponent(fid)}&limit=100`)
-    const items = r.data.items || []
+    // Galeri teman hanya menampilkan karya TEMAN — karya sendiri sudah
+    // ada di tab "Karya Saya" (API mengembalikannya juga, ditandai
+    // milik_saya; tanpa filter ini kartu sendiri muncul di tab teman).
+    const items = (r.data.items || []).filter(w => !w.milik_saya)
     cacheTeman.set(fid, items)
     karyaTeman.value = items
   } catch {
