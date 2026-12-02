@@ -8,10 +8,24 @@
     </div>
 
     <div class="relative z-10 w-full max-w-md flex flex-col pb-8">
-      <!-- Logo ala Kotak Kreasi: wordmark K R E A S I saja -->
+      <!-- Logo persis Kotak Kreasi: huruf warna-warni + animasi -->
       <div class="flex flex-col items-center text-center mt-4 mb-6">
-        <p class="font-display font-extrabold text-[42px] leading-none tracking-[0.35em] text-primary pl-[0.35em]">KREASI</p>
-        <p class="mt-2 text-[13px] font-bold text-muted tracking-wide">Kembangkan • Rangkai • Eksplorasi • Cipta</p>
+        <h1 class="font-fredoka font-bold leading-tight select-none">
+          <div class="text-5xl sm:text-6xl kreasi-logo" aria-label="Kreasi">
+            <span class="kreasi-letter" style="--i:0;color:#2980B9">K</span>
+            <span class="kreasi-letter" style="--i:1;color:#27AE60">R</span>
+            <span class="kreasi-letter" style="--i:2;color:#F39C12">E</span>
+            <span class="kreasi-letter" style="--i:3;color:#E74C3C">A</span>
+            <span class="kreasi-letter" style="--i:4;color:#2980B9">S</span>
+            <span class="kreasi-letter" style="--i:5;color:#27AE60">I</span>
+          </div>
+        </h1>
+        <p class="font-body text-xs sm:text-sm text-[#795548]/70 tracking-widest mt-2 mb-1 uppercase">Kembangkan • Rangkai • Eksplorasi • Cipta</p>
+        <div class="flex items-center justify-center gap-2 my-3" aria-hidden="true">
+          <span class="h-px w-12 bg-[#27AE60]/30 block" />
+          <span class="text-[#27AE60] text-lg leaf-divider">🌿</span>
+          <span class="h-px w-12 bg-[#27AE60]/30 block" />
+        </div>
       </div>
 
       <!-- Kartu form -->
@@ -215,3 +229,40 @@ async function daftar() {
   } finally { loading.value = false }
 }
 </script>
+
+<style scoped>
+/* Logo KREASI persis Kotak Kreasi: huruf warna-warni, masuk satu-satu
+   lalu bergoyang pelan; seluruh logo mengambang; daun berdenyut. */
+.font-fredoka { font-family: Fredoka, sans-serif; }
+.kreasi-logo { align-items: center; animation: kreasiFloat 4s ease-in-out 3s infinite; display: inline-flex; justify-content: center; }
+.kreasi-letter {
+  animation: kreasiLetterIn .65s cubic-bezier(.34,1.56,.64,1) forwards, kreasiLetterIdle 3s ease-in-out 3.2s infinite;
+  animation-delay: calc(var(--i) * .12s), calc(3.2s + var(--i) * .04s);
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(25px) scale(.7);
+}
+.leaf-divider { animation: leafPulse 3s ease-in-out infinite; display: inline-block; }
+@keyframes kreasiLetterIn {
+  0% { opacity: 0; transform: translateY(25px) scale(.7); }
+  60% { opacity: 1; transform: translateY(-7px) scale(1.08); }
+  80% { transform: translateY(3px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes kreasiLetterIdle {
+  0%, to { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-3px) rotate(-1deg); }
+}
+@keyframes kreasiFloat {
+  0%, to { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes leafPulse {
+  0%, to { transform: scale(1) rotate(0); }
+  50% { transform: scale(1.12) rotate(-5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kreasi-letter, .kreasi-logo, .leaf-divider { animation: none !important; }
+  .kreasi-letter { opacity: 1; transform: none; }
+}
+</style>
