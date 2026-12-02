@@ -21,7 +21,11 @@
     <div>
       <p class="font-display font-bold text-slate-700 mb-3">📝 Tugas 2 — Tulis Pantun dari Kenali</p>
       <div v-if="kenaliJawaban" class="card !rounded-2xl p-4 bg-violet-50/70 border !border-violet-100 mb-5">
-        <p class="font-display font-bold text-slate-700 text-sm mb-2">Ingat tahap Kenali — jawabanmu:</p>
+        <p class="font-display font-bold text-slate-700 text-sm mb-2">Ingat tahap Kenali — pertanyaan & jawabanmu:</p>
+        <ol v-if="kenaliPertanyaan.length" class="list-decimal ml-4 mb-2 space-y-1">
+          <li v-for="(t, i) in kenaliPertanyaan" :key="i" class="text-sm font-semibold text-slate-500 leading-relaxed">{{ t }}</li>
+        </ol>
+        <p class="text-xs font-bold text-slate-400 mb-0.5">Jawabanmu:</p>
         <p class="text-sm font-semibold text-slate-600 leading-relaxed whitespace-pre-line">{{ kenaliJawaban }}</p>
       </div>
       <TulisForm instruksi="Tuliskan sebuah pantun berdasarkan apa yang kamu pelajari di tahap Kenali fenomena ini." :data="{}" :model-value="baris2" :disabled="tersimpan"
@@ -88,10 +92,13 @@ const revisi = computed(() => cariRevisi(props.fenomenaId))
 const asah = computed(() => revisi.value?.asah || { tipe: '', instruksi: '', data: {} })
 const fenomena = computed(() => FENOMENA.find(f => f.id === props.fenomenaId))
 const checklist = computed(() => checklistAsah(fenomena.value?.nama || ''))
-// Kotak pengingat Tugas 2 menampilkan JAWABAN siswa di tahap Kenali
-// (tanggapan yang ia tulis), bukan pertanyaan pemantiknya (2 Des 2026).
-// Bila belum ada jawaban tersimpan, kotak disembunyikan.
+// Kotak pengingat Tugas 2 menampilkan pertanyaan pemantik tahap Kenali
+// BERSAMA jawaban siswa (tanggapan yang ia tulis) — jawaban saja tanpa
+// pertanyaan membingungkan (3 Des 2026). Bila belum ada jawaban
+// tersimpan, kotak disembunyikan.
 const kenaliJawaban = computed(() => String(props.dataKenali?.tanggapan || '').trim())
+// Pertanyaan pemantik tahap Kenali untuk fenomena ini.
+const kenaliPertanyaan = computed(() => (((fenomena.value as any)?.tahap?.kenali?.data?.pertanyaan || []) as string[]))
 
 const judulTugas1 = computed(() => ({
   'tulis-kata-kunci': 'Tulis dari Kata Kunci',

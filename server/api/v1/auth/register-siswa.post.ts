@@ -2,7 +2,7 @@ import { useServiceDb } from '../../../utils/db'
 import { hashPassword } from '../../../utils/password'
 import { createSession, setSessionCookie } from '../../../utils/session'
 
-/** Register siswa: kode kelas + nama + no.absen + username + password. */
+/** Register siswa: kode kelas + nama + username + password (no. absen dihapus dari pendaftaran — 3 Des 2026). */
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
   const kode = String(body.kode_kelas || '').trim().toUpperCase()

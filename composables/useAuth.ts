@@ -66,7 +66,7 @@ export function useAuth() {
     return user.value
   }
 
-  async function registerSiswa(input: { kode_kelas: string; nama_lengkap: string; no_absen: string; username: string; password: string }) {
+  async function registerSiswa(input: { kode_kelas: string; nama_lengkap: string; username: string; password: string }) {
     const r = await $fetch<{ data: { user: BffUser } }>('/api/v1/auth/register-siswa', {
       method: 'POST', body: input,
     })
