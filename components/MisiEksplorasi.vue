@@ -104,17 +104,43 @@
     </template>
 
     <!-- ══════════ PASANG RIMA (pasangan) ══════════ -->
+    <!-- Tarik garis (2 Des 2026): seret dari satu kata ke pasangannya di
+         sisi seberang — garisnya terlihat selama menyeret dan menetap
+         untuk pasangan yang terikat. Ketuk dua kata (cara lama) tetap
+         berfungsi sebagai cadangan. -->
     <template v-if="tipeAktif === 'pasang-rima'">
-      <p class="text-sm font-bold text-slate-500">Ketuk satu kata di kiri, lalu pasangannya di kanan.</p>
-      <div class="grid grid-cols-2 gap-x-4 gap-y-2">
-        <div class="space-y-2">
-          <button v-for="k in kolomKiri" :key="'k' + k" @click="klikPasang('kiri', k)"
-            :class="['w-full rounded-xl px-3 py-2.5 border-2 text-sm font-bold transition', kelasPasang('kiri', k)]">{{ k }}</button>
+      <p class="text-sm font-bold text-slate-500">Tarik garis dari kata di kiri ke pasangannya di kanan.</p>
+      <div ref="pasangWrap" class="relative">
+        <div class="grid grid-cols-2 gap-x-8 gap-y-2 relative">
+          <div class="space-y-2">
+            <button v-for="k in kolomKiri" :key="'k' + k"
+              :ref="(el) => { pasangBtn('kiri', k, el) }"
+              data-sisi="kiri" :data-kata="k"
+              class="touch-none select-none"
+              @click="klikPasang('kiri', k)"
+              @pointerdown="mulaiSeret($event, 'kiri', k)"
+              @pointermove="gerakSeret($event)"
+              @pointerup="lepasSeret($event)"
+              @pointercancel="batalSeret"
+              :class="['w-full rounded-xl px-3 py-2.5 border-2 text-sm font-bold transition', kelasPasang('kiri', k)]">{{ k }}</button>
+          </div>
+          <div class="space-y-2">
+            <button v-for="k in kolomKanan" :key="'n' + k"
+              :ref="(el) => { pasangBtn('kanan', k, el) }"
+              data-sisi="kanan" :data-kata="k"
+              class="touch-none select-none"
+              @click="klikPasang('kanan', k)"
+              @pointerdown="mulaiSeret($event, 'kanan', k)"
+              @pointermove="gerakSeret($event)"
+              @pointerup="lepasSeret($event)"
+              @pointercancel="batalSeret"
+              :class="['w-full rounded-xl px-3 py-2.5 border-2 text-sm font-bold transition', kelasPasang('kanan', k)]">{{ k }}</button>
+          </div>
         </div>
-        <div class="space-y-2">
-          <button v-for="k in kolomKanan" :key="'n' + k" @click="klikPasang('kanan', k)"
-            :class="['w-full rounded-xl px-3 py-2.5 border-2 text-sm font-bold transition', kelasPasang('kanan', k)]">{{ k }}</button>
-        </div>
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+          <line v-for="g in garisPasang" :key="g.kiri" :x1="g.x1" :y1="g.y1" :x2="g.x2" :y2="g.y2" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
+          <line v-if="garisSeret" :x1="garisSeret.x1" :y1="garisSeret.y1" :x2="garisSeret.x2" :y2="garisSeret.y2" stroke="#0369a1" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4" opacity="0.8" />
+        </svg>
       </div>
       <p class="text-center text-sm font-bold text-slate-400">{{ jumlahPasang }} dari {{ (misiAktifData.data.pasangan || []).length }} pasangan terikat</p>
       <button v-if="semuaTerpasang && !misiSelesai[misiAktif]" class="btn-primary w-full" @click="periksaPasang">🔍 Periksa Pasangan</button>
@@ -516,6 +542,9 @@ function kelasPasang(sisi: 'kiri' | 'kanan', kata: string) {
   return [aktif ? gayaMisi.value.dipilih : terikat ? '!bg-sky-100 !border-sky-300' : 'bg-white ' + gayaMisi.value.hoverBorder]
 }
 function klikPasang(sisi: 'kiri' | 'kanan', kata: string) {
+  // Klik yang mengikuti akhir sebuah seretan diabaikan — pasangannya
+  // sudah dibuat oleh lepasSeret.
+  if (abaikanKlik.value) { abaikanKlik.value = false; return }
   if (misiSelesai.value[misiAktif.value]) return
   const ada = sisi === 'kiri' ? st.value.pasangan[kata] : Object.keys(st.value.pasangan || {}).find(k => st.value.pasangan[k] === kata)
   if (!st.value.aktif) {
@@ -523,6 +552,7 @@ function klikPasang(sisi: 'kiri' | 'kanan', kata: string) {
       const next = { ...st.value.pasangan }
       if (sisi === 'kiri') delete next[kata]; else delete next[ada as string]
       st.value.pasangan = next
+      perbaruiGaris()
       return
     }
     st.value.aktif = { sisi, kata }
@@ -531,6 +561,11 @@ function klikPasang(sisi: 'kiri' | 'kanan', kata: string) {
   if (st.value.aktif.sisi === sisi) { st.value.aktif = st.value.aktif.kata === kata ? null : { sisi, kata }; return }
   const kiri = sisi === 'kiri' ? kata : st.value.aktif.kata
   const kanan = sisi === 'kanan' ? kata : st.value.aktif.kata
+  pasangkan(kiri, kanan)
+  perbaruiGaris()
+}
+/** Ikat satu pasangan kiri–kanan (dipakai klik maupun seret). */
+function pasangkan(kiri: string, kanan: string) {
   const next = { ...st.value.pasangan }
   delete next[kiri]
   for (const k of Object.keys(next)) if (next[k] === kanan) delete next[k]
@@ -538,6 +573,97 @@ function klikPasang(sisi: 'kiri' | 'kanan', kata: string) {
   st.value.pasangan = next
   st.value.aktif = null
 }
+
+/* ── Pasang rima: tarik garis (2 Des 2026) ──
+   Seret dari satu kata ke pasangannya di sisi seberang. Garis seret
+   mengikuti jari/kursor; begitu dilepas di atas kata seberang,
+   pasangannya terikat dan garisnya menetap (di celah antar kolom).
+   Ketuk dua kata (cara lama) tetap berfungsi sebagai cadangan. */
+const pasangWrap = ref<HTMLElement | null>(null)
+const pasangBtnEl = ref<Record<string, HTMLElement | null>>({})
+function pasangBtn(sisi: 'kiri' | 'kanan', kata: string, el: any) {
+  pasangBtnEl.value[`${sisi}:${kata}`] = el as HTMLElement | null
+}
+const garisPasang = ref<{ kiri: string; x1: number; y1: number; x2: number; y2: number }[]>([])
+const garisSeret = ref<{ x1: number; y1: number; x2: number; y2: number } | null>(null)
+const seret = ref<{ sisi: 'kiri' | 'kanan'; kata: string; x0: number; y0: number; bergerak: boolean } | null>(null)
+const abaikanKlik = ref(false)
+/** Titik tepi tombol yang menghadap kolom seberang (relatif ke wrap). */
+function tengahTepi(sisi: 'kiri' | 'kanan', kata: string): { x: number; y: number } | null {
+  const wrap = pasangWrap.value
+  const el = pasangBtnEl.value[`${sisi}:${kata}`]
+  if (!wrap || !el) return null
+  const w = wrap.getBoundingClientRect()
+  const r = el.getBoundingClientRect()
+  return { x: sisi === 'kiri' ? r.right - w.left : r.left - w.left, y: r.top + r.height / 2 - w.top }
+}
+function perbaruiGaris() {
+  if (!pasangWrap.value) { garisPasang.value = []; return }
+  const daftar: { kiri: string; x1: number; y1: number; x2: number; y2: number }[] = []
+  for (const [kiri, kanan] of Object.entries(st.value.pasangan || {})) {
+    const a = tengahTepi('kiri', kiri)
+    const b = tengahTepi('kanan', kanan as string)
+    if (a && b) daftar.push({ kiri, x1: a.x, y1: a.y, x2: b.x, y2: b.y })
+  }
+  garisPasang.value = daftar
+}
+function mulaiSeret(e: PointerEvent, sisi: 'kiri' | 'kanan', kata: string) {
+  if (misiSelesai.value[misiAktif.value]) return
+  seret.value = { sisi, kata, x0: e.clientX, y0: e.clientY, bergerak: false }
+  try { (e.currentTarget as Element).setPointerCapture(e.pointerId) } catch {}
+}
+function gerakSeret(e: PointerEvent) {
+  const s = seret.value
+  if (!s) return
+  const wrap = pasangWrap.value
+  if (!wrap) return
+  if (!s.bergerak && Math.hypot(e.clientX - s.x0, e.clientY - s.y0) < 8) return
+  if (!s.bergerak) {
+    s.bergerak = true
+    // Angkat pasangan lama kata ini (bila ada) agar bisa dipindah.
+    const ada = s.sisi === 'kiri' ? st.value.pasangan[s.kata] : Object.keys(st.value.pasangan || {}).find(k => st.value.pasangan[k] === s.kata)
+    if (ada !== undefined && ada !== false) {
+      const next = { ...st.value.pasangan }
+      if (s.sisi === 'kiri') delete next[s.kata]; else delete next[ada as string]
+      st.value.pasangan = next
+    }
+    st.value.aktif = { sisi: s.sisi, kata: s.kata }
+  }
+  const awal = tengahTepi(s.sisi, s.kata)
+  if (!awal) return
+  const w = wrap.getBoundingClientRect()
+  const x = Math.min(Math.max(e.clientX - w.left, 0), w.width)
+  const y = Math.min(Math.max(e.clientY - w.top, 0), w.height)
+  garisSeret.value = { x1: awal.x, y1: awal.y, x2: x, y2: y }
+}
+function lepasSeret(e: PointerEvent) {
+  const s = seret.value
+  seret.value = null
+  if (!s || !s.bergerak) { garisSeret.value = null; return }
+  garisSeret.value = null
+  st.value.aktif = null
+  const el = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-kata]') as HTMLElement | null
+  if (!el || el.dataset.sisi === s.sisi) { perbaruiGaris(); return }
+  abaikanKlik.value = true
+  if (s.sisi === 'kiri') pasangkan(s.kata, el.dataset.kata as string)
+  else pasangkan(el.dataset.kata as string, s.kata)
+  perbaruiGaris()
+}
+function batalSeret() {
+  seret.value = null
+  garisSeret.value = null
+  st.value.aktif = null
+}
+watch(() => st.value.pasangan, () => { nextTick(perbaruiGaris) }, { deep: true })
+watch([kolomKiri, kolomKanan, misiAktif], () => { nextTick(perbaruiGaris) })
+onMounted(() => {
+  nextTick(perbaruiGaris)
+  if (typeof ResizeObserver !== 'undefined' && pasangWrap.value) {
+    const ro = new ResizeObserver(() => perbaruiGaris())
+    ro.observe(pasangWrap.value)
+    onUnmounted(() => ro.disconnect())
+  }
+})
 function periksaPasang() {
   st.value.diPeriksa = true
   if (pasangBenar.value) { selesaikanMisi(); return }
