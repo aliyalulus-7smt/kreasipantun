@@ -8,23 +8,10 @@
     </div>
 
     <div class="relative z-10 w-full max-w-md flex flex-col pb-8">
-      <!-- Brand & sapaan -->
-      <div class="flex flex-col items-center text-center mt-2 mb-5">
-        <div class="relative w-24 h-24 mb-3 flex items-center justify-center">
-          <div class="absolute inset-0 bg-psky-light/20 rounded-full blur-xl scale-110" aria-hidden="true" />
-          <div class="relative z-10 w-24 h-24 bg-white rounded-2xl shadow-md flex flex-col items-center justify-center gap-0.5">
-            <span class="text-4xl leading-none" aria-hidden="true">🪶</span>
-            <span class="font-display font-extrabold text-[11px] text-primary leading-none">Kreasi Pantun</span>
-          </div>
-        </div>
-        <h1 class="font-display font-extrabold text-[28px] leading-9 text-ink tracking-tight px-2">
-          Selamat Datang di
-          <span class="rainbow-teks">Kreasi Pantun</span>
-          <span aria-hidden="true"> 🪶✨</span>
-        </h1>
-        <p class="mt-1.5">
-          <span class="bg-[#FEF3C7] text-[#92400E] font-bold text-sm px-1">Ciptakan pantunmu dengan berKREASI!</span>
-        </p>
+      <!-- Logo ala Kotak Kreasi: wordmark K R E A S I saja -->
+      <div class="flex flex-col items-center text-center mt-4 mb-6">
+        <p class="font-display font-extrabold text-[42px] leading-none tracking-[0.35em] text-primary pl-[0.35em]">KREASI</p>
+        <p class="mt-2 text-[13px] font-bold text-muted tracking-wide">Kembangkan • Rangkai • Eksplorasi • Cipta</p>
       </div>
 
       <!-- Kartu form -->
@@ -149,6 +136,9 @@
         </div>
       </div>
 
+      <!-- Kutipan ala Kotak Kreasi -->
+      <p class="text-center text-sm font-semibold italic text-slate-500 mb-6">"Satu ide kecil, bisa jadi pantun luar biasa!"</p>
+
       <!-- Tautan portal guru -->
       <div class="flex justify-center mb-6">
         <button type="button" @click="kePortalGuru"
@@ -225,22 +215,3 @@ async function daftar() {
   } finally { loading.value = false }
 }
 </script>
-
-<style scoped>
-.rainbow-teks {
-  background: linear-gradient(90deg, #0EA5E9, #10B981, #F59E0B, #EC4899, #8B5CF6, #0EA5E9);
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: pelangi 4s ease infinite;
-}
-@keyframes pelangi {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rainbow-teks { animation: none; }
-}
-</style>
