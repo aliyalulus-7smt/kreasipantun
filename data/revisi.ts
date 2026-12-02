@@ -117,11 +117,11 @@ export const REVISI: RevisiFenomena[] = [
       {
         judul: 'Misi 1 — Benar atau Salah?',
         tipe: 'benar-salah',
+        instruksi: 'Tentukan Benar atau Salah untuk setiap pernyataan berdasarkan informasi yang kamu peroleh dari tahap sebelumnya.',
         data: {
           pernyataan: [
             { teks: 'Internet dapat dimanfaatkan untuk mencari informasi, belajar, dan mengembangkan kreativitas.', benar: true, penjelasan: 'Internet memang berguna untuk mencari informasi, belajar, dan mengembangkan kreativitas jika digunakan dengan bijak.' },
             { teks: 'Semua informasi yang ditemukan di internet dapat langsung dipercaya dan dibagikan kepada orang lain.', benar: false, penjelasan: 'Tidak semua informasi di internet benar. Kita harus memeriksa kebenarannya dulu sebelum percaya atau membagikannya.' },
-            { teks: 'Berdasarkan laporan UNICEF Indonesia (2025), sebanyak 42% anak pernah merasa tidak nyaman atau takut akibat pengalaman di dunia daring.', benar: true, penjelasan: 'Laporan UNICEF Indonesia (2025) memang mencatat 42% anak pernah merasa tidak nyaman atau takut akibat pengalaman daring.' },
             { teks: 'Remaja dapat memanfaatkan teknologi untuk menghasilkan karya kreatif, termasuk pantun yang berisi pesan positif.', benar: true, penjelasan: 'Teknologi dapat dipakai untuk berkarya, misalnya membuat pantun digital yang berisi pesan positif.' },
             { teks: 'Menjaga keamanan di internet dapat dilakukan dengan membagikan kata sandi kepada teman agar akun lebih mudah diakses.', benar: false, penjelasan: 'Kata sandi adalah rahasia pribadi. Membagikannya kepada orang lain justru membuat akun tidak aman.' },
           ],

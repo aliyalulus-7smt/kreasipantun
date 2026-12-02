@@ -57,6 +57,7 @@ Dengan demikian, teknologi bukan hanya alat untuk mencari hiburan, tetapi juga s
           catatan: 'Artikel tentang penggunaan teknologi secara bijak (lampiran).',
           pertanyaan: [
             'Sudahkah kamu menggunakan teknologi untuk hal-hal yang bermanfaat? Apa buktinya?',
+            'Mengapa kita harus menggunakan teknologi untuk hal-hal yang bermanfaat?',
           ],
         },
       },
