@@ -12,6 +12,52 @@
       <span class="text-xs font-bold text-slate-400">{{ komentar.length }} komentar</span>
     </div>
 
+    <!-- Penilaian teman (5 aspek rubrik) + penilaian guru -->
+    <div v-if="penilaian.tersedia" class="mt-4 rounded-2xl bg-violet-50/70 border border-violet-100 p-3">
+      <div class="flex items-center justify-between gap-2">
+        <p class="font-display font-bold text-sm text-slate-700">⭐ Penilaian Teman</p>
+        <span class="text-[11px] font-bold text-slate-400">{{ penilaian.ringkasan.total_penilai ? `Dinilai ${penilaian.ringkasan.total_penilai} teman` : 'Belum ada yang menilai' }}</span>
+      </div>
+      <ul class="mt-2 space-y-1">
+        <li v-for="a in ASPEK_PENILAIAN" :key="a.id" class="flex items-center justify-between gap-2 text-sm">
+          <span class="font-semibold text-slate-600">{{ a.nama }}</span>
+          <span class="font-extrabold text-violet-600 shrink-0">✓ {{ jumlahAspek(a.id) }}</span>
+        </li>
+      </ul>
+
+      <!-- Form: hanya teman sekelas (bukan pemilik karya) -->
+      <div v-if="peran === 'teman'" class="mt-3 pt-3 border-t border-violet-100">
+        <p class="text-xs font-bold text-slate-500 mb-2">Centang aspek yang menurutmu terpenuhi di pantun ini:</p>
+        <div class="space-y-1.5">
+          <label v-for="a in ASPEK_PENILAIAN" :key="a.id"
+            class="flex items-start gap-2.5 rounded-xl bg-white border border-slate-200 px-3 py-2 cursor-pointer active:scale-[0.99]">
+            <input type="checkbox" :value="a.id" v-model="centangSaya" class="accent-sky-500 w-5 h-5 shrink-0 mt-0.5" />
+            <span class="min-w-0">
+              <span class="block text-sm font-bold text-slate-700">{{ a.nama }}</span>
+              <span class="block text-xs font-medium text-slate-500 leading-snug">{{ a.indikator }}</span>
+            </span>
+          </label>
+        </div>
+        <button type="button" class="kp-btn-primary !px-4 !py-2 text-sm mt-3" :disabled="menyimpanPenilaian" @click="simpanPenilaian">
+          {{ menyimpanPenilaian ? 'Menyimpan…' : (penilaian.centang_saya.length ? 'Perbarui Penilaian' : 'Simpan Penilaian') }}
+        </button>
+        <p v-if="pesanPenilaian" class="text-emerald-600 text-xs font-bold mt-1.5">{{ pesanPenilaian }}</p>
+        <p v-if="pesanPenilaianError" class="text-rose-500 text-xs font-bold mt-1.5">{{ pesanPenilaianError }}</p>
+      </div>
+
+      <!-- Penilaian guru: hanya pemilik karya & guru yang melihat -->
+      <div v-if="(peran === 'pemilik' || peran === 'guru') && penilaian.guru" class="mt-3 pt-3 border-t border-violet-100">
+        <div class="flex items-center justify-between gap-2">
+          <p class="font-display font-bold text-sm text-slate-700">🎓 Nilai Guru</p>
+          <span class="font-display font-extrabold text-lg text-violet-600">{{ penilaian.guru.nilai }}<span class="text-xs text-slate-400">/100</span></span>
+        </div>
+        <p v-if="penilaian.guru.centang?.length" class="text-xs font-semibold text-slate-500 mt-1">
+          ✓ {{ penilaian.guru.centang.map(namaAspek).join(', ') }}
+        </p>
+        <p v-if="penilaian.guru.komentar" class="text-sm font-semibold text-slate-600 mt-1.5 whitespace-pre-wrap">💬 {{ penilaian.guru.komentar }}</p>
+      </div>
+    </div>
+
     <div v-if="komentar.length" class="mt-3 space-y-2">
       <div v-for="k in komentar" :key="k.id" class="bg-slate-50 rounded-xl px-3 py-2">
         <div class="flex items-start justify-between gap-2">
@@ -45,11 +91,14 @@
 </template>
 
 <script setup lang="ts">
+import { ASPEK_PENILAIAN, namaAspek } from '~/data/penilaian'
+
 const MAKS = 280
 
 const props = defineProps<{ workId: string }>()
 
 const tersedia = ref(false)
+const peran = ref('')
 const jumlahLike = ref(0)
 const disukai = ref(false)
 const komentar = ref<any[]>([])
@@ -59,20 +108,59 @@ const mengirim = ref(false)
 const menghapusId = ref('')
 const pesanError = ref('')
 
+// Penilaian 5 aspek (migrasi 004): ringkasan teman (anonim) + guru.
+const penilaian = ref<{ tersedia: boolean; ringkasan: { total_penilai: number; per_aspek: Record<string, number> }; centang_saya: string[]; guru: any | null }>({
+  tersedia: false,
+  ringkasan: { total_penilai: 0, per_aspek: {} },
+  centang_saya: [],
+  guru: null,
+})
+const centangSaya = ref<string[]>([])
+const menyimpanPenilaian = ref(false)
+const pesanPenilaian = ref('')
+const pesanPenilaianError = ref('')
+
 onMounted(async () => {
   try {
     const r = await $fetch<{ data: any }>(`/api/v1/works/${props.workId}/interaksi`)
     if (!r.data?.tersedia) return
     tersedia.value = true
+    peran.value = r.data.peran || ''
     jumlahLike.value = r.data.jumlah_like || 0
     disukai.value = !!r.data.disukai
     komentar.value = r.data.komentar || []
+    if (r.data.penilaian) {
+      penilaian.value = r.data.penilaian
+      centangSaya.value = Array.isArray(r.data.penilaian.centang_saya) ? [...r.data.penilaian.centang_saya] : []
+    }
   } catch {
     // Gagal memuat interaksi (mis. karya tidak valid lagi): sembunyikan
     // saja bagian interaksi, kartu karya tetap tampil.
     tersedia.value = false
   }
 })
+
+function jumlahAspek(id: string) {
+  return penilaian.value.ringkasan?.per_aspek?.[id] ?? 0
+}
+
+async function simpanPenilaian() {
+  if (menyimpanPenilaian.value) return
+  pesanPenilaian.value = ''
+  pesanPenilaianError.value = ''
+  menyimpanPenilaian.value = true
+  try {
+    const r = await $fetch<{ data: { centang: string[]; ringkasan: any } }>(
+      `/api/v1/works/${props.workId}/penilaian-teman`, { method: 'POST', body: { centang: centangSaya.value } })
+    penilaian.value.ringkasan = r.data.ringkasan
+    penilaian.value.centang_saya = r.data.centang
+    pesanPenilaian.value = r.data.centang.length ? 'Penilaian tersimpan! 🎉' : 'Penilaianmu dihapus.'
+  } catch (e: any) {
+    pesanPenilaianError.value = e?.data?.message || e?.message || 'Gagal menyimpan penilaian.'
+  } finally {
+    menyimpanPenilaian.value = false
+  }
+}
 
 async function toggleLike() {
   if (memprosesLike.value) return

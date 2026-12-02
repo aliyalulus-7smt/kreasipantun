@@ -2,14 +2,18 @@ import { useServiceDb } from '../../../../utils/db'
 import { getSessionUser } from '../../../../utils/session'
 import {
   ambilKarya, aksesKarya, karyaValid, isMissingTable,
+  ringkasanPenilaianTeman, ringkasanPenilaianKosong,
 } from '../../../../utils/works-akses'
+import { normalisasiCentang } from '../../../../../data/penilaian'
 
 /**
  * GET /api/v1/works/[id]/interaksi — jumlah like, status like peminta,
- * dan daftar komentar (terbaru dulu, maks 50).
+ * daftar komentar (terbaru dulu, maks 50), ringkasan penilaian teman
+ * (5 aspek, anonim) + penilaian guru karya ini.
  * DEGRADASI: bila tabel work_likes/work_comments belum ada, kembalikan
  * { data: { tersedia: false, ... } } tanpa error (UI menyembunyikan
- * tombol like/komen).
+ * tombol like/komen). Penilaian teman/guru punya degradasi sendiri
+ * (penilaian.tersedia:false) bila migrasi 004 belum diterapkan.
  */
 export default defineEventHandler(async (event) => {
   const user = await getSessionUser(event)
@@ -25,7 +29,12 @@ export default defineEventHandler(async (event) => {
   const peran = await aksesKarya(db, user, work)
   if (!peran) throw createError({ statusCode: 403, message: 'Karya ini bukan untukmu.' })
 
-  const kosong = { tersedia: false, jumlah_like: 0, disukai: false, komentar: [] }
+  const kosong = {
+    tersedia: false, jumlah_like: 0, disukai: false, komentar: [],
+    penilaian: {
+      tersedia: false, ringkasan: ringkasanPenilaianKosong(), centang_saya: [] as string[], guru: null as any,
+    },
+  }
 
   // Probe tabel like: bila belum ada -> fitur belum aktif (degradasi rapi).
   const probe = await db.from('work_likes')
@@ -55,5 +64,57 @@ export default defineEventHandler(async (event) => {
     // Hapus: pemilik komentar, atau guru kelas pemilik karya.
     boleh_hapus: k.user_id === user.id || peran === 'guru',
   }))
-  return { data: { tersedia: true, jumlah_like: jumlahLike, disukai: !!likeSaya, komentar, peran } }
+
+  // ---- Penilaian teman (5 aspek) + penilaian guru karya ini ----
+  const penilaian = await muatPenilaian(db, id, user.id)
+  return { data: { tersedia: true, jumlah_like: jumlahLike, disukai: !!likeSaya, komentar, peran, penilaian } }
 })
+
+/**
+ * Blok penilaian untuk satu karya. Ringkasan teman anonim (hanya jumlah
+ * per aspek + jumlah penilai); centang_saya = centang peminta sendiri
+ * (bila ada); guru = nilai + centang + komentar guru (bila sudah dinilai).
+ * Bila tabel/kolom 004 belum ada -> tersedia:false (UI menyembunyikan
+ * blok penilaian saja, like/komen tetap jalan).
+ */
+async function muatPenilaian(db: any, workId: string, userId: string) {
+  const kosong = {
+    tersedia: false,
+    ringkasan: ringkasanPenilaianKosong(),
+    centang_saya: [] as string[],
+    guru: null as any,
+  }
+  let ringkasan
+  try {
+    ringkasan = await ringkasanPenilaianTeman(db, workId)
+  } catch {
+    return kosong
+  }
+  if (!ringkasan) return kosong
+  const { data: saya } = await db.from('work_penilaian_teman')
+    .select('centang').eq('work_id', workId).eq('user_id', userId).maybeSingle()
+  // Penilaian guru dari kolom works (nilai_guru dkk. ada sejak 003;
+  // centang_guru ditanyakan terpisah supaya tetap jalan bila 004 belum
+  // diterapkan penuh).
+  let guru = null as any
+  const { data: w } = await db.from('works')
+    .select('nilai_guru, komentar_guru, dinilai_at').eq('id', workId).maybeSingle()
+  if (w && w.nilai_guru !== null && w.nilai_guru !== undefined) {
+    let centangGuru: string[] = []
+    const { data: w2, error: errC } = await db.from('works')
+      .select('centang_guru').eq('id', workId).maybeSingle()
+    if (!errC && Array.isArray(w2?.centang_guru)) centangGuru = normalisasiCentang(w2.centang_guru)
+    guru = {
+      nilai: w.nilai_guru,
+      komentar: w.komentar_guru ?? '',
+      centang: centangGuru,
+      dinilai_at: w.dinilai_at,
+    }
+  }
+  return {
+    tersedia: true,
+    ringkasan,
+    centang_saya: Array.isArray(saya?.centang) ? normalisasiCentang(saya.centang) : [],
+    guru,
+  }
+}

@@ -107,6 +107,9 @@
             <p class="font-extrabold text-violet-700 text-lg">Nilai: {{ karya.nilai_guru }}/100</p>
             <p class="text-xs font-bold text-slate-400">Dinilai {{ formatTanggalWaktu(karya.dinilai_at) }}</p>
           </div>
+          <p v-if="karya.centang_guru?.length" class="font-semibold text-slate-500 mt-1.5 text-xs">
+            ✓ {{ karya.centang_guru.map(namaAspek).join(', ') }}
+          </p>
           <p v-if="karya.komentar_guru" class="font-semibold text-slate-600 mt-2 whitespace-pre-wrap">💬 {{ karya.komentar_guru }}</p>
         </div>
 
@@ -115,8 +118,21 @@
         </div>
         <div v-else class="space-y-3">
           <div>
-            <label class="block text-xs font-bold text-slate-500 mb-1.5">NILAI (0–100)</label>
-            <input v-model.number="nilaiInput" type="number" min="0" max="100" class="input-cute max-w-[160px]" placeholder="Contoh: 85" />
+            <label class="block text-xs font-bold text-slate-500 mb-1.5">CENTANG ASPEK YANG TERPENUHI (5 ASPEK RUBRIK)</label>
+            <div class="space-y-1.5">
+              <label v-for="a in ASPEK_PENILAIAN" :key="a.id"
+                class="flex items-start gap-2.5 rounded-xl bg-white border border-slate-200 px-3 py-2 cursor-pointer active:scale-[0.99]">
+                <input type="checkbox" :value="a.id" v-model="centangInput" class="accent-violet-500 w-5 h-5 shrink-0 mt-0.5" />
+                <span class="min-w-0">
+                  <span class="block text-sm font-bold text-slate-700">{{ a.nama }}</span>
+                  <span class="block text-xs font-medium text-slate-500 leading-snug">{{ a.indikator }}</span>
+                </span>
+              </label>
+            </div>
+            <p class="text-sm font-extrabold text-violet-700 mt-2.5">
+              Nilai: {{ nilaiOtomatis }}/100
+              <span class="font-bold text-slate-400">({{ centangInput.length }} dari 5 aspek • tiap centang 20 poin)</span>
+            </p>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-500 mb-1.5">KOMENTAR / MASUKAN</label>
@@ -136,6 +152,7 @@
 
 <script setup lang="ts">
 import { pertanyaanRefleksi } from '~/data/konten'
+import { ASPEK_PENILAIAN, hitungNilai, normalisasiCentang, namaAspek } from '~/data/penilaian'
 
 definePageMeta({ layout: 'app', middleware: 'auth-bff' })
 
@@ -149,13 +166,16 @@ const refleksi = ref<any | null>(null)
 const memuat = ref(true)
 const fitur = ref({ skor: false, penilaian: false })
 
-const nilaiInput = ref<number | null>(null)
+const centangInput = ref<string[]>([])
 const komentarInput = ref('')
 const menyimpan = ref(false)
 const pesanError = ref('')
 const pesanSukses = ref('')
 
 const sfx = useSound()
+
+/** Nilai otomatis dari centang: jumlah centang × 20 (5 centang = 100). */
+const nilaiOtomatis = computed(() => hitungNilai(centangInput.value))
 
 const barisPantun = computed(() => [karya.value?.baris1, karya.value?.baris2, karya.value?.baris3, karya.value?.baris4].filter(Boolean))
 const penilaianTersimpan = computed(() => karya.value?.nilai_guru !== null && karya.value?.nilai_guru !== undefined)
@@ -186,7 +206,7 @@ async function muat() {
     fitur.value = { skor: r.data.karya?.skor !== null && r.data.karya?.skor !== undefined, penilaian: r.data.fiturPenilaian }
     const data = karya.value
     if (data?.nilai_guru !== null && data?.nilai_guru !== undefined) {
-      nilaiInput.value = data.nilai_guru
+      centangInput.value = normalisasiCentang(data.centang_guru ?? [])
       komentarInput.value = data.komentar_guru ?? ''
     }
     const sid = data?.user_id
@@ -209,21 +229,18 @@ async function muat() {
 async function simpan() {
   pesanError.value = ''
   pesanSukses.value = ''
-  if (nilaiInput.value === null || nilaiInput.value === undefined || Number.isNaN(nilaiInput.value)) {
-    pesanError.value = 'Isi nilai dulu ya (0–100).'
-    return
-  }
-  if (nilaiInput.value < 0 || nilaiInput.value > 100) {
-    pesanError.value = 'Nilai harus di antara 0 sampai 100.'
+  if (!centangInput.value.length) {
+    pesanError.value = 'Centang minimal 1 aspek dulu ya.'
     return
   }
   menyimpan.value = true
   try {
-    // Penilaian via BFF ke tabel works (POST /api/v1/works/[id]/nilai).
+    // Penilaian via BFF ke tabel works (POST /api/v1/works/[id]/nilai):
+    // nilai dihitung otomatis dari centang (jumlah centang × 20).
     const r = await $fetch<{ data: { penilaian: any } }>(`/api/v1/works/${id}/nilai`, {
       method: 'POST',
       body: {
-        nilai: Math.round(nilaiInput.value),
+        centang: centangInput.value,
         komentar: komentarInput.value?.trim() ? komentarInput.value.trim() : '',
       },
     })
@@ -232,6 +249,7 @@ async function simpan() {
     // Perbarui tampilan lokal langsung (tanpa menunggu muat ulang).
     if (karya.value) {
       karya.value.nilai_guru = r.data.penilaian.nilai_guru
+      karya.value.centang_guru = r.data.penilaian.centang_guru ?? centangInput.value
       karya.value.komentar_guru = r.data.penilaian.komentar_guru
       karya.value.dinilai_at = r.data.penilaian.dinilai_at
     }
