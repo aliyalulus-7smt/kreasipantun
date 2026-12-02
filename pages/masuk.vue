@@ -20,12 +20,6 @@
             <span class="kreasi-letter" style="--i:5;color:#27AE60">I</span>
           </div>
         </h1>
-        <p class="font-body text-xs sm:text-sm text-[#795548]/70 tracking-widest mt-2 mb-1 uppercase">Kembangkan • Rangkai • Eksplorasi • Cipta</p>
-        <div class="flex items-center justify-center gap-2 my-3" aria-hidden="true">
-          <span class="h-px w-12 bg-[#27AE60]/30 block" />
-          <span class="text-[#27AE60] text-lg leaf-divider">🌿</span>
-          <span class="h-px w-12 bg-[#27AE60]/30 block" />
-        </div>
       </div>
 
       <!-- Kartu form -->
@@ -113,14 +107,6 @@
                   class="w-full h-12 pl-11 pr-4 bg-conlow rounded-xl font-semibold text-ink placeholder:text-muted placeholder:font-medium focus:bg-white focus:outline-none focus:shadow-md transition-all" />
               </div>
             </div>
-            <div v-if="peran === 'siswa'" class="flex flex-col gap-1.5">
-              <label class="font-bold text-sm text-ink" for="df-absen">No. Absen</label>
-              <div class="relative flex items-center">
-                <span class="material-symbols-outlined absolute left-3.5 text-muted pointer-events-none text-[20px]" aria-hidden="true">format_list_numbered</span>
-                <input id="df-absen" v-model="noAbsen" placeholder="Nomor absen"
-                  class="w-full h-12 pl-11 pr-4 bg-conlow rounded-xl font-semibold text-ink placeholder:text-muted placeholder:font-medium focus:bg-white focus:outline-none focus:shadow-md transition-all" />
-              </div>
-            </div>
             <div class="flex flex-col gap-1.5">
               <label class="font-bold text-sm text-ink" for="df-username">Username <span class="text-[#BC0B3B]">*</span></label>
               <div class="relative flex items-center">
@@ -175,6 +161,28 @@
           Selesaikan 5 tahap seru: Kenali Fenomena, Eksplorasi Fenomena, Ekspresikan Pengetahuan, Asah Kreativitas, dan evaluasi karya.
         </p>
       </div>
+      <!-- Petunjuk penggunaan, tujuan pembelajaran (Hlm 1 konsep) -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm mb-4">
+        <h3 class="font-display font-bold text-sm text-ink flex items-center gap-1.5 mb-1.5">
+          <span class="material-symbols-outlined text-[16px] text-psky" aria-hidden="true">list_alt</span>
+          Petunjuk Penggunaan
+        </h3>
+        <ol class="text-[13px] font-medium text-muted leading-relaxed list-decimal list-inside space-y-1 mb-3">
+          <li>Daftar dengan kode kelas dari gurumu (atau masuk bila sudah punya akun).</li>
+          <li>Pilih fenomena, lalu kerjakan 5 tahap secara berurutan: Kenali, Eksplorasi, Ekspresikan, Asah, dan Evaluasi.</li>
+          <li>Tulis pantunmu di Asah Kreativitas dan kumpulkan karyamu.</li>
+          <li>Lihat lencana dan semua karyamu di Galeri Karya.</li>
+        </ol>
+        <h3 class="font-display font-bold text-sm text-ink flex items-center gap-1.5 mb-1.5">
+          <span class="material-symbols-outlined text-[16px] text-[#8B5CF6]" aria-hidden="true">flag</span>
+          Tujuan Pembelajaran
+        </h3>
+        <ul class="text-[13px] font-medium text-muted leading-relaxed list-disc list-inside space-y-1">
+          <li>Peserta didik mampu mengembangkan gagasan dan pesan secara kreatif.</li>
+          <li>Peserta didik mampu menerapkan struktur dan kaidah kebahasaan pantun.</li>
+          <li>Peserta didik mampu menulis pantun berdasarkan fenomena di lingkungan sekitar.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </template>
@@ -188,7 +196,6 @@ const peran = ref<'siswa' | 'guru'>('siswa')
 const username = ref('')
 const password = ref('')
 const nama = ref('')
-const noAbsen = ref('')
 const kode = ref('')
 const error = ref('')
 const loading = ref(false)
@@ -222,7 +229,7 @@ async function daftar() {
   try {
     const u = peran.value === 'guru'
       ? await registerGuru(nama.value, username.value, password.value)
-      : await registerSiswa({ kode_kelas: kode.value, nama_lengkap: nama.value, no_absen: noAbsen.value, username: username.value, password: password.value })
+      : await registerSiswa({ kode_kelas: kode.value, nama_lengkap: nama.value, username: username.value, password: password.value })
     await navigateTo(u.role === 'guru' ? '/guru' : '/beranda')
   } catch (e: any) {
     error.value = e?.data?.message || e?.message || 'Gagal mendaftar.'
@@ -232,7 +239,7 @@ async function daftar() {
 
 <style scoped>
 /* Logo KREASI persis Kotak Kreasi: huruf warna-warni, masuk satu-satu
-   lalu bergoyang pelan; seluruh logo mengambang; daun berdenyut. */
+   lalu bergoyang pelan; seluruh logo mengambang. */
 .font-fredoka { font-family: Fredoka, sans-serif; }
 .kreasi-logo { align-items: center; animation: kreasiFloat 4s ease-in-out 3s infinite; display: inline-flex; justify-content: center; }
 .kreasi-letter {
@@ -242,7 +249,6 @@ async function daftar() {
   opacity: 0;
   transform: translateY(25px) scale(.7);
 }
-.leaf-divider { animation: leafPulse 3s ease-in-out infinite; display: inline-block; }
 @keyframes kreasiLetterIn {
   0% { opacity: 0; transform: translateY(25px) scale(.7); }
   60% { opacity: 1; transform: translateY(-7px) scale(1.08); }
@@ -257,12 +263,8 @@ async function daftar() {
   0%, to { transform: translateY(0); }
   50% { transform: translateY(-4px); }
 }
-@keyframes leafPulse {
-  0%, to { transform: scale(1) rotate(0); }
-  50% { transform: scale(1.12) rotate(-5deg); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .kreasi-letter, .kreasi-logo, .leaf-divider { animation: none !important; }
+  .kreasi-letter, .kreasi-logo { animation: none !important; }
   .kreasi-letter { opacity: 1; transform: none; }
 }
 </style>

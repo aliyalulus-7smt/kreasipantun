@@ -45,16 +45,21 @@
         <p v-if="pesanPenilaianError" class="text-rose-500 text-xs font-bold mt-1.5">{{ pesanPenilaianError }}</p>
       </div>
 
-      <!-- Penilaian guru: hanya pemilik karya & guru yang melihat -->
-      <div v-if="(peran === 'pemilik' || peran === 'guru') && penilaian.guru" class="mt-3 pt-3 border-t border-violet-100">
+      <!-- Penilaian guru: selalu tampil untuk pemilik karya & guru
+           (tabel 5 aspek rubrik; "Belum dinilai" bila guru belum menilai). -->
+      <div v-if="peran === 'pemilik' || peran === 'guru'" class="mt-3 pt-3 border-t border-violet-100">
         <div class="flex items-center justify-between gap-2">
           <p class="font-display font-bold text-sm text-slate-700">🎓 Nilai Guru</p>
-          <span class="font-display font-extrabold text-lg text-violet-600">{{ penilaian.guru.nilai }}<span class="text-xs text-slate-400">/100</span></span>
+          <span v-if="penilaian.guru" class="font-display font-extrabold text-lg text-violet-600">{{ penilaian.guru.nilai }}<span class="text-xs text-slate-400">/100</span></span>
+          <span v-else class="text-xs font-bold text-slate-400">Belum dinilai</span>
         </div>
-        <p v-if="penilaian.guru.centang?.length" class="text-xs font-semibold text-slate-500 mt-1">
-          ✓ {{ penilaian.guru.centang.map(namaAspek).join(', ') }}
-        </p>
-        <p v-if="penilaian.guru.komentar" class="text-sm font-semibold text-slate-600 mt-1.5 whitespace-pre-wrap">💬 {{ penilaian.guru.komentar }}</p>
+        <ul class="mt-2 space-y-1">
+          <li v-for="a in ASPEK_PENILAIAN" :key="a.id" class="flex items-center justify-between gap-2 text-sm">
+            <span class="font-semibold text-slate-600">{{ a.nama }}</span>
+            <span :class="penilaian.guru?.centang?.includes(a.id) ? 'font-extrabold text-emerald-600' : 'font-bold text-slate-300'">{{ penilaian.guru?.centang?.includes(a.id) ? '✓' : '○' }}</span>
+          </li>
+        </ul>
+        <p v-if="penilaian.guru?.komentar" class="text-sm font-semibold text-slate-600 mt-1.5 whitespace-pre-wrap">💬 {{ penilaian.guru.komentar }}</p>
       </div>
     </div>
 
@@ -91,7 +96,7 @@
 </template>
 
 <script setup lang="ts">
-import { ASPEK_PENILAIAN, namaAspek } from '~/data/penilaian'
+import { ASPEK_PENILAIAN } from '~/data/penilaian'
 
 const MAKS = 280
 
