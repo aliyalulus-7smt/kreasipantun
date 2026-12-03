@@ -3,14 +3,17 @@ import { getSessionUser } from '../../../../utils/session'
 import {
   ambilKarya, aksesKarya, isMissingColumn, PESAN_KOLOM_PENILAIAN_BELUM_ADA,
 } from '../../../../utils/works-akses'
-import { normalisasiCentang, hitungNilai } from '../../../../../data/penilaian'
+import { normalisasiCentang, hitungNilai, normalisasiSkor, skorLengkap, hitungNilaiSkala } from '../../../../../data/penilaian'
 
 /**
  * POST /api/v1/works/[id]/nilai — guru menilai satu karya (tabel works).
- * Body: { centang?: string[] (5 aspek rubrik), komentar?: string (maks 500) }
- *   atau { nilai: 0-100, komentar?: string } (kompatibel lama).
- * Bila centang dikirim, nilai dihitung otomatis = jumlah centang × 20
- * (5 centang = 100) dan centang disimpan di kolom centang_guru.
+ * Body (diutamakan, user 3 Des 2026): { skor?: {tema, amanat, diksi,
+ *   kepaduan, kreativitas} (skala 1-4 per aspek), komentar?: string (maks 500) }
+ *   Nilai dihitung otomatis = jumlah skor × 5 (5 aspek × skor 4 = 20 → 100)
+ *   dan skor disimpan di kolom skor_guru; centang lama dibersihkan supaya
+ *   tidak bertentangan dengan penilaian skala baru.
+ * Body lama (kompatibel): { centang?: string[] (5 aspek rubrik) } → nilai =
+ *   jumlah centang × 20; atau { nilai: 0-100 } (manual).
  * Bila kolom penilaian belum ada di DB -> 503 dengan pesan yang sama
  * seperti peringatan di UI guru (bukan crash).
  */
@@ -22,24 +25,39 @@ export default defineEventHandler(async (event) => {
   if (!id) throw createError({ statusCode: 400, message: 'ID karya wajib diisi.' })
 
   const body = await readBody(event)
-  // Rubrik 5 aspek (diutamakan): nilai otomatis dari centang.
-  const centang = body?.centang !== undefined ? normalisasiCentang(body.centang) : null
+  // Rubrik skala 1-4 (diutamakan): nilai otomatis dari skor.
+  const skor = body?.skor !== undefined ? normalisasiSkor(body.skor) : null
   let nilai: number
+  let skorGuru: Record<string, number> | null = null
   let centangGuru: string[] | null = null
-  if (centang !== null) {
-    centangGuru = centang
-    nilai = hitungNilai(centang)
+  if (skor !== null) {
+    if (!skorLengkap(skor)) {
+      throw createError({ statusCode: 422, message: 'Beri skor 1–4 untuk kelima aspek dulu ya.' })
+    }
+    skorGuru = skor as Record<string, number>
+    nilai = hitungNilaiSkala(skor) as number
+    centangGuru = null
   } else {
-    // Kompatibel lama: nilai manual 0–100 (centang lama dibersihkan
-    // supaya tidak bertentangan dengan nilai manual).
-    const n = Number(body?.nilai)
-    if (body?.nilai === undefined || body?.nilai === null || Number.isNaN(n)) {
-      throw createError({ statusCode: 422, message: 'Isi nilai dulu ya (0–100).' })
+    // Kompatibel lama: centang (nilai = jumlah centang × 20).
+    const centang = body?.centang !== undefined ? normalisasiCentang(body.centang) : null
+    if (centang !== null) {
+      centangGuru = centang
+      nilai = hitungNilai(centang)
+      skorGuru = null
+    } else {
+      // Kompatibel lama: nilai manual 0–100 (centang/skor lama dibersihkan
+      // supaya tidak bertentangan dengan nilai manual).
+      const n = Number(body?.nilai)
+      if (body?.nilai === undefined || body?.nilai === null || Number.isNaN(n)) {
+        throw createError({ statusCode: 422, message: 'Isi nilai dulu ya (0–100).' })
+      }
+      if (!Number.isInteger(n) || n < 0 || n > 100) {
+        throw createError({ statusCode: 422, message: 'Nilai harus bilangan bulat 0 sampai 100.' })
+      }
+      nilai = n
+      skorGuru = null
+      centangGuru = null
     }
-    if (!Number.isInteger(n) || n < 0 || n > 100) {
-      throw createError({ statusCode: 422, message: 'Nilai harus bilangan bulat 0 sampai 100.' })
-    }
-    nilai = n
   }
   const komentar = String(body?.komentar ?? '').trim()
   if (komentar.length > 500) throw createError({ statusCode: 422, message: 'Komentar maksimal 500 karakter.' })
@@ -56,7 +74,8 @@ export default defineEventHandler(async (event) => {
     komentar_guru: komentar || null,
     dinilai_at: dinilaiAt,
     centang_guru: centangGuru,
-  }).eq('id', id).select('id, nilai_guru, komentar_guru, dinilai_at, centang_guru').single()
+    skor_guru: skorGuru,
+  }).eq('id', id).select('id, nilai_guru, komentar_guru, dinilai_at, centang_guru, skor_guru').single()
   if (error) {
     if (isMissingColumn(error)) {
       throw createError({ statusCode: 503, message: PESAN_KOLOM_PENILAIAN_BELUM_ADA })

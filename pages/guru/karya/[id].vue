@@ -107,7 +107,10 @@
             <p class="font-extrabold text-violet-700 text-lg">Nilai: {{ karya.nilai_guru }}/100</p>
             <p class="text-xs font-bold text-slate-400">Dinilai {{ formatTanggalWaktu(karya.dinilai_at) }}</p>
           </div>
-          <p v-if="karya.centang_guru?.length" class="font-semibold text-slate-500 mt-1.5 text-xs">
+          <p v-if="karya.skor_guru" class="font-semibold text-slate-500 mt-1.5 text-xs">
+            {{ skorTersimpanText }}
+          </p>
+          <p v-else-if="karya.centang_guru?.length" class="font-semibold text-slate-500 mt-1.5 text-xs">
             ✓ {{ karya.centang_guru.map(namaAspek).join(', ') }}
           </p>
           <p v-if="karya.komentar_guru" class="font-semibold text-slate-600 mt-2 whitespace-pre-wrap">💬 {{ karya.komentar_guru }}</p>
@@ -118,20 +121,25 @@
         </div>
         <div v-else class="space-y-3">
           <div>
-            <label class="block text-xs font-bold text-slate-500 mb-1.5">CENTANG ASPEK YANG TERPENUHI (5 ASPEK RUBRIK)</label>
+            <label class="block text-xs font-bold text-slate-500 mb-1.5">BERI SKOR TIAP ASPEK (SKALA 1–4)</label>
             <div class="space-y-1.5">
-              <label v-for="a in ASPEK_PENILAIAN" :key="a.id"
-                class="flex items-start gap-2.5 rounded-xl bg-white border border-slate-200 px-3 py-2 cursor-pointer active:scale-[0.99]">
-                <input type="checkbox" :value="a.id" v-model="centangInput" class="accent-violet-500 w-5 h-5 shrink-0 mt-0.5" />
-                <span class="min-w-0">
-                  <span class="block text-sm font-bold text-slate-700">{{ a.nama }}</span>
-                  <span class="block text-xs font-medium text-slate-500 leading-snug">{{ a.indikator }}</span>
-                </span>
-              </label>
+              <div v-for="a in ASPEK_PENILAIAN" :key="a.id"
+                class="rounded-xl bg-white border border-slate-200 px-3 py-2.5">
+                <p class="text-sm font-bold text-slate-700">{{ a.nama }}</p>
+                <p class="text-xs font-medium text-slate-500 leading-snug">{{ a.indikator }}</p>
+                <div class="flex items-center gap-4 mt-2">
+                  <label v-for="n in [1, 2, 3, 4]" :key="n"
+                    class="flex items-center gap-1.5 cursor-pointer active:scale-95">
+                    <input type="radio" :name="'skor-' + a.id" :value="n" v-model="skorInput[a.id]" class="accent-violet-500 w-5 h-5" />
+                    <span class="text-sm font-extrabold" :class="skorInput[a.id] === n ? 'text-violet-700' : 'text-slate-500'">{{ n }}</span>
+                  </label>
+                </div>
+              </div>
             </div>
             <p class="text-sm font-extrabold text-violet-700 mt-2.5">
-              Nilai: {{ nilaiOtomatis }}/100
-              <span class="font-bold text-slate-400">({{ centangInput.length }} dari 5 aspek • tiap centang 20 poin)</span>
+              <template v-if="nilaiOtomatis !== null">Nilai: {{ nilaiOtomatis }}/100</template>
+              <template v-else>Nilai: —/100</template>
+              <span class="font-bold text-slate-400">({{ skorTerisi }} dari 5 aspek terisi • total skor {{ totalSkorHitung ?? '—' }} dari 20 • total × 5 = nilai)</span>
             </p>
           </div>
           <div>
@@ -152,7 +160,7 @@
 
 <script setup lang="ts">
 import { pertanyaanRefleksi } from '~/data/konten'
-import { ASPEK_PENILAIAN, hitungNilai, normalisasiCentang, namaAspek } from '~/data/penilaian'
+import { ASPEK_PENILAIAN, hitungNilaiSkala, totalSkor, normalisasiSkor, skorLengkap, namaAspek } from '~/data/penilaian'
 
 definePageMeta({ layout: 'app', middleware: 'auth-bff' })
 
@@ -166,7 +174,7 @@ const refleksi = ref<any | null>(null)
 const memuat = ref(true)
 const fitur = ref({ skor: false, penilaian: false })
 
-const centangInput = ref<string[]>([])
+const skorInput = ref<Record<string, number>>({})
 const komentarInput = ref('')
 const menyimpan = ref(false)
 const pesanError = ref('')
@@ -174,8 +182,16 @@ const pesanSukses = ref('')
 
 const sfx = useSound()
 
-/** Nilai otomatis dari centang: jumlah centang × 20 (5 centang = 100). */
-const nilaiOtomatis = computed(() => hitungNilai(centangInput.value))
+/** Nilai otomatis dari skor skala 1-4: jumlah skor × 5 (5×4=20 → 100). */
+const nilaiOtomatis = computed(() => hitungNilaiSkala(skorInput.value))
+const totalSkorHitung = computed(() => totalSkor(skorInput.value))
+const skorTerisi = computed(() => Object.keys(skorInput.value).length)
+
+/** Ringkasan skor tersimpan: "Kesesuaian Tema 4 • Kejelasan Amanat 3 • ...". */
+const skorTersimpanText = computed(() => {
+  const s = karya.value?.skor_guru ?? {}
+  return ASPEK_PENILAIAN.map(a => `${a.nama} ${s[a.id] ?? '–'}`).join(' • ')
+})
 
 const barisPantun = computed(() => [karya.value?.baris1, karya.value?.baris2, karya.value?.baris3, karya.value?.baris4].filter(Boolean))
 const penilaianTersimpan = computed(() => karya.value?.nilai_guru !== null && karya.value?.nilai_guru !== undefined)
@@ -206,7 +222,9 @@ async function muat() {
     fitur.value = { skor: r.data.karya?.skor !== null && r.data.karya?.skor !== undefined, penilaian: r.data.fiturPenilaian }
     const data = karya.value
     if (data?.nilai_guru !== null && data?.nilai_guru !== undefined) {
-      centangInput.value = normalisasiCentang(data.centang_guru ?? [])
+      // Prefill dari skor skala 1-4 (migrasi 006). Penilaian lama (centang)
+      // tidak dipetakan ke skor — guru menilai ulang dengan skala baru.
+      skorInput.value = normalisasiSkor(data.skor_guru ?? {})
       komentarInput.value = data.komentar_guru ?? ''
     }
     const sid = data?.user_id
@@ -229,18 +247,18 @@ async function muat() {
 async function simpan() {
   pesanError.value = ''
   pesanSukses.value = ''
-  if (!centangInput.value.length) {
-    pesanError.value = 'Centang minimal 1 aspek dulu ya.'
+  if (!skorLengkap(skorInput.value)) {
+    pesanError.value = 'Beri skor 1–4 untuk kelima aspek dulu ya.'
     return
   }
   menyimpan.value = true
   try {
     // Penilaian via BFF ke tabel works (POST /api/v1/works/[id]/nilai):
-    // nilai dihitung otomatis dari centang (jumlah centang × 20).
+    // nilai dihitung otomatis dari skor skala (jumlah skor × 5).
     const r = await $fetch<{ data: { penilaian: any } }>(`/api/v1/works/${id}/nilai`, {
       method: 'POST',
       body: {
-        centang: centangInput.value,
+        skor: skorInput.value,
         komentar: komentarInput.value?.trim() ? komentarInput.value.trim() : '',
       },
     })
@@ -249,7 +267,8 @@ async function simpan() {
     // Perbarui tampilan lokal langsung (tanpa menunggu muat ulang).
     if (karya.value) {
       karya.value.nilai_guru = r.data.penilaian.nilai_guru
-      karya.value.centang_guru = r.data.penilaian.centang_guru ?? centangInput.value
+      karya.value.skor_guru = r.data.penilaian.skor_guru ?? skorInput.value
+      karya.value.centang_guru = r.data.penilaian.centang_guru ?? null
       karya.value.komentar_guru = r.data.penilaian.komentar_guru
       karya.value.dinilai_at = r.data.penilaian.dinilai_at
     }

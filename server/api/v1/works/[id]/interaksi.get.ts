@@ -4,7 +4,7 @@ import {
   ambilKarya, aksesKarya, karyaValid, isMissingTable,
   ringkasanPenilaianTeman, ringkasanPenilaianKosong,
 } from '../../../../utils/works-akses'
-import { normalisasiCentang } from '../../../../../data/penilaian'
+import { normalisasiCentang, normalisasiSkor } from '../../../../../data/penilaian'
 
 /**
  * GET /api/v1/works/[id]/interaksi — jumlah like, status like peminta,
@@ -104,10 +104,19 @@ async function muatPenilaian(db: any, workId: string, userId: string) {
     const { data: w2, error: errC } = await db.from('works')
       .select('centang_guru').eq('id', workId).maybeSingle()
     if (!errC && Array.isArray(w2?.centang_guru)) centangGuru = normalisasiCentang(w2.centang_guru)
+    // Skor skala 1-4 (migrasi 006): bila ada, itu yang ditampilkan.
+    let skorGuru: Record<string, number> | null = null
+    const { data: w3, error: errS } = await db.from('works')
+      .select('skor_guru').eq('id', workId).maybeSingle()
+    if (!errS && w3?.skor_guru && typeof w3.skor_guru === 'object') {
+      const s = normalisasiSkor(w3.skor_guru)
+      if (Object.keys(s).length) skorGuru = s as Record<string, number>
+    }
     guru = {
       nilai: w.nilai_guru,
       komentar: w.komentar_guru ?? '',
       centang: centangGuru,
+      skor: skorGuru,
       dinilai_at: w.dinilai_at,
     }
   }

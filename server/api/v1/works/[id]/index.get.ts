@@ -66,5 +66,13 @@ export default defineEventHandler(async (event) => {
     centangGuru = probeCentang.data.centang_guru
   }
   karya.centang_guru = centangGuru
+  // Skor guru skala 1-4 (migrasi 006): bila kolom belum ada, abaikan
+  // (penilaian lama tetap tampil lewat centang_guru di atas).
+  let skorGuru: Record<string, number> | null = null
+  const probeSkor = await db.from('works').select('skor_guru').eq('id', id).maybeSingle()
+  if (!probeSkor.error && probeSkor.data?.skor_guru && typeof probeSkor.data.skor_guru === 'object') {
+    skorGuru = probeSkor.data.skor_guru as Record<string, number>
+  }
+  karya.skor_guru = skorGuru
   return { data: { karya, fiturPenilaian } }
 })
