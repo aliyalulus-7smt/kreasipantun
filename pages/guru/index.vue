@@ -405,7 +405,7 @@
                   <td class="px-5 py-3.5"><span :class="['text-xs font-bold px-2.5 py-1 rounded-full', warnaRekom(rekom(s).k)]">{{ rekom(s).label }}</span></td>
                   <td class="px-5 py-3.5 text-right space-x-2 whitespace-nowrap">
                     <button @click="lihatKarya(s)" class="text-xs font-bold text-slate-500 hover:text-primary">Karya</button>
-                    <button @click="siswaDinilai = s" class="text-xs font-bold text-slate-500 hover:text-primary">Nilai</button>
+                    <!-- Tombol Nilai disembunyikan (3 Des 2026): penilaian lewat detail karya saja. -->
                   </td>
                 </tr>
                 <tr v-if="!siswaTampil.length"><td colspan="5" class="px-5 py-8 text-center text-slate-400">Tidak ada siswa.</td></tr>
