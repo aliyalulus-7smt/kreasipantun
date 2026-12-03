@@ -73,7 +73,7 @@
     </div>
 
     <button v-if="tersimpan" class="btn-soft w-full" @click="tersimpan = false">✏️ Ubah Karya</button>
-    <button v-else class="btn-primary w-full" :disabled="!bisaSimpan" @click="simpan">💾 Simpan Karya</button>
+    <button v-else class="btn-primary w-full" :disabled="!bisaSimpan || menyimpan" @click="simpan">{{ menyimpan ? '⏳ Menyimpan…' : '💾 Simpan Karya' }}</button>
     <p v-if="tersimpan" class="text-center text-emerald-600 font-bold text-sm">✓ Tersimpan</p>
   </div>
 </template>
@@ -121,6 +121,9 @@ if (Array.isArray(props.dataTersimpan?.checklist)) {
   props.dataTersimpan!.checklist.forEach((v: any, i: number) => { centang.value[i] = !!v })
 }
 const tersimpan = ref(!!props.dataTersimpan)
+// Kunci anti-klik-ganda (3 Des 2026): true selama satu proses simpan
+// masih jalan — tombol nonaktif + berlabel "Menyimpan…".
+const menyimpan = ref(false)
 const galatSimpan = ref('')
 
 function pilihTantangan(idx: number) { tantanganKe.value = idx; tantanganDipilih.value = true }
@@ -165,7 +168,17 @@ const daftarKurang = computed(() => {
 })
 
 async function simpan() {
-  if (!bisaSimpan.value) return
+  // Cegah klik ganda (3 Des 2026): selama satu proses simpan masih
+  // jalan, klik berikutnya ditolak — tombol juga nonaktif + berlabel
+  // "Menyimpan…". Tanpa ini, dua klik cepat mengirim 2× POST dan karya
+  // yang sama masuk 2x: GET-dedupe di bawah tidak menolong bila kedua
+  // panggilan berjalan bersamaan (keduanya GET sebelum ada yang POST).
+  // Kunci disetel sinkron sebelum await pertama, jadi klik kedua di
+  // tick yang sama pun tertolak. Gagal simpan → kunci dibuka lagi agar
+  // siswa bisa mencoba ulang.
+  if (menyimpan.value || !bisaSimpan.value) return
+  menyimpan.value = true
+  try {
   galatSimpan.value = ''
   const tugas = [
     { judul: judulTugas1.value, baris: baris1.value.map(b => b.trim()), tantangan: asah.value.data.tantangan?.[tantanganKe.value] || null, tantanganKe: tantanganKe.value },
@@ -209,6 +222,9 @@ async function simpan() {
   }
   tersimpan.value = true
   emit('selesai')
+  } finally {
+    menyimpan.value = false
+  }
 }
 function pesanGalatKarya(e: any): string {
   const status = e?.response?.status || e?.statusCode
