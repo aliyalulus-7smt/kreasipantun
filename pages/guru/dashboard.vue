@@ -165,7 +165,6 @@
             <tr class="text-left text-xs text-slate-400 border-b border-slate-100">
               <th class="pb-2 pr-3 font-bold">NAMA</th>
               <th class="pb-2 pr-3 font-bold">KELAS</th>
-              <th class="pb-2 pr-3 font-bold">NO. ABSEN</th>
               <th class="pb-2 pr-3 font-bold">JML KARYA</th>
               <th class="pb-2 pr-3 font-bold">LENCANA</th>
               <th class="pb-2 font-bold">TERAKHIR AKTIF</th>
@@ -175,7 +174,6 @@
             <tr v-for="s in siswaTampil" :key="s.id" class="border-b border-slate-50 last:border-0">
               <td class="py-2.5 pr-3 font-bold text-slate-700">{{ s.nama_lengkap }}</td>
               <td class="py-2.5 pr-3 font-semibold text-slate-500">{{ s.kelas || '—' }}</td>
-              <td class="py-2.5 pr-3 font-semibold text-slate-500">{{ s.no_absen || '—' }}</td>
               <td class="py-2.5 pr-3"><span class="pill bg-sky-100 text-sky-700">{{ s.jmlKarya }} karya</span></td>
               <td class="py-2.5 pr-3">
                 <span v-if="(lencanaPerSiswa[s.id] || []).length" class="flex flex-wrap gap-1">
@@ -194,7 +192,7 @@
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <p class="font-extrabold text-slate-700 truncate">{{ s.nama_lengkap }}</p>
-                <p class="text-xs font-bold text-slate-400 mt-0.5">Kelas {{ s.kelas || '—' }} • No. absen {{ s.no_absen || '—' }}</p>
+                <p class="text-xs font-bold text-slate-400 mt-0.5">Kelas {{ s.kelas || '—' }}</p>
               </div>
               <span class="pill bg-sky-100 text-sky-700 shrink-0">{{ s.jmlKarya }} karya</span>
             </div>
@@ -314,7 +312,6 @@ async function muatSemua() {
       (g.siswa || []).map((s: any) => ({
         id: s.id,
         nama_lengkap: s.nama_lengkap ?? '—',
-        no_absen: s.no_absen ?? null,
         kelas: g.kelas?.nama ?? null,
       })),
     )

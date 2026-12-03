@@ -34,10 +34,9 @@
       <!-- Identitas siswa -->
       <div class="card p-5 md:p-6">
         <p class="font-display font-bold text-slate-700 mb-3">🧑‍🎓 Identitas Siswa</p>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm">
           <div><p class="text-xs font-bold text-slate-400">NAMA</p><p class="font-bold text-slate-700">{{ karya.siswa?.nama_lengkap ?? '—' }}</p></div>
           <div><p class="text-xs font-bold text-slate-400">KELAS</p><p class="font-bold text-slate-700">{{ karya.siswa?.kelas || '—' }}</p></div>
-          <div><p class="text-xs font-bold text-slate-400">NO. ABSEN</p><p class="font-bold text-slate-700">{{ karya.siswa?.no_absen || '—' }}</p></div>
           <div><p class="text-xs font-bold text-slate-400">TANGGAL</p><p class="font-bold text-slate-700">{{ formatTanggal(karya.created_at) }}</p></div>
         </div>
       </div>
