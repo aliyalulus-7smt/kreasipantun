@@ -303,19 +303,24 @@ async function muatSemua() {
     galatKarya.value = 'Karya belum bisa dimuat. Periksa koneksi lalu tekan Muat Ulang.'
   }
 
-  // Tiap query langsung ke Supabase ditangani terpisah: satu kegagalan
-  // tidak boleh mengosongkan semuanya.
-  if (supabase) {
-    try {
-      const rs = await supabase
-        .from('siswa')
-        .select('id, nama_lengkap, no_absen, kelas, created_at')
-        .order('kelas')
-        .order('nama_lengkap')
-      if (rs.error) throw rs.error
-      daftarSiswa.value = rs.data ?? []
-    } catch (e) { console.error('[dashboard] siswa:', e) }
+  // Daftar siswa dari BFF (users + class_members, per kelas guru).
+  // DULU query langsung ke tabel lawas `siswa` — tabel itu tidak ada di
+  // DB ini, jadi daftar selalu kosong. Endpoint ini sudah ada (dipakai
+  // panel guru): { data: { kelas: [{ kelas, siswa: [...] }] } }.
+  // Satu kegagalan tidak boleh mengosongkan semuanya.
+  try {
+    const r = await $fetch<{ data: { kelas: Array<{ kelas: { nama: string }, siswa: any[] }> } }>('/api/v1/guru/siswa')
+    daftarSiswa.value = (r.data.kelas || []).flatMap(g =>
+      (g.siswa || []).map((s: any) => ({
+        id: s.id,
+        nama_lengkap: s.nama_lengkap ?? '—',
+        no_absen: s.no_absen ?? null,
+        kelas: g.kelas?.nama ?? null,
+      })),
+    )
+  } catch (e) { console.error('[dashboard] siswa:', e) }
 
+  if (supabase) {
     try {
       const rr = await supabase.from('refleksi').select('id', { count: 'exact', head: true })
       if (rr.error) throw rr.error
