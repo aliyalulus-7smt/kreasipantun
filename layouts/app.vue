@@ -21,9 +21,7 @@
                   </template>
                   <template v-else>
                     <p class="font-bold text-sm text-slate-700 truncate">👋 {{ namaLengkap || 'Tamu' }}</p>
-                    <p v-if="kelas || noAbsen" class="text-xs font-semibold text-slate-400">
-                      {{ [kelas ? `🏫 ${kelas}` : '', noAbsen ? `No. ${noAbsen}` : ''].filter(Boolean).join(' • ') }}
-                    </p>
+                    <p v-if="kelas" class="text-xs font-semibold text-slate-400">🏫 {{ kelas }}</p>
                   </template>
                 </div>
                 <template v-if="isGuru">
@@ -81,7 +79,7 @@
 </template>
 
 <script setup lang="ts">
-const { namaLengkap, noAbsen, kelas, guruAuthed, logout, logoutGuru } = useSession()
+const { namaLengkap, kelas, guruAuthed, logout, logoutGuru } = useSession()
 const { user: bffUser, logout: logoutBff } = useAuth()
 /** Guru login (akun BFF model A) atau sesi guru lama — untuk menu guru. */
 const isGuru = computed(() => bffUser.value?.role === 'guru' || guruAuthed.value)

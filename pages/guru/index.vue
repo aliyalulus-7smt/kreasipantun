@@ -185,7 +185,7 @@
                 <tr v-for="s in siswaTampil" :key="s.id" class="hover:bg-conlow/60">
                   <td class="px-5 py-3.5">
                     <p class="font-bold text-slate-800">{{ s.nama_lengkap }}</p>
-                    <p class="text-xs text-slate-400">@{{ s.username }} · No. {{ s.no_absen || '—' }}</p>
+                    <p class="text-xs text-slate-400">@{{ s.username }}</p>
                   </td>
                   <td class="px-5 py-3.5 text-slate-600">{{ s.namaKelas }}</td>
                   <td class="px-5 py-3.5">

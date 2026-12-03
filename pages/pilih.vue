@@ -4,9 +4,7 @@
       🎉 Selamat datang kembali! Akunmu ditemukan, tidak perlu daftar lagi.
     </div>
     <h1 class="page-title">Halo, {{ namaLengkap }}! 👋</h1>
-    <p v-if="kelas || noAbsen" class="page-sub">
-      {{ [kelas ? `Kelas ${kelas}` : '', noAbsen ? `No. ${noAbsen}` : ''].filter(Boolean).join(' • ') }}
-    </p>
+    <p v-if="kelas" class="page-sub">Kelas {{ kelas }}</p>
     <p class="page-sub">Pilih aplikasimu dan mulai berkreasi dengan pantun!</p>
   </div>
 
@@ -76,7 +74,7 @@
 
 <script setup lang="ts">
 definePageMeta({ layout: 'app', middleware: 'auth' })
-const { namaLengkap, noAbsen, kelas, datangKembali, resetKotak } = useSession()
+const { namaLengkap, kelas, datangKembali, resetKotak } = useSession()
 const sfx = useSound()
 resetKotak()
 // Banner hanya tampil sekali setelah login ulang
