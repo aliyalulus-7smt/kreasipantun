@@ -160,13 +160,14 @@
       <div v-else>
         <!-- Desktop: tabel -->
         <div class="hidden md:block overflow-x-auto">
-          <table class="w-full text-sm min-w-[560px]">
+          <table class="w-full text-sm min-w-[720px]">
           <thead>
             <tr class="text-left text-xs text-slate-400 border-b border-slate-100">
               <th class="pb-2 pr-3 font-bold">NAMA</th>
               <th class="pb-2 pr-3 font-bold">KELAS</th>
               <th class="pb-2 pr-3 font-bold">NO. ABSEN</th>
               <th class="pb-2 pr-3 font-bold">JML KARYA</th>
+              <th class="pb-2 pr-3 font-bold">LENCANA</th>
               <th class="pb-2 font-bold">TERAKHIR AKTIF</th>
             </tr>
           </thead>
@@ -176,6 +177,12 @@
               <td class="py-2.5 pr-3 font-semibold text-slate-500">{{ s.kelas || '—' }}</td>
               <td class="py-2.5 pr-3 font-semibold text-slate-500">{{ s.no_absen || '—' }}</td>
               <td class="py-2.5 pr-3"><span class="pill bg-sky-100 text-sky-700">{{ s.jmlKarya }} karya</span></td>
+              <td class="py-2.5 pr-3">
+                <span v-if="(lencanaPerSiswa[s.id] || []).length" class="flex flex-wrap gap-1">
+                  <span v-for="fid in lencanaPerSiswa[s.id]" :key="fid" class="pill bg-amber-100 text-amber-700" :title="fenomenaMap[fid] ?? fid">🏅 {{ namaLencana(fid) }}</span>
+                </span>
+                <span v-else class="font-semibold text-slate-400">—</span>
+              </td>
               <td class="py-2.5 font-semibold text-slate-500 whitespace-nowrap">{{ s.terakhir ? formatTanggal(s.terakhir) : '—' }}</td>
             </tr>
           </tbody>
@@ -192,6 +199,11 @@
               <span class="pill bg-sky-100 text-sky-700 shrink-0">{{ s.jmlKarya }} karya</span>
             </div>
             <p class="text-xs font-bold text-slate-400 mt-3">Terakhir aktif: {{ s.terakhir ? formatTanggal(s.terakhir) : '—' }}</p>
+            <p class="text-xs font-bold text-slate-400 mt-1.5">
+              Lencana:
+              <span v-if="(lencanaPerSiswa[s.id] || []).length" class="text-amber-700">{{ (lencanaPerSiswa[s.id] || []).map(namaLencana).join(', ') }}</span>
+              <span v-else>belum ada</span>
+            </p>
           </div>
         </div>
       </div>
@@ -201,6 +213,7 @@
 
 <script setup lang="ts">
 import { FENOMENA } from '~/data/fenomena'
+import { cariLencana } from '~/data/lencana'
 
 definePageMeta({ layout: 'app', middleware: 'auth-bff' })
 
@@ -210,6 +223,7 @@ const supabaseReady = useSupabaseReady()
 const memuat = ref(false)
 const daftarSiswa = ref<any[]>([])
 const daftarKarya = ref<any[]>([])
+const lencanaPerSiswa = ref<Record<string, string[]>>({})
 // Nama fenomena dari data lokal (phenomenon_id works berupa slug teks).
 const fenomenaMap = ref<Record<string, string>>(
   Object.fromEntries(FENOMENA.map(f => [f.id, f.nama])),
@@ -267,6 +281,11 @@ function formatTanggal(s: string) {
   return new Date(s).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
+/** Nama lencana dari fenomenaId (untuk kolom perolehan lencana). */
+function namaLencana(fenomenaId: string): string {
+  return cariLencana(fenomenaId)?.nama ?? (fenomenaMap.value[fenomenaId] ?? fenomenaId)
+}
+
 async function muatSemua() {
   memuat.value = true
   galatKarya.value = ''
@@ -302,6 +321,16 @@ async function muatSemua() {
       if (rr.error) throw rr.error
       jmlRefleksi.value = rr.count ?? 0
     } catch (e) { console.error('[dashboard] refleksi:', e) }
+  }
+
+  // Perolehan lencana per siswa (server, dari stage ekspresikan) untuk
+  // kolom LENCANA di tabel siswa. Gagal -> kolom tampil '—', bukan crash.
+  try {
+    const rl = await $fetch<{ data: { per_siswa: Record<string, string[]> } }>('/api/v1/guru/lencana')
+    lencanaPerSiswa.value = rl.data.per_siswa || {}
+  } catch (e) {
+    console.error('[dashboard] lencana:', e)
+    lencanaPerSiswa.value = {}
   }
 
   memuat.value = false

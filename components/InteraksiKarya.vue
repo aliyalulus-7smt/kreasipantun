@@ -56,7 +56,8 @@
         <ul class="mt-2 space-y-1">
           <li v-for="a in ASPEK_PENILAIAN" :key="a.id" class="flex items-center justify-between gap-2 text-sm">
             <span class="font-semibold text-slate-600">{{ a.nama }}</span>
-            <span :class="penilaian.guru?.centang?.includes(a.id) ? 'font-extrabold text-emerald-600' : 'font-bold text-slate-300'">{{ penilaian.guru?.centang?.includes(a.id) ? '✓' : '○' }}</span>
+            <span v-if="penilaian.guru?.skor?.[a.id]" class="font-extrabold text-violet-600">{{ penilaian.guru.skor[a.id] }}<span class="text-xs font-bold text-slate-400">/4</span></span>
+            <span v-else :class="penilaian.guru?.centang?.includes(a.id) ? 'font-extrabold text-emerald-600' : 'font-bold text-slate-300'">{{ penilaian.guru?.centang?.includes(a.id) ? '✓' : '○' }}</span>
           </li>
         </ul>
         <p v-if="penilaian.guru?.komentar" class="text-sm font-semibold text-slate-600 mt-1.5 whitespace-pre-wrap">💬 {{ penilaian.guru.komentar }}</p>
