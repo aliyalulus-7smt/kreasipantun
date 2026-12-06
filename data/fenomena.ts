@@ -496,7 +496,6 @@ Saat pulang sekolah, Raka melihat berita tentang warga yang terdampak banjir di 
           item: [
             { teks: 'Berteman dengan siapa saja', kelompok: 'Sesuai' },
             { teks: 'Mengejek logat teman', kelompok: 'Tidak sesuai' },
-            { teks: 'Ikut merayakan hari besar teman', kelompok: 'Sesuai' },
             { teks: 'Tidak mau sebangku karena beda suku', kelompok: 'Tidak sesuai' },
             { teks: 'Belajar lagu daerah teman', kelompok: 'Sesuai' },
             // Catatan PRD: kunci sumber "tidak sesuai" untuk kerja kelompok perlu ditinjau; dinonaktifkan sementara

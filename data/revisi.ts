@@ -556,7 +556,6 @@ export const REVISI: RevisiFenomena[] = [
           item: [
             { teks: 'Berteman dengan siapa saja', kelompok: 'Sesuai' },
             { teks: 'Mengejek logat teman', kelompok: 'Tidak sesuai' },
-            { teks: 'Ikut merayakan hari besar teman', kelompok: 'Sesuai' },
             { teks: 'Tidak mau sebangku karena beda suku', kelompok: 'Tidak sesuai' },
             { teks: 'Belajar lagu daerah teman', kelompok: 'Sesuai' },
           ],
@@ -635,8 +634,8 @@ export const REVISI: RevisiFenomena[] = [
         tipe: 'susun-larik',
         instruksi: 'Ketuk baris sesuai urutan yang benar.',
         data: {
-          acak: ['Badan bugar hati pun santai', 'Jaga gizi, rutin bergerak pagi', 'Pohon kelapa tumbuh di pantai', 'Ombak berdebur sore nan sepi'],
-          benar: ['Pohon kelapa tumbuh di pantai', 'Ombak berdebur sore nan sepi', 'Badan bugar hati pun santai', 'Jaga gizi, rutin bergerak pagi'],
+          acak: ['Jika ingin jadi anak pandai', 'Makanlah bergizi setiap hari', 'Pohon kelapa tumbuh di pantai', 'Ombak berdebur sore nan sepi'],
+          benar: ['Pohon kelapa tumbuh di pantai', 'Ombak berdebur sore nan sepi', 'Jika ingin jadi anak pandai', 'Makanlah bergizi setiap hari'],
         },
       },
       {
