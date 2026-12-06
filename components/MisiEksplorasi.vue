@@ -239,7 +239,7 @@
         <button v-for="p in misiAktifData.data.pilihan" :key="p" @click="st.pilihan = p"
           :class="['pill !px-4 !py-2 border-2 transition text-sm', st.pilihan === p ? (st.diPeriksa ? (p === misiAktifData.data.kunci ? '!bg-emerald-100 !border-emerald-400' : '!bg-rose-100 !border-rose-400') : gayaMisi.dipilih) : 'bg-white ' + gayaMisi.hoverBorder]">{{ p }}</button>
       </div>
-      <button v-if="st.pilihan && !misiSelesai[misiAktif]" class="btn-primary w-full" @click="periksaPerbaiki">🔍 Periksa Jawaban</button>
+      <button v-if="typeof st.pilihan === 'string' && st.pilihan && !misiSelesai[misiAktif]" class="btn-primary w-full" @click="periksaPerbaiki">🔍 Periksa Jawaban</button>
       <div v-if="st.diPeriksa && !perbaikiBenar" class="rounded-xl p-3 text-sm font-semibold bg-rose-50 text-rose-800">
         <p>Belum tepat — coba kata lain.</p>
         <p v-if="semuaMisiSelesai" class="mt-1 font-medium">💡 {{ misiAktifData.data.penjelasan }}</p>
@@ -767,7 +767,7 @@ const perbaikiBenar = computed(() => st.value.pilihan === misiAktifData.value?.d
 const tampilPerbaiki = computed(() => {
   const d = misiAktifData.value?.data || {}
   if (!d.baris) return ''
-  if (!st.value.pilihan) return d.baris
+  if (typeof st.value.pilihan !== 'string' || !st.value.pilihan) return d.baris
   return d.baris.replace(d.kataTarget, st.value.pilihan)
 })
 function periksaPerbaiki() {
