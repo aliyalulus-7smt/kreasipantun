@@ -45,7 +45,7 @@ export const fenomena5e: Fenomena[] = [
   { id: 104, nama: 'Stop Perundungan', deskripsi: 'Perkataan dan tindakan kita dapat menyakiti perasaan orang lain. Ciptakan lingkungan yang aman.', icon: '🛡️', app: '5e', gambar: '/img/fenomena-stop-perundungan.png' },
   { id: 105, nama: 'Semangat Belajar', deskripsi: 'Belajar dengan tekun dan pantang menyerah meraih cita-cita.', icon: '📚', app: '5e', gambar: '/img/fenomena-semangat-belajar.jpg' },
   { id: 106, nama: 'Lestarikan Budaya', deskripsi: 'Melestarikan budaya bangsa agar tidak hilang ditelan zaman.', icon: '🎭', app: '5e', gambar: '/img/fenomena-lestarikan-budaya.jpg' },
-  { id: 107, nama: 'Berbeda Itu Istimewa', deskripsi: 'Perbedaan suku dan budaya bukan penghalang untuk berteman dan rukun.', icon: '🌈', app: '5e', gambar: '/img/fenomena-berbeda-istimewa.png' },
+  { id: 107, nama: 'Berbeda Itu Istimewa', deskripsi: 'Perbedaan suku dan budaya bukan penghalang untuk berteman dan rukun.', icon: '🌍', app: '5e', gambar: '/img/fenomena-berbeda-istimewa.png' },
   { id: 108, nama: 'Hidup Sehat', deskripsi: 'Makan bergizi dan rajin berolahraga agar tubuh sehat.', icon: '💪', app: '5e', gambar: '/img/fenomena-hidup-sehat.png' }
 ]
 

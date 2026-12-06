@@ -477,7 +477,7 @@ Saat pulang sekolah, Raka melihat berita tentang warga yang terdampak banjir di 
 
   // ================= 7. BERBEDA ITU ISTIMEWA =================
   {
-    id: 'berbeda-itu-istimewa', nama: 'Berbeda Itu Istimewa', icon: '🌈', warna: 'pink',
+    id: 'berbeda-itu-istimewa', nama: 'Berbeda Itu Istimewa', icon: '🌍', warna: 'pink',
     ilustrasi: '/ilustrasi/berbeda-itu-istimewa.png', tagline: 'Keberagaman warna-warni persahabatan',
     tahap: {
       kenali: {
