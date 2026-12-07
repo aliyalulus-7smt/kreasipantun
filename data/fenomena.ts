@@ -349,7 +349,7 @@ Saat pulang sekolah, Raka melihat berita tentang warga yang terdampak banjir di 
           pinUrl: 'https://www.pinterest.com/pin/1128081406676011727/',
           catatan: 'Foto tentang semangat belajar dalam berbagai kondisi.',
           pertanyaan: [
-            'Apa pesan yang ingin disampaikan melalui poster tersebut?',
+            'Apa pesan yang ingin disampaikan melalui gambar tersebut?',
             'Mengapa semangat belajar penting bagi peserta didik meskipun menghadapi kesulitan?',
           ],
         },
