@@ -70,7 +70,7 @@
       <slot />
     </main>
     <footer class="text-center text-xs text-slate-400 font-semibold pb-6 px-4">
-      Kreasi Pantun — Jelajahi Ide, Rangkai Kata, Ciptakan Pantunmu! ✨
+      Kreasi Pantun — Ciptakan pantunmu dengan berKREASI ✨
     </footer>
   </div>
 </template>
