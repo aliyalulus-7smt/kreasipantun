@@ -150,7 +150,7 @@
       </div>
       <!-- Tombol panduan penggunaan (PDF) -->
       <div class="flex justify-center mb-6">
-        <a href="/Panduan-Penggunaan.pdf" target="_blank" rel="noopener"
+        <a href="/api/panduan" target="_blank" rel="noopener"
           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white shadow-sm text-[13px] font-bold text-ink hover:text-primary transition-colors">
           📖 Panduan Penggunaan (PDF)
         </a>
