@@ -60,22 +60,6 @@
         </div>
       </div>
 
-      <!-- Skor -->
-      <div class="grid sm:grid-cols-2 gap-4">
-        <div class="card p-5 flex items-center justify-between">
-          <p class="font-display font-bold text-slate-700">🤖 Skor Otomatis</p>
-          <span v-if="fitur.skor && karya.skor !== null && karya.skor !== undefined"
-            class="font-display text-3xl font-extrabold" :class="skorClass(karya.skor)">{{ karya.skor }}<span class="text-base text-slate-400">/100</span></span>
-          <span v-else class="font-bold text-slate-400">—</span>
-        </div>
-        <div class="card p-5 flex items-center justify-between">
-          <p class="font-display font-bold text-slate-700">🎓 Nilai Guru</p>
-          <span v-if="karya.nilai_guru !== null && karya.nilai_guru !== undefined"
-            class="font-display text-3xl font-extrabold text-violet-600">{{ karya.nilai_guru }}<span class="text-base text-slate-400">/100</span></span>
-          <span v-else class="font-bold text-slate-400">Belum dinilai</span>
-        </div>
-      </div>
-
       <!-- Peta ide terakhir -->
       <div v-if="peta" class="card p-5 md:p-6">
         <p class="font-display font-bold text-slate-700 mb-3">🗺️ Peta Ide Terakhir <span class="text-xs font-bold text-slate-400">({{ formatTanggal(peta.created_at) }})</span></p>
@@ -99,7 +83,7 @@
       <!-- Koreksi per kata (sebelum rubrik penilaian) -->
       <div class="card p-5 md:p-6 border-2 border-amber-100">
         <p class="font-display font-bold text-lg text-slate-700 mb-1">✏️ Koreksi</p>
-        <p class="text-sm font-semibold text-slate-400 mb-4">Ketuk kata untuk memilih, lalu pilih Coret atau Sorot. Koreksi tersimpan bersama penilaian di bawah.</p>
+        <p class="text-sm font-semibold text-slate-400 mb-4">Ketuk kata untuk memilih, lalu pilih Coret atau Sorot. Tulis komentar di bawah tiap baris bila perlu — komentar dipakai untuk kata di baris itu. Koreksi tersimpan bersama penilaian di bawah.</p>
 
         <div v-if="!fitur.penilaian" class="text-sm font-bold text-amber-600 bg-amber-50 rounded-xl p-3">
           ⚠️ Kolom penilaian belum tersedia di database. Minta admin menjalankan migrasi terbaru dulu ya.
@@ -117,24 +101,22 @@
                   {{ k.kata }}
                 </button>
               </div>
+              <input v-model="komentarBaris[i - 1]" type="text" :maxlength="MAKS_KOMENTAR_ANOTASI"
+                class="input-cute !py-1.5 text-sm w-full mt-2"
+                :placeholder="`Komentar guru untuk baris ${i} (opsional)`" />
+              <p class="text-[11px] font-bold text-slate-400 mt-1 text-right">{{ MAKS_KOMENTAR_ANOTASI - komentarBaris[i - 1].length }} karakter tersisa</p>
             </div>
           </div>
 
-          <!-- Toolbar pilih jenis -->
+          <!-- Toolbar pilih jenis (langsung diterapkan ke kata terpilih) -->
           <div v-if="kataTerpilih.length" class="mt-3 rounded-2xl bg-slate-800 p-3">
             <p class="text-xs font-bold text-slate-300 mb-2">{{ kataTerpilih.length }} kata dipilih: {{ kataTerpilih.map(k => k.kata).join(', ') }}</p>
             <div class="flex flex-wrap gap-2">
               <button type="button" class="rounded-full px-3.5 py-1.5 text-sm font-bold bg-rose-500 text-white active:scale-95"
-                :class="jenisTerpilih === 'coret' ? 'ring-2 ring-white' : 'opacity-90'" @click="jenisTerpilih = 'coret'">✂️ Coret</button>
+                @click="terapkanJenis('coret')">✂️ Coret</button>
               <button type="button" class="rounded-full px-3.5 py-1.5 text-sm font-bold bg-emerald-500 text-white active:scale-95"
-                :class="jenisTerpilih === 'sorot' ? 'ring-2 ring-white' : 'opacity-90'" @click="jenisTerpilih = 'sorot'">🖍️ Sorot</button>
+                @click="terapkanJenis('sorot')">🖍️ Sorot</button>
               <button type="button" class="rounded-full px-3.5 py-1.5 text-sm font-bold bg-slate-600 text-white active:scale-95" @click="batalPilih">Batal</button>
-            </div>
-            <div v-if="jenisTerpilih" class="mt-3">
-              <input v-model="komentarKoreksi" type="text" :maxlength="MAKS_KOMENTAR_ANOTASI" class="input-cute !py-2 text-sm w-full"
-                :placeholder="jenisTerpilih === 'coret' ? 'Kenapa kata ini dicoret? (opsional)' : 'Kenapa kata ini bagus? (opsional)'" />
-              <p class="text-[11px] font-bold text-slate-400 mt-1 text-right">{{ MAKS_KOMENTAR_ANOTASI - komentarKoreksi.length }} karakter tersisa</p>
-              <button type="button" class="btn-primary !px-4 !py-2 text-sm mt-1" @click="tambahKoreksi">➕ Tambah koreksi</button>
             </div>
           </div>
           <p v-if="pesanErrorKoreksi" class="text-rose-500 text-sm font-bold mt-2">{{ pesanErrorKoreksi }}</p>
@@ -218,6 +200,22 @@
           </button>
         </div>
       </div>
+
+      <!-- Skor (ringkasan hasil, paling akhir halaman) -->
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="card p-5 flex items-center justify-between">
+          <p class="font-display font-bold text-slate-700">🤖 Skor Otomatis</p>
+          <span v-if="fitur.skor && karya.skor !== null && karya.skor !== undefined"
+            class="font-display text-3xl font-extrabold" :class="skorClass(karya.skor)">{{ karya.skor }}<span class="text-base text-slate-400">/100</span></span>
+          <span v-else class="font-bold text-slate-400">—</span>
+        </div>
+        <div class="card p-5 flex items-center justify-between">
+          <p class="font-display font-bold text-slate-700">🎓 Nilai Guru</p>
+          <span v-if="karya.nilai_guru !== null && karya.nilai_guru !== undefined"
+            class="font-display text-3xl font-extrabold text-violet-600">{{ karya.nilai_guru }}<span class="text-base text-slate-400">/100</span></span>
+          <span v-else class="font-bold text-slate-400">Belum dinilai</span>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -226,7 +224,7 @@
 import { pertanyaanRefleksi } from '~/data/konten'
 import { ASPEK_PENILAIAN, hitungNilaiSkala, totalSkor, normalisasiSkor, skorLengkap, namaAspek } from '~/data/penilaian'
 import LarikAnotasi from '~/components/LarikAnotasi.vue'
-import { pecahKata, normalisasiAnotasi, MAKS_KOMENTAR_ANOTASI, type AnotasiGuru, type JenisAnotasi, type KataLarik } from '~/utils/anotasi'
+import { pecahKata, normalisasiAnotasi, komentarPerBaris, buatAnotasiDariPilihan, MAKS_KOMENTAR_ANOTASI, type AnotasiGuru, type JenisAnotasi, type KataLarik, type KataTerpilih } from '~/utils/anotasi'
 
 definePageMeta({ layout: 'app', middleware: 'auth-bff' })
 
@@ -248,10 +246,11 @@ const pesanSukses = ref('')
 
 // Koreksi per kata (migrasi 007): draf anotasi yang disimpan BERSAMA
 // skor rubrik + komentar umum lewat satu kali Simpan Penilaian.
+// Komentar tiap anotasi diambil dari kolom komentar di bawah BARIS
+// tempat kata itu berada (kolom komentarBaris, indeks 0-3 = baris 1-4).
 const anotasiDraf = ref<AnotasiGuru[]>([])
-const kataTerpilih = ref<{ baris: number; awal: number; akhir: number; kata: string }[]>([])
-const jenisTerpilih = ref<JenisAnotasi | null>(null)
-const komentarKoreksi = ref('')
+const kataTerpilih = ref<KataTerpilih[]>([])
+const komentarBaris = ref<string[]>(['', '', '', ''])
 const pesanErrorKoreksi = ref('')
 
 const sfx = useSound()
@@ -303,29 +302,22 @@ function toggleKata(baris: number, k: KataLarik) {
 
 function batalPilih() {
   kataTerpilih.value = []
-  jenisTerpilih.value = null
-  komentarKoreksi.value = ''
   pesanErrorKoreksi.value = ''
 }
 
-function tambahKoreksi() {
+/** Terapkan Coret/Sorot ke kata-kata terpilih — komentar tiap anotasi
+ *  diambil dari kolom komentar di bawah baris kata itu. */
+function terapkanJenis(jenis: JenisAnotasi) {
   pesanErrorKoreksi.value = ''
-  if (!jenisTerpilih.value || !kataTerpilih.value.length) return
-  const baru: AnotasiGuru[] = kataTerpilih.value.map(k => ({
-    baris: k.baris,
-    kata: k.kata,
-    awal: k.awal,
-    akhir: k.akhir,
-    jenis: jenisTerpilih.value as JenisAnotasi,
-    komentar: komentarKoreksi.value.trim(),
-  }))
+  if (!kataTerpilih.value.length) return
+  const baru = buatAnotasiDariPilihan(kataTerpilih.value, jenis, komentarBaris.value)
   try {
     anotasiDraf.value = normalisasiAnotasi([...anotasiDraf.value, ...baru], larikKarya.value)
   } catch (e: any) {
     pesanErrorKoreksi.value = e?.message || 'Koreksi tidak sah.'
     return
   }
-  batalPilih()
+  kataTerpilih.value = []
 }
 
 function hapusAnotasi(idx: number) {
@@ -365,10 +357,14 @@ async function muat() {
     }
     // Prefill koreksi per kata (migrasi 007) — data tersimpan yang tidak
     // sah terhadap larik diabaikan supaya editor tetap bisa dipakai.
+    // Kolom komentar per baris terisi dari komentar anotasi pertama
+    // di baris itu.
     try {
       anotasiDraf.value = normalisasiAnotasi(data?.anotasi_guru ?? [], [data?.baris1, data?.baris2, data?.baris3, data?.baris4])
+      komentarBaris.value = komentarPerBaris(anotasiDraf.value)
     } catch {
       anotasiDraf.value = []
+      komentarBaris.value = ['', '', '', '']
     }
     const sid = data?.user_id
     if (sid && supabase) {

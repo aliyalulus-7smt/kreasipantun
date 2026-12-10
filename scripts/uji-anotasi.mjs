@@ -4,7 +4,7 @@
 // sintaks TS yang bisa dihapus (interface + anotasi tipe).
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { pecahKata, normalisasiAnotasi, segmenLarik, MAKS_KOMENTAR_ANOTASI } from '../utils/anotasi.ts'
+import { pecahKata, normalisasiAnotasi, segmenLarik, komentarPerBaris, buatAnotasiDariPilihan, MAKS_KOMENTAR_ANOTASI } from '../utils/anotasi.ts'
 
 const LARIK = [
   'Pergi ke pasar membeli mangga,',
@@ -101,6 +101,68 @@ describe('normalisasiAnotasi', () => {
       baris: 1, kata: 'Pergi', awal: 0, akhir: 5, jenis: 'coret', komentar: String(i),
     }))
     assert.throws(() => normalisasiAnotasi(banyak, LARIK), /Maksimal 20/)
+  })
+})
+
+describe('komentarPerBaris', () => {
+  it('tanpa anotasi -> empat string kosong', () => {
+    assert.deepEqual(komentarPerBaris([]), ['', '', '', ''])
+  })
+  it('komentar anotasi pertama per baris', () => {
+    const out = komentarPerBaris([
+      { baris: 3, kata: 'sangat', awal: 12, akhir: 18, jenis: 'coret', komentar: 'kepanjangan' },
+      { baris: 4, kata: 'gemilang.', awal: 21, akhir: 30, jenis: 'sorot', komentar: 'bagus' },
+    ])
+    assert.deepEqual(out, ['', '', 'kepanjangan', 'bagus'])
+  })
+  it('beberapa anotasi satu baris -> komentar anotasi pertama (terurut awal)', () => {
+    const out = komentarPerBaris([
+      { baris: 3, kata: 'sekali,', awal: 27, akhir: 34, jenis: 'sorot', komentar: 'kedua' },
+      { baris: 3, kata: 'sangat', awal: 12, akhir: 18, jenis: 'coret', komentar: 'pertama' },
+    ])
+    assert.equal(out[2], 'pertama')
+    assert.deepEqual([out[0], out[1], out[3]], ['', '', ''])
+  })
+  it('baris tanpa anotasi tetap kosong', () => {
+    const out = komentarPerBaris([
+      { baris: 1, kata: 'Pergi', awal: 0, akhir: 5, jenis: 'coret', komentar: 'x' },
+    ])
+    assert.deepEqual(out, ['x', '', '', ''])
+  })
+})
+
+describe('buatAnotasiDariPilihan', () => {
+  it('komentar diambil dari baris kata itu (boleh lintas baris)', () => {
+    const out = buatAnotasiDariPilihan([
+      { baris: 3, awal: 12, akhir: 18, kata: 'sangat' },
+      { baris: 4, awal: 21, akhir: 30, kata: 'gemilang.' },
+    ], 'coret', ['', '', 'kepanjangan', ''])
+    assert.deepEqual(out, [
+      { baris: 3, kata: 'sangat', awal: 12, akhir: 18, jenis: 'coret', komentar: 'kepanjangan' },
+      { baris: 4, kata: 'gemilang.', awal: 21, akhir: 30, jenis: 'coret', komentar: '' },
+    ])
+  })
+  it('komentar di-trim; baris tanpa komentar -> tanpa komentar', () => {
+    const out = buatAnotasiDariPilihan(
+      [{ baris: 1, awal: 0, akhir: 5, kata: 'Pergi' }],
+      'sorot',
+      ['  bagus  ', '', '', ''],
+    )
+    assert.equal(out[0].komentar, 'bagus')
+    const kosong = buatAnotasiDariPilihan(
+      [{ baris: 2, awal: 0, akhir: 6, kata: 'Mangga' }],
+      'coret',
+      ['', '', '', ''],
+    )
+    assert.equal(kosong[0].komentar, '')
+  })
+  it('hasilnya lolos normalisasi terhadap larik asli', () => {
+    const out = buatAnotasiDariPilihan([
+      { baris: 3, awal: 12, akhir: 18, kata: 'sangat' },
+      { baris: 3, awal: 27, akhir: 34, kata: 'sekali,' },
+    ], 'coret', ['', '', 'terlalu panjang', ''])
+    assert.equal(normalisasiAnotasi(out, LARIK).length, 2)
+    assert.equal(normalisasiAnotasi(out, LARIK)[0].komentar, 'terlalu panjang')
   })
 })
 

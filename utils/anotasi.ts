@@ -131,3 +131,50 @@ export function segmenLarik(larik: string, anotasi: AnotasiGuru[], baris: number
   if (!segmen.length) segmen.push({ teks, jenis: null })
   return segmen
 }
+
+/**
+ * Petakan komentar per baris dari daftar anotasi: untuk tiap baris 1-4,
+ * ambil komentar anotasi PERTAMA di baris itu ('' bila baris itu belum
+ * punya anotasi, atau anotasi pertamanya tanpa komentar).
+ * Dipakai prefill kolom komentar per baris di halaman nilai guru.
+ */
+export function komentarPerBaris(anotasi: AnotasiGuru[]): string[] {
+  const out = ['', '', '', '']
+  const sudah = [false, false, false, false]
+  const urut = [...(anotasi || [])].sort((x, y) => x.baris - y.baris || x.awal - y.awal)
+  for (const a of urut) {
+    if (!a || a.baris < 1 || a.baris > 4) continue
+    if (!sudah[a.baris - 1]) {
+      out[a.baris - 1] = a.komentar || ''
+      sudah[a.baris - 1] = true
+    }
+  }
+  return out
+}
+
+export interface KataTerpilih {
+  baris: number
+  awal: number
+  akhir: number
+  kata: string
+}
+
+/**
+ * Bangun anotasi dari kata-kata yang dipilih guru: komentar tiap
+ * anotasi diambil dari kolom komentar di bawah BARIS tempat kata itu
+ * berada (kosong = tanpa komentar). Boleh lintas baris sekaligus.
+ */
+export function buatAnotasiDariPilihan(
+  pilihan: KataTerpilih[],
+  jenis: JenisAnotasi,
+  komentarBaris: string[],
+): AnotasiGuru[] {
+  return (pilihan || []).map(k => ({
+    baris: k.baris,
+    kata: k.kata,
+    awal: k.awal,
+    akhir: k.akhir,
+    jenis,
+    komentar: (komentarBaris[k.baris - 1] || '').trim(),
+  }))
+}
