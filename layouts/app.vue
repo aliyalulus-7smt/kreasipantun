@@ -2,9 +2,9 @@
   <div class="min-h-screen flex flex-col">
     <header class="sticky top-0 z-40 backdrop-blur bg-[#FFFBF3]/85 border-b border-slate-200/70">
       <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
-        <!-- Kiri: ikon user (dropdown menu) + speaker -->
+        <!-- Kiri: ikon user (dropdown menu) + speaker — hanya bila sudah login -->
         <div class="flex items-center gap-2">
-          <div class="relative" ref="dropdownRef">
+          <div v-if="sudahLogin" class="relative" ref="dropdownRef">
             <button @click="menuBuka = !menuBuka" aria-label="Menu pengguna"
               class="w-10 h-10 rounded-full flex items-center justify-center text-lg font-display font-extrabold text-white shadow-md shadow-sky-200 transition active:scale-95"
               :class="guruAuthed ? 'bg-gradient-to-br from-violet-400 to-violet-600' : 'bg-gradient-to-br from-sky-400 to-[#006591]'">
@@ -51,12 +51,9 @@
           </button>
         </div>
 
-        <!-- Kanan: nama sistem -->
-        <NuxtLink :to="beranda" class="flex items-center gap-1.5 shrink-0">
-          <span class="text-2xl">📦</span>
-          <span class="font-display font-extrabold text-lg text-slate-800 whitespace-nowrap">
-            Kreasi <span class="text-primary">Pantun</span>
-          </span>
+        <!-- Kanan: wordmark KREASI (sama seperti cover halaman login) -->
+        <NuxtLink :to="beranda" class="flex items-center shrink-0" aria-label="Kreasi Pantun">
+          <WordmarkKreasi class="text-xl" />
         </NuxtLink>
       </div>
     </header>
@@ -81,6 +78,9 @@
 <script setup lang="ts">
 const { namaLengkap, kelas, guruAuthed, logout, logoutGuru } = useSession()
 const { user: bffUser, logout: logoutBff } = useAuth()
+/** Menu avatar hanya muncul bila pengguna sudah login (siswa/guru).
+    Di halaman login (/masuk) sebagai tamu, tombol avatar disembunyikan. */
+const sudahLogin = computed(() => !!bffUser.value || !!namaLengkap.value.trim() || guruAuthed.value)
 /** Guru login (akun BFF model A) atau sesi guru lama — untuk menu guru. */
 const isGuru = computed(() => bffUser.value?.role === 'guru' || guruAuthed.value)
 const { isOnline, pendingCount, sedangSinkron, sinkronkan } = useSync()

@@ -6,8 +6,8 @@
           <span class="material-symbols-outlined text-[22px]">menu_book</span>
         </span>
         <span class="min-w-0">
-          <span class="block font-display font-extrabold text-lg leading-tight text-primary">
-            Kreasi Pantun
+          <span class="block leading-tight">
+            <WordmarkKreasi class="text-lg" />
           </span>
           <span class="block text-[11px] font-bold text-onvariant leading-tight truncate">
             {{ labelHalaman }}

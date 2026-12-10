@@ -137,7 +137,7 @@
       </div>
 
       <!-- Kutipan ala Kotak Kreasi -->
-      <p class="text-center text-sm font-semibold italic text-slate-500 mb-6">"Satu ide kecil, bisa jadi pantun luar biasa!"</p>
+      <p class="text-center text-sm font-semibold italic text-slate-500 mb-6">"Ciptakan pantunmu dengan berKREASI"</p>
 
       <!-- Tautan portal guru -->
       <div class="flex justify-center mb-6">
