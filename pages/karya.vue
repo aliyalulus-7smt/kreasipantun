@@ -23,7 +23,7 @@
     <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-pfixed/40 blur-xl pointer-events-none" aria-hidden="true" />
     <div class="flex items-start justify-between gap-3 relative">
       <div class="min-w-0">
-        <h1 class="kp-section-title !text-2xl flex items-center gap-2">📖 Galeri Karya
+        <h1 class="kp-section-title !text-2xl flex items-center gap-2">📖 Karya
           <span class="material-symbols-outlined text-psky text-2xl" aria-hidden="true">draw</span>
         </h1>
         <p class="text-slate-500 font-semibold mt-1 text-sm md:text-base">Kumpulan pantun yang sudah kamu tulis. <b class="text-slate-600">Karya Saya</b> hanya kamu (dan gurumu) yang bisa melihat; <b class="text-slate-600">Karya Teman Sekelas</b> bisa dilihat teman sekelasmu dan guru.</p>

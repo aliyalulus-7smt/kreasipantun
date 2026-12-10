@@ -45,9 +45,9 @@ const { user } = useAuth()
 /** Label halaman aktif di bawah judul (mengikuti referensi Stitch). */
 const labelHalaman = computed(() => {
   if (route.path.startsWith('/fenomena')) return 'Fenomena'
-  if (route.path.startsWith('/karya')) return 'Galeri Karya'
+  if (route.path.startsWith('/karya')) return 'Karya'
   if (route.path.startsWith('/profil')) return 'Profil'
-  if (route.path.startsWith('/arsip')) return 'Galeri Karya'
+  if (route.path.startsWith('/arsip')) return 'Karya'
   return 'Beranda'
 })
 const { status, sinkron } = useOutbox()
