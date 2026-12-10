@@ -148,41 +148,14 @@
           <span class="text-primary font-bold">Masuk ke Portal Guru →</span>
         </button>
       </div>
+      <!-- Tombol panduan penggunaan (PDF) -->
+      <div class="flex justify-center mb-6">
+        <a href="/Panduan-Penggunaan-Kreasi-Pantun.pdf" target="_blank" rel="noopener"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white shadow-sm text-[13px] font-bold text-ink hover:text-primary transition-colors">
+          📖 Panduan Penggunaan (PDF)
+        </a>
+      </div>
 
-      <!-- Pratinjau aturan bermain -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm mb-4">
-        <div class="flex items-center gap-2 mb-2">
-          <div class="w-7 h-7 rounded-lg bg-[#A3E635]/20 flex items-center justify-center text-[#006C49]">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
-          </div>
-          <h2 class="font-display font-bold text-lg text-ink">Belajar Pantun dengan Menyenangkan</h2>
-        </div>
-        <p class="text-[13px] font-medium text-muted mb-3 leading-relaxed">
-          Selesaikan 5 tahap seru: Kenali Fenomena, Eksplorasi Fenomena, Ekspresikan Pengetahuan, Asah Kreativitas, dan evaluasi karya.
-        </p>
-      </div>
-      <!-- Petunjuk penggunaan, tujuan pembelajaran (Hlm 1 konsep) -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm mb-4">
-        <h3 class="font-display font-bold text-sm text-ink flex items-center gap-1.5 mb-1.5">
-          <span class="material-symbols-outlined text-[16px] text-psky" aria-hidden="true">list_alt</span>
-          Petunjuk Penggunaan
-        </h3>
-        <ol class="text-[13px] font-medium text-muted leading-relaxed list-decimal list-inside space-y-1 mb-3">
-          <li>Daftar dengan kode kelas dari gurumu (atau masuk bila sudah punya akun).</li>
-          <li>Pilih fenomena, lalu kerjakan 5 tahap secara berurutan: Kenali, Eksplorasi, Ekspresikan, Asah, dan Evaluasi.</li>
-          <li>Tulis pantunmu di Asah Kreativitas dan kumpulkan karyamu.</li>
-          <li>Lihat lencana dan semua karyamu di Galeri Karya.</li>
-        </ol>
-        <h3 class="font-display font-bold text-sm text-ink flex items-center gap-1.5 mb-1.5">
-          <span class="material-symbols-outlined text-[16px] text-[#8B5CF6]" aria-hidden="true">flag</span>
-          Tujuan Pembelajaran
-        </h3>
-        <ul class="text-[13px] font-medium text-muted leading-relaxed list-disc list-inside space-y-1">
-          <li>Peserta didik mampu mengembangkan gagasan dan pesan secara kreatif.</li>
-          <li>Peserta didik mampu menerapkan struktur dan kaidah kebahasaan pantun.</li>
-          <li>Peserta didik mampu menulis pantun berdasarkan fenomena di lingkungan sekitar.</li>
-        </ul>
-      </div>
     </div>
   </div>
 </template>

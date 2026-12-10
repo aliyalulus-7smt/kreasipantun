@@ -83,7 +83,7 @@
       <!-- Koreksi per kata (sebelum rubrik penilaian) -->
       <div class="card p-5 md:p-6 border-2 border-amber-100">
         <p class="font-display font-bold text-lg text-slate-700 mb-1">✏️ Koreksi</p>
-        <p class="text-sm font-semibold text-slate-400 mb-4">Ketuk kata untuk memilih, lalu pilih Coret atau Sorot. Tulis komentar di bawah tiap baris bila perlu — komentar dipakai untuk kata di baris itu. Koreksi tersimpan bersama penilaian di bawah.</p>
+        <p class="text-sm font-semibold text-slate-400 mb-4">Pilih kata yang ingin diperbaiki, lalu klik Coret atau Sorot. Berikan komentar jika diperlukan. Hasil koreksi akan tersimpan bersama nilai.</p>
 
         <div v-if="!fitur.penilaian" class="text-sm font-bold text-amber-600 bg-amber-50 rounded-xl p-3">
           ⚠️ Kolom penilaian belum tersedia di database. Minta admin menjalankan migrasi terbaru dulu ya.
