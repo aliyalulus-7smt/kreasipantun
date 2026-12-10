@@ -411,11 +411,10 @@ Saat pulang sekolah, Raka melihat berita tentang warga yang terdampak banjir di 
     ilustrasi: '/ilustrasi/lestarikan-budaya-reog.jpg', tagline: 'Kenali adat dan warisan Nusantara',
     tahap: {
       kenali: {
-        judul: 'Kenali Fenomena', tipe: 'gambar',
+        judul: 'Kenali Fenomena', tipe: 'video',
         data: {
-          gambarUrl: '/fenomena/lestarikan-budaya.jpg',
-          pinUrl: 'https://www.pinterest.com/pin/1066438386758892835/',
-          catatan: 'Foto kesenian tradisional Indonesia.',
+          videoUrl: 'https://youtu.be/BDy2ChJusqU?si=pJ8ZJkEZOG8padn0',
+          judulVideo: 'Fakta Menarik Budaya Indonesia',
           pertanyaan: [
             'Budaya atau tradisi daerah apa yang kamu ketahui dan ingin tetap dilestarikan?',
             'Ajakan apa yang ingin kamu sampaikan kepada teman-teman agar bangga dan ikut melestarikan budaya daerah?',

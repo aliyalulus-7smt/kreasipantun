@@ -17,7 +17,7 @@ const route = useRoute()
 const menu = [
   { to: '/beranda', label: 'Beranda', simbol: 'cottage' },
   { to: '/fenomena', label: 'Fenomena', simbol: 'explore' },
-  { to: '/karya', label: 'Karya', simbol: 'history_edu' },
+  { to: '/karya', label: 'Galeri Karya', simbol: 'history_edu' },
   { to: '/profil', label: 'Profil', simbol: 'face_6' },
 ]
 function aktif(to: string) {

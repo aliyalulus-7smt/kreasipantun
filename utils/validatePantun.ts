@@ -264,7 +264,9 @@ export function validatePantun({ lines, rima, pola }: ValidateInput): ValidateRe
 // ── Cek "pantun benar" (dipakai Asah + API works) ───────────────
 // Aturan ini SAMA dengan penilaian otomatis tahap Evaluasi: 4 baris
 // terisi, tiap baris 8–12 suku kata, dan sajak a-b-a-b (bunyi akhir
-// baris 1 = 3 dan 2 = 4). Satu-satunya sumber aturan — jangan duplikasi.
+// baris 1 = 3 dan 2 = 4, DENGAN bunyi A ≠ bunyi B — pantun yang
+// keempat barisnya berakhir sama (aaaa, mis. "coba" × 4) TIDAK lolos,
+// karena bukan a-b-a-b). Satu-satunya sumber aturan — jangan duplikasi.
 // Bunyi akhir = vokal TERAKHIR + konsonan ikutannya (satu vokal saja).
 // "kecanduan" dan "kauutangan" sama-sama berakhir -an; "becak" dan
 // "bijak" sama-sama -ak. Versi lama memakai gugus vokal ([aiueo]+)
@@ -290,6 +292,6 @@ export function cekPantunBenar(lines: (string | null | undefined)[]): CekPantunB
   const suku = arr.map(countLineSyllables)
   const akhir = arr.map(bunyiAkhir)
   const sukuOk = semuaTerisi && suku.every(n => n >= 8 && n <= 12)
-  const sajakOk = semuaTerisi && akhir[0] === akhir[2] && akhir[1] === akhir[3]
+  const sajakOk = semuaTerisi && akhir[0] === akhir[2] && akhir[1] === akhir[3] && akhir[0] !== akhir[1]
   return { valid: !!(semuaTerisi && sukuOk && sajakOk), semuaTerisi, suku, akhir, sukuOk, sajakOk }
 }

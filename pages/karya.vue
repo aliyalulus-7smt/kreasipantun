@@ -1,26 +1,7 @@
 <template>
-  <!-- Kepala halaman (struktur referensi Stitch: kartu hero + ubin ikon) -->
-  <section class="kp-card p-5 relative overflow-hidden mb-5">
-    <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-pfixed/40 blur-xl pointer-events-none" aria-hidden="true" />
-    <div class="flex items-start justify-between gap-3 relative">
-      <div class="min-w-0">
-        <h1 class="kp-section-title !text-2xl flex items-center gap-2">📖 Karya
-          <span class="material-symbols-outlined text-psky text-2xl" aria-hidden="true">draw</span>
-        </h1>
-        <p class="text-slate-500 font-semibold mt-1 text-sm md:text-base">Kumpulan pantun yang sudah kamu tulis. <b class="text-slate-600">Karya Saya</b> hanya kamu (dan gurumu) yang bisa melihat; <b class="text-slate-600">Karya Teman Sekelas</b> bisa dilihat teman sekelasmu dan guru.</p>
-      </div>
-      <div class="w-12 h-12 rounded-2xl bg-con flex items-center justify-center text-primary shrink-0">
-        <span class="material-symbols-outlined text-3xl" aria-hidden="true">auto_stories</span>
-      </div>
-    </div>
-    <p v-if="!loading && karya.length" class="mt-3 relative">
-      <span class="pill bg-con text-onfixvar !px-3 !py-1 text-xs">{{ karya.length }} karya tersimpan</span>
-    </p>
-  </section>
-
-  <!-- Galeri Lencana (revisi Tahap 2): lencana yang didapat + karya siswa -->
+  <!-- Lencana Penghargaan (revisi Tahap 2): lencana yang didapat + karya siswa -->
   <section class="kp-card p-5 mb-5">
-    <h2 class="font-display font-bold text-lg text-slate-700 flex items-center gap-2">🏅 Galeri Lencana</h2>
+    <h2 class="font-display font-bold text-lg text-slate-700 flex items-center gap-2">🏅 Lencana Penghargaan</h2>
     <p class="text-slate-500 font-semibold mt-1 text-sm">Lencana didapat bila semua jawaban Eksplorasi suatu fenomena benar tanpa satu pun kesalahan.</p>
     <div v-if="!lencanaDidapat.length" class="text-center py-6">
       <p class="text-4xl mb-2">🪞</p>
@@ -35,6 +16,25 @@
         <p class="text-sm font-semibold text-slate-600 mt-2 leading-relaxed">{{ pesanLencana(l.fenomenaId) }}</p>
       </article>
     </div>
+  </section>
+
+  <!-- Kepala halaman (struktur referensi Stitch: kartu hero + ubin ikon) -->
+  <section class="kp-card p-5 relative overflow-hidden mb-5">
+    <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-pfixed/40 blur-xl pointer-events-none" aria-hidden="true" />
+    <div class="flex items-start justify-between gap-3 relative">
+      <div class="min-w-0">
+        <h1 class="kp-section-title !text-2xl flex items-center gap-2">📖 Galeri Karya
+          <span class="material-symbols-outlined text-psky text-2xl" aria-hidden="true">draw</span>
+        </h1>
+        <p class="text-slate-500 font-semibold mt-1 text-sm md:text-base">Kumpulan pantun yang sudah kamu tulis. <b class="text-slate-600">Karya Saya</b> hanya kamu (dan gurumu) yang bisa melihat; <b class="text-slate-600">Karya Teman Sekelas</b> bisa dilihat teman sekelasmu dan guru.</p>
+      </div>
+      <div class="w-12 h-12 rounded-2xl bg-con flex items-center justify-center text-primary shrink-0">
+        <span class="material-symbols-outlined text-3xl" aria-hidden="true">auto_stories</span>
+      </div>
+    </div>
+    <p v-if="!loading && karya.length" class="mt-3 relative">
+      <span class="pill bg-con text-onfixvar !px-3 !py-1 text-xs">{{ karya.length }} karya tersimpan</span>
+    </p>
   </section>
 
   <!-- Tab Karya Saya / Karya Teman Sekelas -->
@@ -121,7 +121,7 @@ definePageMeta({ layout: 'siswa', middleware: 'auth-bff' })
 const karya = ref<any[]>([])
 const loading = ref(true)
 
-// Galeri Lencana (revisi Tahap 2): dari penyimpanan perangkat, digabung
+// Lencana Penghargaan (revisi Tahap 2): dari penyimpanan perangkat, digabung
 // dengan fallback server (stage_progress ekspresikan) — dedup per fenomenaId.
 // Entri dari server tidak punya tanggal raih, jadi waktu = 0 (tanggal
 // disembunyikan di template). Jalur localStorage tetap diutamakan.

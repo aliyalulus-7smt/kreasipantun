@@ -201,3 +201,49 @@ describe('segmenLarik', () => {
     assert.equal(seg.map(s => s.teks).join(''), LARIK[2])
   })
 })
+
+// ── Regresi validator "pantun benar" (cekPantunBenar) ─────────────
+// Kasus dosen 8 Des 2026: pantun "coba coba coba coba" × 4 baris
+// TETAP tersimpan — sajak aaaa lolos karena cek lama hanya memastikan
+// b1=b3 dan b2=b4 tanpa memastikan bunyi A ≠ bunyi B.
+import { cekPantunBenar, bunyiAkhir } from '../utils/validatePantun.ts'
+
+describe('cekPantunBenar (sajak a-b-a-b)', () => {
+  it('bunyiAkhir: "coba" -> "a", "pulang" -> "ang"', () => {
+    assert.equal(bunyiAkhir('coba coba coba coba'), 'a')
+    assert.equal(bunyiAkhir('Mangga manis dibawa pulang'), 'ang')
+  })
+  it('menolak "coba" x 4 (aaaa, 8 suku kata/baris tapi bukan a-b-a-b)', () => {
+    const r = cekPantunBenar([
+      'coba coba coba coba',
+      'coba coba coba coba',
+      'coba coba coba coba',
+      'coba coba coba coba',
+    ])
+    assert.equal(r.sukuOk, true)
+    assert.deepEqual(r.akhir, ['a', 'a', 'a', 'a'])
+    assert.equal(r.sajakOk, false)
+    assert.equal(r.valid, false)
+  })
+  it('menolak 4 baris beda kata tapi semua berakhir bunyi "a" (aaaa)', () => {
+    const r = cekPantunBenar([
+      'Pergi ke pasar membeli mangga',
+      'Pulang sekolah hati gembira',
+      'Belajar tekun hingga larut senja',
+      'Jangan lupa selalu berdoa',
+    ])
+    assert.equal(r.sajakOk, false)
+    assert.equal(r.valid, false)
+  })
+  it('menerima pantun a-b-a-b yang benar', () => {
+    const r = cekPantunBenar([
+      'Jalan jalan ke kota Jakarta',
+      'Singgah sebentar membeli belang',
+      'Belajar tekun hingga larut senja',
+      'Ilmu didapat hidup pun tenang',
+    ])
+    assert.deepEqual(r.suku, [10, 10, 11, 10])
+    assert.deepEqual(r.akhir, ['a', 'ang', 'a', 'ang'])
+    assert.equal(r.valid, true)
+  })
+})
