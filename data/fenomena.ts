@@ -56,8 +56,8 @@ Ada beberapa cara untuk menggunakan teknologi dengan bijak. Pertama, manfaatkan 
 Dengan demikian, teknologi bukan hanya alat untuk mencari hiburan, tetapi juga sarana untuk belajar, berkarya, dan menyebarkan pesan positif. Remaja dapat memanfaatkan teknologi untuk menghasilkan karya kreatif, termasuk pantun yang mengajak teman sebaya menggunakan internet secara bertanggung jawab.`,
           catatan: 'Artikel tentang penggunaan teknologi secara bijak (lampiran).',
           pertanyaan: [
-            'Sudahkah kamu menggunakan teknologi untuk hal-hal yang bermanfaat? Apa buktinya?',
-            'Mengapa kita harus menggunakan teknologi untuk hal-hal yang bermanfaat?',
+            'Apa saja manfaat dan dampak penggunaan teknologi yang pernah kamu temukan dalam kehidupan sehari-hari?',
+            'Nasihat apa yang ingin kamu sampaikan kepada teman-teman agar menggunakan teknologi dengan bijak?',
           ],
         },
       },
@@ -126,8 +126,8 @@ Dengan demikian, teknologi bukan hanya alat untuk mencari hiburan, tetapi juga s
           videoUrl: 'https://youtu.be/Q0Ej9W5s_RQ?si=Is5bIaZvnH-1ujiB',
           judulVideo: 'Permasalahan sampah di Indonesia',
           pertanyaan: [
-            'Apa permasalahan lingkungan yang kamu temukan dalam video tersebut?',
-            'Mengapa sampah yang tidak dikelola dengan baik dapat merugikan manusia dan lingkungan?',
+            'Masalah lingkungan apa yang sering kamu temukan di rumah, sekolah, atau tempat tinggalmu?',
+            'Ajakan apa yang ingin kamu sampaikan kepada orang lain agar lebih peduli terhadap lingkungan?',
           ],
         },
       },
@@ -200,8 +200,8 @@ Dengan demikian, teknologi bukan hanya alat untuk mencari hiburan, tetapi juga s
 Saat pulang sekolah, Raka melihat berita tentang warga yang terdampak banjir di daerah sekitar tempat tinggalnya. Banyak rumah terendam air dan beberapa keluarga kesulitan mendapatkan makanan serta pakaian bersih. Raka mengajak teman-temannya mengumpulkan bantuan berupa makanan, pakaian layak pakai, dan perlengkapan kebersihan. Mereka juga membantu memilah dan mengemas barang-barang tersebut agar mudah dibagikan. Awalnya, hanya beberapa teman yang ikut, tetapi semakin banyak siswa bergabung setelah mengetahui kegiatan itu. Melihat semangat teman-temannya, Raka menyadari bahwa membantu sesama tidak harus menunggu menjadi kaya atau memiliki banyak barang. Kepedulian, tenaga, dan tindakan sederhana pun dapat meringankan beban orang lain.`,
           catatan: 'Cerita tentang bantuan bagi korban bencana banjir (lampiran).',
           pertanyaan: [
-            'Masalah apa yang dialami warga dalam cerita tersebut?',
-            'Mengapa tindakan Raka dan teman-temannya dapat membantu meringankan beban warga yang terdampak banjir?',
+            'Mengapa kita perlu membantu orang lain yang sedang mengalami kesulitan?',
+            'Pesan apa yang ingin kamu sampaikan agar orang-orang terbiasa saling membantu?',
           ],
         },
       },
@@ -278,8 +278,8 @@ Saat pulang sekolah, Raka melihat berita tentang warga yang terdampak banjir di 
           pinUrl: 'https://www.pinterest.com/pin/798192733999662735/',
           catatan: 'Poster tentang perundungan.',
           pertanyaan: [
-            'Perilaku apa yang termasuk perundungan berdasarkan poster tersebut?',
-            'Bagaimana perasaan seseorang yang mengalami perundungan, dan apa dampaknya bagi dirinya?',
+            'Perilaku apa saja yang dapat membuat teman merasa sedih, tersinggung, atau tidak nyaman?',
+            'Apa yang ingin kamu sampaikan kepada teman-teman agar mereka saling menghargai dan tidak melakukan perundungan?',
           ],
         },
       },
@@ -349,8 +349,8 @@ Saat pulang sekolah, Raka melihat berita tentang warga yang terdampak banjir di 
           pinUrl: 'https://www.pinterest.com/pin/1128081406676011727/',
           catatan: 'Foto tentang semangat belajar dalam berbagai kondisi.',
           pertanyaan: [
-            'Apa pesan yang ingin disampaikan melalui gambar tersebut?',
-            'Mengapa semangat belajar penting bagi peserta didik meskipun menghadapi kesulitan?',
+            'Kesulitan apa yang mungkin membuat seseorang kehilangan semangat dalam belajar?',
+            'Nasihat apa yang ingin kamu sampaikan kepada teman-teman agar tidak mudah menyerah dalam belajar?',
           ],
         },
       },
@@ -417,8 +417,8 @@ Saat pulang sekolah, Raka melihat berita tentang warga yang terdampak banjir di 
           pinUrl: 'https://www.pinterest.com/pin/1066438386758892835/',
           catatan: 'Foto kesenian tradisional Indonesia.',
           pertanyaan: [
-            'Menurutmu, apa nama kesenian tradisional yang ditampilkan pada gambar tersebut?',
-            'Dari daerah mana kesenian tradisional tersebut berasal?',
+            'Budaya atau tradisi daerah apa yang kamu ketahui dan ingin tetap dilestarikan?',
+            'Ajakan apa yang ingin kamu sampaikan kepada teman-teman agar bangga dan ikut melestarikan budaya daerah?',
           ],
         },
       },
@@ -485,7 +485,10 @@ Saat pulang sekolah, Raka melihat berita tentang warga yang terdampak banjir di 
         data: {
           videoUrl: 'https://youtu.be/dUGBT2n0YLA?si=F_iuuh6a5lkHSqK-',
           judulVideo: 'Keberagaman Indonesia',
-          pertanyaan: ['Mengapa kita perlu bangga terhadap keberagaman yang dimiliki bangsa Indonesia?'],
+          pertanyaan: [
+            'Perbedaan apa saja yang dapat kamu temukan di lingkungan sekolah atau tempat tinggalmu?',
+            'Pesan apa yang ingin kamu sampaikan agar setiap orang dapat saling menghargai meskipun memiliki banyak perbedaan?',
+          ],
         },
       },
       eksplorasi: {
@@ -553,8 +556,8 @@ Saat pulang sekolah, Raka melihat berita tentang warga yang terdampak banjir di 
             { nama: 'Apel', sehat: true }, { nama: 'Ikan', sehat: true },
           ],
           pertanyaan: [
-            'Makanan bergizi apa saja yang sudah kamu konsumsi hari ini?',
-            'Mengapa kita perlu membiasakan diri mengonsumsi makanan bergizi setiap hari?',
+            'Kebiasaan apa saja yang dapat memengaruhi kesehatan tubuh, baik secara positif maupun negatif?',
+            'Ajakan apa yang ingin kamu sampaikan kepada teman-teman agar membiasakan pola hidup sehat?',
           ],
         },
       },
