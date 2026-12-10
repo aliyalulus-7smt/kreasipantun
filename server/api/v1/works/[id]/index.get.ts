@@ -74,5 +74,14 @@ export default defineEventHandler(async (event) => {
     skorGuru = probeSkor.data.skor_guru as Record<string, number>
   }
   karya.skor_guru = skorGuru
+  // Anotasi guru per kata (migrasi 007): bila kolom belum ada, abaikan
+  // (halaman nilai menampilkan editor kosong; simpan akan gagal dengan
+  // pesan migrasi bila guru mencoba memakai koreksi).
+  let anotasiGuru: any[] | null = null
+  const probeAnotasi = await db.from('works').select('anotasi_guru').eq('id', id).maybeSingle()
+  if (!probeAnotasi.error && Array.isArray(probeAnotasi.data?.anotasi_guru)) {
+    anotasiGuru = probeAnotasi.data.anotasi_guru
+  }
+  karya.anotasi_guru = anotasiGuru
   return { data: { karya, fiturPenilaian } }
 })

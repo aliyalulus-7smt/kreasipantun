@@ -20,8 +20,8 @@
       </div>
     </div>
     <div class="bg-conlow rounded-xl p-4 mt-3 space-y-1">
-      <p v-for="i in 4" :key="i" class="font-display font-semibold"
-        :class="i <= 2 ? 'italic text-slate-600' : 'font-bold text-primary'">{{ karya['larik' + i] }}</p>
+      <LarikAnotasi v-for="i in 4" :key="i" :larik="karya['larik' + i] || ''" :anotasi="karya.anotasi_guru ?? []" :baris="i"
+        :kelas-teks="i <= 2 ? 'italic text-slate-600' : 'font-bold text-primary'" />
     </div>
     <InteraksiKarya :work-id="karya.id" />
   </article>
@@ -30,6 +30,7 @@
 <script setup lang="ts">
 import { FENOMENA } from '~/data/fenomena'
 import InteraksiKarya from '~/components/InteraksiKarya.vue'
+import LarikAnotasi from '~/components/LarikAnotasi.vue'
 
 defineProps<{ karya: any; tampilPenulis?: boolean }>()
 

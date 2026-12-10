@@ -4,6 +4,7 @@ import {
   ambilKarya, aksesKarya, isMissingColumn, PESAN_KOLOM_PENILAIAN_BELUM_ADA,
 } from '../../../../utils/works-akses'
 import { normalisasiCentang, hitungNilai, normalisasiSkor, skorLengkap, hitungNilaiSkala } from '../../../../../data/penilaian'
+import { normalisasiAnotasi } from '../../../../../utils/anotasi'
 
 /**
  * POST /api/v1/works/[id]/nilai — guru menilai satu karya (tabel works).
@@ -14,6 +15,11 @@ import { normalisasiCentang, hitungNilai, normalisasiSkor, skorLengkap, hitungNi
  *   tidak bertentangan dengan penilaian skala baru.
  * Body lama (kompatibel): { centang?: string[] (5 aspek rubrik) } → nilai =
  *   jumlah centang × 20; atau { nilai: 0-100 } (manual).
+ * Anotasi per kata (opsional, migrasi 007): { anotasi?: [{ baris:1-4,
+ *   kata, awal, akhir, jenis:'coret'|'sorot', komentar (maks 140) }] } —
+ *   divalidasi terhadap larik karya (offset + kata cocok, tanpa tumpang
+ *   tindih) lalu disimpan di kolom anotasi_guru. Bila body tidak membawa
+ *   anotasi, kolom itu tidak disentuh (kompatibel DB lama tanpa 007).
  * Bila kolom penilaian belum ada di DB -> 503 dengan pesan yang sama
  * seperti peringatan di UI guru (bukan crash).
  */
@@ -68,14 +74,32 @@ export default defineEventHandler(async (event) => {
   const peran = await aksesKarya(db, user, work)
   if (peran !== 'guru') throw createError({ statusCode: 403, message: 'Bukan siswa kelasmu.' })
 
+  // Anotasi per kata (opsional, migrasi 007): validasi terhadap larik
+  // karya ASLI — kata harus cocok dengan substring pada offset itu.
+  const adaAnotasi = body?.anotasi !== undefined && body?.anotasi !== null
+  let anotasi: any[] = []
+  if (adaAnotasi) {
+    try {
+      anotasi = normalisasiAnotasi(body.anotasi, [work.larik1, work.larik2, work.larik3, work.larik4])
+    } catch (e: any) {
+      throw createError({ statusCode: 422, message: e?.message || 'Koreksi tidak sah.' })
+    }
+  }
+
   const dinilaiAt = new Date().toISOString()
-  const { data, error } = await db.from('works').update({
+  const patch: Record<string, any> = {
     nilai_guru: nilai,
     komentar_guru: komentar || null,
     dinilai_at: dinilaiAt,
     centang_guru: centangGuru,
     skor_guru: skorGuru,
-  }).eq('id', id).select('id, nilai_guru, komentar_guru, dinilai_at, centang_guru, skor_guru').single()
+  }
+  let kolomBalik = 'id, nilai_guru, komentar_guru, dinilai_at, centang_guru, skor_guru'
+  if (adaAnotasi) {
+    patch.anotasi_guru = anotasi
+    kolomBalik += ', anotasi_guru'
+  }
+  const { data, error } = await db.from('works').update(patch).eq('id', id).select(kolomBalik).single()
   if (error) {
     if (isMissingColumn(error)) {
       throw createError({ statusCode: 503, message: PESAN_KOLOM_PENILAIAN_BELUM_ADA })

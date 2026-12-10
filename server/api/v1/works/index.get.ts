@@ -18,8 +18,18 @@ export default defineEventHandler(async (event) => {
   const scopeKelas = String(q.scope || '') === 'kelas'
   const db = useServiceDb()
 
+  // Anotasi guru per kata (migrasi 007): probe dulu supaya galeri tetap
+  // menampilkan nilai_guru di DB lama yang belum menjalankan migrasi 007
+  // (tanpa probe, select kolom yang belum ada akan menjatuhkan seluruh
+  // daftar ke jalur fallback tanpa kolom penilaian).
+  let adaAnotasi = false
+  {
+    const probe = await db.from('works').select('anotasi_guru').limit(1)
+    adaAnotasi = !probe.error
+  }
+
   let query = db.from('works')
-    .select('id, user_id, phenomenon_id, judul, larik1, larik2, larik3, larik4, is_final, nilai_guru, komentar_guru, dinilai_at, created_at, updated_at, users!inner(nama_lengkap)')
+    .select('id, user_id, phenomenon_id, judul, larik1, larik2, larik3, larik4, is_final, nilai_guru, komentar_guru, dinilai_at' + (adaAnotasi ? ', anotasi_guru' : '') + ', created_at, updated_at, users!inner(nama_lengkap)')
     .order('updated_at', { ascending: false })
     .limit(limit)
   if (phenomenon) query = query.eq('phenomenon_id', phenomenon)

@@ -124,7 +124,9 @@ create table public.works (
   larik4 text not null,
   is_final boolean not null default false,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  -- migrasi 007: anotasi guru per kata (jsonb, lihat supabase/migrations/007_anotasi_guru.sql)
+  anotasi_guru jsonb
 );
 create index works_user_idx on public.works(user_id);
 
