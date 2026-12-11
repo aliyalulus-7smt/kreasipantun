@@ -369,6 +369,18 @@
         </div>
       </section>
     </template>
+
+    <!-- Modal konfirmasi kembali ke bawaan -->
+    <div v-if="konfirmasiRevert" class="fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50" @click.self="konfirmasiRevert = ''">
+      <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-xl">
+        <p class="font-extrabold text-slate-900 mb-1">Kembali ke bawaan?</p>
+        <p class="text-sm font-semibold text-slate-500 leading-relaxed mb-4">Tahap ini di fenomena {{ fenomenaAktif.nama }} akan kembali memakai konten bawaan aplikasi. Perubahanmu untuk tahap ini akan hilang.</p>
+        <div class="flex gap-2">
+          <button type="button" @click="konfirmasiRevert = ''" class="flex-1 border border-slate-200 rounded-lg py-2.5 text-sm font-bold text-slate-600">Batal</button>
+          <button type="button" @click="jalankanRevert()" :disabled="menyimpan" class="flex-1 bg-rose-500 text-white rounded-full py-2.5 text-sm font-display font-bold hover:brightness-105 disabled:opacity-60">Ya, kembalikan</button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -394,6 +406,7 @@ const draf = ref<any>(null)
 const menyimpan = ref(false)
 const galatSimpan = ref('')
 const mengunggah = ref(false)
+const konfirmasiRevert = ref<'' | TahapEdit>('')
 
 const kunci = (tahap: string) => `${fid.value}:${tahap}`
 const statusTahap = (tahap: string) => (overrides.value[kunci(tahap)] ? 'Diubah' : 'Bawaan')
@@ -514,10 +527,18 @@ async function simpan(tahap: TahapEdit) {
   }
 }
 
-async function revert(tahap: TahapEdit) {
+/** Buka dialog konfirmasi kembali ke bawaan (dialog dalam aplikasi, bukan confirm() native — supaya bisa diklik di HP dan bisa dites otomatis). */
+function revert(tahap: TahapEdit) {
+  if (!overrides.value[kunci(tahap)]) return
+  konfirmasiRevert.value = tahap
+}
+
+async function jalankanRevert() {
+  const tahap = konfirmasiRevert.value
+  if (!tahap) return
   const o = overrides.value[kunci(tahap)]
-  if (!o) return
-  if (!confirm('Kembalikan tahap ini ke konten bawaan? Perubahanmu untuk tahap ini akan hilang.')) return
+  if (!o) { konfirmasiRevert.value = ''; return }
+  konfirmasiRevert.value = ''
   menyimpan.value = true
   galatSimpan.value = ''
   try {
