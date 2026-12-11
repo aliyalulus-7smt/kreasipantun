@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen flex flex-col">
-    <header class="sticky top-0 z-40 backdrop-blur bg-[#fffab8]/85 border-b border-slate-200/70">
+    <header class="sticky top-0 z-40 backdrop-blur bg-[#fffab8] border-b border-slate-200/70">
       <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
         <!-- Kiri: ikon user (dropdown menu) + speaker — hanya bila sudah login -->
         <div class="flex items-center gap-2">
