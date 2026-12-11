@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen flex flex-col bg-[#FFFBF3]">
+  <div class="relative min-h-screen flex flex-col">
     <!-- Blob warna lembut di latar (dekoratif, ala Stitch) -->
     <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
       <div class="absolute -top-16 -left-16 w-56 h-56 rounded-full bg-sky-400/10 blur-2xl" />

@@ -1,5 +1,5 @@
 <template>
-  <header class="sticky top-0 z-40 bg-[#FFFBF3]/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(31,42,55,0.04)]">
+  <header class="sticky top-0 z-40 bg-[#fffab8]/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(31,42,55,0.04)]">
     <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
       <NuxtLink to="/beranda" class="flex items-center gap-2.5 min-w-0">
         <span class="w-10 h-10 rounded-2xl bg-pfixed text-primary flex items-center justify-center shrink-0" aria-hidden="true">

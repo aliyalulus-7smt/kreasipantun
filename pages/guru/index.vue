@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-[#FFFBF3] flex">
+  <div class="min-h-screen flex">
     <!-- Sidebar -->
     <aside class="w-64 bg-white text-slate-800 border-r border-slate-200/80 flex-col hidden md:flex shrink-0 min-h-screen sticky top-0 h-screen">
       <div class="p-6 flex items-center gap-3">
