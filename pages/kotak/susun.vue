@@ -19,8 +19,8 @@
         <p class="font-bold text-sm text-slate-700">{{ kotakPola?.nama }}</p>
         <p class="text-xs font-semibold text-slate-500 mt-1">📏 {{ kotakPola?.aturan }}</p>
       </div>
-      <div class="bg-sky-50 rounded-2xl p-3">
-        <p class="text-xs font-bold text-sky-600">RIMA A (baris 1 & 3)</p>
+      <div class="bg-lime-50 rounded-2xl p-3">
+        <p class="text-xs font-bold text-lime-700">RIMA A (baris 1 & 3)</p>
         <p class="font-bold text-sm text-slate-700">{{ kotakRima.rimaA.suffix }} → {{ kotakRima.rimaA.words.join(', ') }}</p>
       </div>
       <div class="bg-emerald-50 rounded-2xl p-3">
@@ -34,7 +34,7 @@
       <p class="font-display font-bold text-slate-700 mb-3">✏️ Tulis pantunmu di sini!</p>
       <div class="space-y-3">
         <div v-for="i in 4" :key="i">
-          <label class="text-xs font-bold" :class="i <= 2 ? 'text-sky-600' : 'text-emerald-600'">
+          <label class="text-xs font-bold" :class="i <= 2 ? 'text-lime-700' : 'text-emerald-600'">
             Baris {{ i }} {{ i <= 2 ? '(sampiran)' : '(isi)' }}
             <span class="text-slate-400 font-semibold">· {{ sukuKata[i-1] }} suku kata</span>
           </label>

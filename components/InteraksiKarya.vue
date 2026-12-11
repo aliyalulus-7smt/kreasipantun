@@ -13,7 +13,7 @@
     </div>
 
     <!-- Penilaian teman (5 aspek rubrik) + penilaian guru -->
-    <div v-if="penilaian.tersedia" class="mt-4 rounded-2xl bg-violet-50/70 border border-violet-100 p-3">
+    <div v-if="penilaian.tersedia" class="mt-4 rounded-2xl bg-lime-50/70 border border-lime-100 p-3">
       <div class="flex items-center justify-between gap-2">
         <p class="font-display font-bold text-sm text-slate-700">⭐ Penilaian Teman</p>
         <span class="text-[11px] font-bold text-slate-400">{{ penilaian.ringkasan.total_penilai ? `Dinilai ${penilaian.ringkasan.total_penilai} teman` : 'Belum ada yang menilai' }}</span>
@@ -21,17 +21,17 @@
       <ul class="mt-2 space-y-1">
         <li v-for="a in ASPEK_PENILAIAN" :key="a.id" class="flex items-center justify-between gap-2 text-sm">
           <span class="font-semibold text-slate-600">{{ a.nama }}</span>
-          <span class="font-extrabold text-violet-600 shrink-0">✓ {{ jumlahAspek(a.id) }}</span>
+          <span class="font-extrabold text-lime-700 shrink-0">✓ {{ jumlahAspek(a.id) }}</span>
         </li>
       </ul>
 
       <!-- Form: hanya teman sekelas (bukan pemilik karya) -->
-      <div v-if="peran === 'teman'" class="mt-3 pt-3 border-t border-violet-100">
+      <div v-if="peran === 'teman'" class="mt-3 pt-3 border-t border-lime-100">
         <p class="text-xs font-bold text-slate-500 mb-2">Centang aspek yang menurutmu terpenuhi di pantun ini:</p>
         <div class="space-y-1.5">
           <label v-for="a in ASPEK_PENILAIAN" :key="a.id"
             class="flex items-start gap-2.5 rounded-xl bg-white border border-slate-200 px-3 py-2 cursor-pointer active:scale-[0.99]">
-            <input type="checkbox" :value="a.id" v-model="centangSaya" class="accent-sky-500 w-5 h-5 shrink-0 mt-0.5" />
+            <input type="checkbox" :value="a.id" v-model="centangSaya" class="accent-lime-600 w-5 h-5 shrink-0 mt-0.5" />
             <span class="min-w-0">
               <span class="block text-sm font-bold text-slate-700">{{ a.nama }}</span>
               <span class="block text-xs font-medium text-slate-500 leading-snug">{{ a.indikator }}</span>
@@ -47,16 +47,16 @@
 
       <!-- Penilaian guru: selalu tampil untuk pemilik karya & guru
            (tabel 5 aspek rubrik; "Belum dinilai" bila guru belum menilai). -->
-      <div v-if="peran === 'pemilik' || peran === 'guru'" class="mt-3 pt-3 border-t border-violet-100">
+      <div v-if="peran === 'pemilik' || peran === 'guru'" class="mt-3 pt-3 border-t border-lime-100">
         <div class="flex items-center justify-between gap-2">
           <p class="font-display font-bold text-sm text-slate-700">🎓 Nilai Guru</p>
-          <span v-if="penilaian.guru" class="font-display font-extrabold text-lg text-violet-600">{{ penilaian.guru.nilai }}<span class="text-xs text-slate-400">/100</span></span>
+          <span v-if="penilaian.guru" class="font-display font-extrabold text-lg text-lime-700">{{ penilaian.guru.nilai }}<span class="text-xs text-slate-400">/100</span></span>
           <span v-else class="text-xs font-bold text-slate-400">Belum dinilai</span>
         </div>
         <ul class="mt-2 space-y-1">
           <li v-for="a in ASPEK_PENILAIAN" :key="a.id" class="flex items-center justify-between gap-2 text-sm">
             <span class="font-semibold text-slate-600">{{ a.nama }}</span>
-            <span v-if="penilaian.guru?.skor?.[a.id]" class="font-extrabold text-violet-600">{{ penilaian.guru.skor[a.id] }}<span class="text-xs font-bold text-slate-400">/4</span></span>
+            <span v-if="penilaian.guru?.skor?.[a.id]" class="font-extrabold text-lime-700">{{ penilaian.guru.skor[a.id] }}<span class="text-xs font-bold text-slate-400">/4</span></span>
             <span v-else :class="penilaian.guru?.centang?.includes(a.id) ? 'font-extrabold text-emerald-600' : 'font-bold text-slate-300'">{{ penilaian.guru?.centang?.includes(a.id) ? '✓' : '○' }}</span>
           </li>
         </ul>

@@ -1,7 +1,7 @@
 <template>
   <div class="mb-6 flex items-center justify-between">
     <NuxtLink to="/limar/explain" class="btn-soft !px-4 !py-2 text-sm">← Menu Explain</NuxtLink>
-    <span class="pill bg-violet-100 text-violet-700">Permainan 1 dari 6</span>
+    <span class="pill bg-lime-100 text-lime-800">Permainan 1 dari 6</span>
   </div>
 
   <div class="text-center mb-6">
@@ -17,7 +17,7 @@
           <div v-for="c in COLS" :key="c" class="aspect-square">
             <div v-if="cell(r - 1, c - 1)" class="relative w-full h-full">
               <span v-if="cell(r - 1, c - 1)!.nomor"
-                class="absolute top-0 left-0.5 text-[10px] font-extrabold text-violet-600 z-10">{{ cell(r - 1, c - 1)!.nomor }}</span>
+                class="absolute top-0 left-0.5 text-[10px] font-extrabold text-lime-700 z-10">{{ cell(r - 1, c - 1)!.nomor }}</span>
               <input :value="isian[absKey(r - 1, c - 1)] || ''"
                 @input="onInput(r - 1, c - 1, ($event.target as HTMLInputElement).value)"
                 @focus="pilihSel(r - 1, c - 1)"
@@ -46,11 +46,11 @@
         <p class="font-display font-bold text-slate-700 mb-3">📋 Petunjuk</p>
         <div class="grid sm:grid-cols-2 gap-4 text-sm">
           <div>
-            <p class="font-extrabold text-sky-600 mb-1.5">Mendatar</p>
+            <p class="font-extrabold text-lime-700 mb-1.5">Mendatar</p>
             <ul class="space-y-1.5 font-semibold text-slate-600">
               <li v-for="w in mendatar" :key="w.nomor"
                 class="cursor-pointer rounded-lg px-2 py-1 transition"
-                :class="kataAktif === w ? 'bg-sky-100' : 'hover:bg-slate-50'"
+                :class="kataAktif === w ? 'bg-lime-100' : 'hover:bg-slate-50'"
                 @click="kataAktif = w">
                 <b>{{ w.nomor }}.</b> {{ w.petunjuk }}
                 <span v-if="kataBenar(w)" class="text-emerald-500">✓</span>
@@ -148,7 +148,7 @@ function kelasSel(r: number, ck: number) {
   const k = absKey(r, ck)
   const benar = isian.value[k] && isian.value[k] === cell(r, ck)!.jawaban
   if (hasil.value && isian.value[k]) return benar ? 'border-emerald-400 bg-emerald-50' : 'border-rose-300 bg-rose-50'
-  if (dalamKataAktif(r, ck)) return 'border-violet-400 bg-violet-50'
+  if (dalamKataAktif(r, ck)) return 'border-lime-500 bg-lime-50'
   return 'border-slate-200 bg-white'
 }
 

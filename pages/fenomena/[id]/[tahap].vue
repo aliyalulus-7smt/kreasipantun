@@ -48,7 +48,7 @@
       </div>
       <div class="w-full bg-con rounded-full h-2.5 overflow-hidden p-0.5">
         <div class="h-full rounded-full transition-all duration-500"
-          :style="{ width: ((indeksTahap + 1) / 5 * 100) + '%', background: `linear-gradient(90deg, #38BDF8, ${warnaTahap.hex})` }" />
+          :style="{ width: ((indeksTahap + 1) / 5 * 100) + '%', background: `linear-gradient(90deg, #a3e635, ${warnaTahap.hex})` }" />
       </div>
     </div>
 
@@ -82,7 +82,7 @@
 
     <!-- Panel perayaan: muncul begitu tahap ini selesai (untuk evaluasi,
          setelah kotak hadiah dibuka) -->
-    <div v-if="sudahSelesai && !(tahapId === 'evaluasi' && baruSelesai && !kotakTerbuka)" ref="panelSelesai" class="max-w-2xl mx-auto mt-8 kp-card p-5 md:p-6 text-center border-2 !border-emerald-200 bg-gradient-to-br from-emerald-50 to-sky-50">
+    <div v-if="sudahSelesai && !(tahapId === 'evaluasi' && baruSelesai && !kotakTerbuka)" ref="panelSelesai" class="max-w-2xl mx-auto mt-8 kp-card p-5 md:p-6 text-center border-2 !border-emerald-200 bg-gradient-to-br from-emerald-50 to-lime-50">
       <p class="text-4xl mb-2" aria-hidden="true">🎉</p>
       <p class="font-display font-extrabold text-lg text-ink">
         {{ tahapId === 'evaluasi' ? 'Fenomena selesai! Kerja bagus!' : 'Tahap selesai! Hebat!' }}

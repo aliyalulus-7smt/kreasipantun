@@ -4,7 +4,8 @@
 
 body {
   @apply font-body text-[#111C29];
-  background: #fffab8;
+  background: linear-gradient(160deg, #fff9db, #ecfccb 55%, #dcfce7);
+  background-attachment: fixed;
   min-height: 100vh;
 }
 
@@ -32,8 +33,8 @@ body {
     @apply inline-flex items-center justify-center gap-2 font-display font-bold rounded-full px-6 py-3 min-h-[48px] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
   }
   .btn-primary {
-    @apply btn text-white shadow-lg shadow-sky-200;
-    background: linear-gradient(135deg, #38BDF8, #0EA5E9);
+    @apply btn text-white shadow-lg shadow-lime-200;
+    background: linear-gradient(135deg, #65a30d, #4d7c0f);
   }
   .btn-primary:hover {
     filter: brightness(1.05);
@@ -43,16 +44,16 @@ body {
     background: linear-gradient(135deg, #fbbf24, #f59e0b);
   }
   .btn-soft {
-    @apply btn bg-white text-[#006591] border-2 border-sky-200 hover:bg-sky-50;
+    @apply btn bg-white text-[#3f6212] border-2 border-lime-300 hover:bg-lime-50;
   }
   /* Tombol sekunder — dipakai luas di area guru (sebelumnya belum terdefinisi,
      sehingga tombol sekunder tampil tanpa gaya). Selaras dengan .btn-soft. */
   .btn-secondary {
-    @apply btn bg-white text-[#006591] border-2 border-sky-200 hover:bg-sky-50;
+    @apply btn bg-white text-[#3f6212] border-2 border-lime-300 hover:bg-lime-50;
   }
   /* Pilihan kecil (chip): dipakai untuk daftar fenomena/tahap di editor. */
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-bold bg-white border-2 border-slate-200 text-slate-700 hover:border-sky-300 transition active:scale-95;
+    @apply inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-bold bg-white border-2 border-slate-200 text-slate-700 hover:border-lime-400 transition active:scale-95;
   }
   /* Label status kecil (draf/terbit/arsip) — warna diisi pemakai. */
   .badge {
@@ -60,16 +61,16 @@ body {
   }
   /* Kolom isian standar area guru. */
   .input {
-    @apply w-full rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 font-semibold text-[#111C29] placeholder:text-slate-400 focus:outline-none focus:border-[#0EA5E9] focus:ring-4 focus:ring-sky-100 transition;
+    @apply w-full rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 font-semibold text-[#111C29] placeholder:text-slate-400 focus:outline-none focus:border-[#65a30d] focus:ring-4 focus:ring-lime-100 transition;
   }
   .input-cute {
-    @apply w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 font-semibold text-[#111C29] placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:border-[#0EA5E9] focus:ring-4 focus:ring-sky-100 transition;
+    @apply w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 font-semibold text-[#111C29] placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:border-[#65a30d] focus:ring-4 focus:ring-lime-100 transition;
   }
   .pill {
     @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold;
   }
   .menu-item {
-    @apply flex items-center gap-2.5 w-full text-left px-3 py-2.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-sky-50 active:bg-sky-100 transition cursor-pointer;
+    @apply flex items-center gap-2.5 w-full text-left px-3 py-2.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-lime-50 active:bg-lime-100 transition cursor-pointer;
   }
   .page-title {
     @apply font-display text-3xl md:text-4xl font-extrabold text-[#111C29];
@@ -86,13 +87,13 @@ body {
     @apply inline-flex items-center justify-center gap-2 font-display font-bold rounded-full px-6 py-3 min-h-[48px] transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
   }
   .kp-btn-primary {
-    @apply kp-btn text-white bg-[#0EA5E9] shadow-lg shadow-sky-200 hover:brightness-105;
+    @apply kp-btn text-white bg-[#4d7c0f] shadow-lg shadow-lime-200 hover:brightness-105;
   }
   .kp-btn-biru {
-    @apply kp-btn text-white bg-[#006591] shadow-lg shadow-sky-200 hover:brightness-105;
+    @apply kp-btn text-white bg-[#3f6212] shadow-lg shadow-lime-200 hover:brightness-105;
   }
   .kp-btn-soft {
-    @apply kp-btn bg-white text-[#006591] border-2 border-sky-200 hover:bg-sky-50;
+    @apply kp-btn bg-white text-[#3f6212] border-2 border-lime-300 hover:bg-lime-50;
   }
   .kp-section-title {
     @apply font-display font-extrabold text-lg md:text-xl text-[#111C29];
@@ -134,7 +135,7 @@ body {
   box-shadow: inset 0 1px 0 rgba(255, 252, 240, .8), inset 0 -2px 0 rgba(166, 124, 58, .25), 0 2px 5px rgba(120, 84, 30, .18);
   transition: transform .15s ease, outline-color .15s ease; outline: 3px solid transparent; outline-offset: 2px; }
 .papan-kayu:hover { transform: translateY(-1px); }
-.papan-kayu.papan-aktif { outline-color: #38bdf8; transform: scale(1.04); }
+.papan-kayu.papan-aktif { outline-color: #84cc16; transform: scale(1.04); }
 .papan-kayu.papan-terikat { outline-color: #fbbf24; }
 .papan-kayu.papan-benar { outline-color: #34d399; }
 .papan-kayu.papan-putus { outline-color: #fb7185; }
@@ -144,7 +145,7 @@ body {
 .wadah-reaksi { animation: wadah-lompat .7s ease; }
 @keyframes wadah-lompat { 0% { transform: scale(1); } 30% { transform: scale(1.05) rotate(-1deg); } 60% { transform: scale(0.98); } 100% { transform: scale(1); } }
 .wadah-pilah.wadah-aktif { transform: translateY(-2px); }
-.wadah-pilah.wadah-aktif .badan-wadah { box-shadow: 0 0 0 3px rgba(56, 189, 248, .5); }
+.wadah-pilah.wadah-aktif .badan-wadah { box-shadow: 0 0 0 3px rgba(132, 204, 22, .5); }
 .tutup-wadah { border-radius: .9rem .9rem .3rem .3rem; padding: .5rem .6rem; text-align: center;
   font-family: 'Baloo 2', ui-rounded, system-ui, sans-serif; font-weight: 700; font-size: .92rem;
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), 0 2px 4px rgba(30, 41, 59, .18);

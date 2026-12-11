@@ -138,8 +138,8 @@
           </div>
         </div>
         <svg class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
-          <line v-for="g in garisPasang" :key="g.kiri" :x1="g.x1" :y1="g.y1" :x2="g.x2" :y2="g.y2" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
-          <line v-if="garisSeret" :x1="garisSeret.x1" :y1="garisSeret.y1" :x2="garisSeret.x2" :y2="garisSeret.y2" stroke="#0369a1" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4" opacity="0.8" />
+          <line v-for="g in garisPasang" :key="g.kiri" :x1="g.x1" :y1="g.y1" :x2="g.x2" :y2="g.y2" stroke="#4d7c0f" stroke-width="3" stroke-linecap="round" />
+          <line v-if="garisSeret" :x1="garisSeret.x1" :y1="garisSeret.y1" :x2="garisSeret.x2" :y2="garisSeret.y2" stroke="#3f6212" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4" opacity="0.8" />
         </svg>
       </div>
       <p class="text-center text-sm font-bold text-slate-400">{{ jumlahPasang }} dari {{ (misiAktifData.data.pasangan || []).length }} pasangan terikat</p>
@@ -540,7 +540,7 @@ const pasangBenar = computed(() => semuaTerpasang.value && [...petaPasang.value.
 function kelasPasang(sisi: 'kiri' | 'kanan', kata: string) {
   const terikat = sisi === 'kiri' ? kata in (st.value.pasangan || {}) : Object.values(st.value.pasangan || {}).includes(kata)
   const aktif = st.value.aktif?.sisi === sisi && st.value.aktif?.kata === kata
-  return [aktif ? gayaMisi.value.dipilih : terikat ? '!bg-sky-100 !border-sky-300' : 'bg-white ' + gayaMisi.value.hoverBorder]
+  return [aktif ? gayaMisi.value.dipilih : terikat ? '!bg-lime-100 !border-lime-300' : 'bg-white ' + gayaMisi.value.hoverBorder]
 }
 function klikPasang(sisi: 'kiri' | 'kanan', kata: string) {
   // Klik yang mengikuti akhir sebuah seretan diabaikan — pasangannya

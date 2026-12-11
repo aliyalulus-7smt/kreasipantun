@@ -1,7 +1,7 @@
 <template>
   <div class="mb-6 flex items-center justify-between">
     <NuxtLink to="/limar/explain" class="btn-soft !px-4 !py-2 text-sm">← Menu Explain</NuxtLink>
-    <span class="pill bg-violet-100 text-violet-700">Permainan 2 dari 6</span>
+    <span class="pill bg-lime-100 text-lime-800">Permainan 2 dari 6</span>
   </div>
 
   <div class="text-center mb-6">
@@ -74,7 +74,7 @@ const benar = [
   'Makan bergizi rajin olahraga',
   'Tubuh sehat hati pun tenteram',
 ]
-const warnaAcak = ['bg-rose-100 text-rose-800', 'bg-amber-100 text-amber-800', 'bg-emerald-100 text-emerald-800', 'bg-sky-100 text-sky-800']
+const warnaAcak = ['bg-rose-100 text-rose-800', 'bg-amber-100 text-amber-800', 'bg-emerald-100 text-emerald-800', 'bg-lime-100 text-lime-900']
 
 const acak = ref<string[]>([])
 const urutan = ref<string[]>([])

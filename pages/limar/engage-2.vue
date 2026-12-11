@@ -22,7 +22,7 @@
           item.terpasang ? 'opacity-40 border-slate-200 bg-slate-50 text-slate-400' : 'hover:scale-[1.02] border-slate-200 bg-white shadow-sm',
           itemDipilih === item.uid ? '!border-emerald-400 !bg-emerald-50 !ring-4 !ring-emerald-100' : ''
         ]">
-        <span class="pill mr-2" :class="item.jenis === 'pesan' ? 'bg-amber-100 text-amber-700' : 'bg-violet-100 text-violet-700'">
+        <span class="pill mr-2" :class="item.jenis === 'pesan' ? 'bg-amber-100 text-amber-700' : 'bg-lime-100 text-lime-800'">
           {{ item.jenis === 'pesan' ? '💡 Pesan' : '📜 Pantun' }}
         </span>
         <span v-if="item.jenis === 'pesan'">{{ item.teks }}</span>
@@ -53,7 +53,7 @@
       <!-- Slot pantun -->
       <div @dragover.prevent @drop="jatuhkan($event, g.id, 'pantun')" @click="ketukSlot(g.id, 'pantun')"
         class="rounded-xl border-2 border-dashed p-3 min-h-[76px] transition cursor-pointer"
-        :class="slotTerisi(g.id, 'pantun') ? '!border-solid border-violet-300 bg-violet-50' : 'border-slate-200 bg-slate-50 hover:border-amber-300'">
+        :class="slotTerisi(g.id, 'pantun') ? '!border-solid border-lime-300 bg-lime-50' : 'border-slate-200 bg-slate-50 hover:border-amber-300'">
         <p class="text-xs font-extrabold text-slate-400 mb-1">📜 PANTUN</p>
         <p v-if="slotTerisi(g.id, 'pantun')" class="text-sm font-bold text-slate-700 italic">{{ teksSlot(g.id, 'pantun') }}</p>
         <p v-else class="text-sm font-semibold text-slate-300">Taruh pantun di sini</p>

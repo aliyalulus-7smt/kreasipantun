@@ -15,7 +15,7 @@
         </p>
         <div class="flex flex-wrap gap-1.5 mt-1.5">
           <span v-if="karya.is_final" class="pill bg-emerald-100 text-emerald-700 !px-2.5 !py-0.5 text-[11px]">✓ Final</span>
-          <span v-if="karya.milik_saya" class="pill bg-sky-100 text-sky-700 !px-2.5 !py-0.5 text-[11px]">★ Karya kamu</span>
+          <span v-if="karya.milik_saya" class="pill bg-lime-100 text-lime-800 !px-2.5 !py-0.5 text-[11px]">★ Karya kamu</span>
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 <template>
   <div class="mb-6">
-    <span class="pill bg-violet-100 text-violet-700">Eksplorasi Pengetahuan</span>
+    <span class="pill bg-lime-100 text-lime-800">Eksplorasi Pengetahuan</span>
   </div>
 
   <div class="text-center mb-8">
@@ -32,9 +32,9 @@ const games = [
   // TTS disembunyikan sementara (komen)
   // { to: '/limar/explain-tts', icon: '🧩', judul: 'TTS Pantun', deskripsi: 'Lengkapi teka-teki silang tentang istilah dan unsur pantun.', bg: 'bg-amber-100' },
   { to: '/limar/explain-susun', icon: '🔀', judul: 'Bongkar Susun Pantun', deskripsi: 'Susun baris pantun yang acak menjadi pantun yang utuh.', bg: 'bg-emerald-100' },
-  { to: '/limar/explain-garis', icon: '🔗', judul: 'Tarik Garis Sampiran dan Isi', deskripsi: 'Hubungkan setiap baris pantun dengan kategori yang tepat.', bg: 'bg-sky-100' },
+  { to: '/limar/explain-garis', icon: '🔗', judul: 'Tarik Garis Sampiran dan Isi', deskripsi: 'Hubungkan setiap baris pantun dengan kategori yang tepat.', bg: 'bg-lime-100' },
   { to: '/limar/explain-lengkapi', icon: '✏️', judul: 'Melengkapi Pantun', deskripsi: 'Pilih kata yang sesuai untuk melengkapi pantun.', bg: 'bg-rose-100' },
-  { to: '/limar/explain-pohon-rima', icon: '📖', judul: 'Kamus Kata Berima', deskripsi: 'Temukan kata berima & jelajahi kamus kata berima.', bg: 'bg-violet-100' },
-  { to: '/limar/explain-evaluasi', icon: '🔍', judul: 'Evaluasi Pantun', deskripsi: 'Tentukan benar atau salah setiap pernyataan tentang pantun.', bg: 'bg-sky-100' },
+  { to: '/limar/explain-pohon-rima', icon: '📖', judul: 'Kamus Kata Berima', deskripsi: 'Temukan kata berima & jelajahi kamus kata berima.', bg: 'bg-lime-100' },
+  { to: '/limar/explain-evaluasi', icon: '🔍', judul: 'Evaluasi Pantun', deskripsi: 'Tentukan benar atau salah setiap pernyataan tentang pantun.', bg: 'bg-lime-100' },
 ]
 </script>

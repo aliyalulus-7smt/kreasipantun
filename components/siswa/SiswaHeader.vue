@@ -1,5 +1,5 @@
 <template>
-  <header class="sticky top-0 z-40 bg-[#fffab8] backdrop-blur-xl shadow-[0_1px_8px_rgba(31,42,55,0.04)]">
+  <header class="sticky top-0 z-40 bg-[#fff9db]/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(31,42,55,0.04)]">
     <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
       <NuxtLink to="/beranda" class="flex items-center gap-2.5 min-w-0">
         <span class="w-10 h-10 rounded-2xl bg-pfixed text-primary flex items-center justify-center shrink-0" aria-hidden="true">
@@ -84,7 +84,7 @@ const kelasStatus = computed(() => {
   if (!daring.value) return 'bg-orange-100 text-orange-700'
   return {
     sinkron: 'bg-emerald-100 text-emerald-700',
-    menyimpan: 'bg-sky-100 text-sky-700',
+    menyimpan: 'bg-lime-100 text-lime-800',
     menunggu: 'bg-amber-100 text-amber-700',
     gagal: 'bg-rose-100 text-rose-700',
     konflik: 'bg-rose-100 text-rose-700',
