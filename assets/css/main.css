@@ -4,7 +4,7 @@
 
 body {
   @apply font-body text-[#111C29];
-  background: linear-gradient(160deg, #FFFBF3 0%, #fff6e8 45%, #eef6ff 100%);
+  background: linear-gradient(160deg, #fffab8 0%, #fffdf0 45%, #eef6ff 100%);
   min-height: 100vh;
 }
 
