@@ -79,7 +79,7 @@
 </template>
 
 <script setup lang="ts">
-import { cariRevisi, TIPS_ASAH, checklistAsah } from '~/data/revisi'
+import { TIPS_ASAH, checklistAsah } from '~/data/revisi'
 import { FENOMENA } from '~/data/fenomena'
 import { cekPantunBenar, countLineSyllables, bunyiAkhir } from '~/utils/validatePantun'
 import { barisAwal, cekAkhir, type ModeAkhir } from '~/utils/tugasTulis'
@@ -88,7 +88,9 @@ const props = defineProps<{ fenomenaId: string; dataTersimpan?: Record<string, a
 const emit = defineEmits(['selesai'])
 const { antrekan } = useOutbox()
 
-const revisi = computed(() => cariRevisi(props.fenomenaId))
+// Asah dari konten gabungan (override guru bila ada, fallback bawaan).
+const { cariRevisiMerged } = useFenomena()
+const revisi = computed(() => cariRevisiMerged(props.fenomenaId))
 const asah = computed(() => revisi.value?.asah || { tipe: '', instruksi: '', data: {} })
 const fenomena = computed(() => FENOMENA.find(f => f.id === props.fenomenaId))
 const checklist = computed(() => checklistAsah(fenomena.value?.nama || ''))

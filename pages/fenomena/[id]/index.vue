@@ -145,13 +145,16 @@
 </template>
 
 <script setup lang="ts">
-import { DAFTAR_TAHAP, FENOMENA, cariFenomena } from '~/data/fenomena'
+import { DAFTAR_TAHAP, FENOMENA } from '~/data/fenomena'
 import { GAYA_FENOMENA, GAYA_DEFAULT, HEX_FENOMENA, WARNA_TAHAP } from '~/utils/fenomena-ui'
 
 definePageMeta({ layout: 'siswa', middleware: 'auth-bff' })
 
 const route = useRoute()
-const fenomena = computed(() => cariFenomena(String(route.params.id)))
+// Metadata fenomena dari konten gabungan (nama/tagline tidak bisa
+// di-override, tapi konsisten memakai satu sumber dengan halaman tahap).
+const { cariFenomenaMerged, muat: muatKonten } = useFenomena()
+const fenomena = computed(() => cariFenomenaMerged(String(route.params.id)))
 const gaya = computed(() => (fenomena.value ? GAYA_FENOMENA[fenomena.value.warna] || GAYA_DEFAULT : GAYA_DEFAULT))
 const hex = computed(() => (fenomena.value ? HEX_FENOMENA[fenomena.value.warna] || '#38BDF8' : '#38BDF8'))
 
@@ -172,5 +175,5 @@ const tinggiGlow = computed(() => `calc(${selesaiCount.value / 5 * 100}% - 3rem)
 /** Nama pendek tahap untuk chip: "Kenali Fenomena" → "Kenali", "Ekspresikan Pengetahuan" → "Ekspresikan". */
 const namaPendek = (nama: string) => nama.split(' ')[0]
 
-onMounted(() => { void muat() })
+onMounted(() => { void muat(); void muatKonten() })
 </script>

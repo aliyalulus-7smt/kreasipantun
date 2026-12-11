@@ -1,7 +1,7 @@
 <template>
   <div v-if="fenomena && tahap">
     <!-- Memuat progres untuk memeriksa urutan -->
-    <div v-if="!pernahMuat" class="text-center py-16">
+    <div v-if="!pernahMuat || !kontenSiap" class="text-center py-16">
       <p class="font-bold text-slate-400">Memuat…</p>
     </div>
 
@@ -103,7 +103,7 @@
 </template>
 
 <script setup lang="ts">
-import { DAFTAR_TAHAP, FENOMENA, cariFenomena, type IdTahap } from '~/data/fenomena'
+import { DAFTAR_TAHAP, FENOMENA, type IdTahap } from '~/data/fenomena'
 import { WARNA_TAHAP, WARNA_TAHAP_DEFAULT } from '~/utils/fenomena-ui'
 import ConfettiLetus from '~/components/ConfettiLetus.vue'
 import KotakAnimasi from '~/components/KotakAnimasi.vue'
@@ -112,7 +112,11 @@ import { bacaPayloadLokal } from '~/composables/useOutbox'
 definePageMeta({ layout: 'app', middleware: 'auth-bff' })
 
 const route = useRoute()
-const fenomena = computed(() => cariFenomena(String(route.params.id)))
+// Fenomena dari konten gabungan (override guru bila ada, fallback bawaan).
+// Komponen tahap baru dirender setelah kontenSiap, supaya isi tahap tidak
+// berganti di tengah jalan bila konten gabungan tiba belakangan.
+const { cariFenomenaMerged, siap: kontenSiap, muat: muatKonten } = useFenomena()
+const fenomena = computed(() => cariFenomenaMerged(String(route.params.id)))
 const tahapId = computed(() => String(route.params.tahap) as IdTahap)
 const tahap = computed(() => DAFTAR_TAHAP.find(t => t.id === tahapId.value))
 const warnaTahap = computed(() => WARNA_TAHAP[tahapId.value] || WARNA_TAHAP_DEFAULT)
@@ -259,6 +263,7 @@ function tandai() {
 // (mis. Eksplorasi) sebagai selesai padahal belum dikerjakan.
 onMounted(() => {
   void muat()
+  void muatKonten()
   void muatTersimpan()
   const h = (e: Event) => {
     const d = (e as CustomEvent).detail as { phenomenon_id?: string; stage_id?: string } | undefined

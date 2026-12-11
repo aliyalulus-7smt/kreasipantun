@@ -70,6 +70,23 @@
           </div>
         </div>
 
+        <!-- Konten Saya (override per guru): ubah soal, artikel, gambar, video -->
+        <NuxtLink to="/guru/konten"
+          class="block bg-white rounded-[20px] p-5 shadow-[0_8px_24px_rgba(31,42,55,0.06)] mb-6 transition active:scale-[0.99] hover:shadow-md">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              <span class="w-10 h-10 rounded-xl bg-con flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+              </span>
+              <div class="min-w-0">
+                <p class="font-bold text-slate-800">Konten Saya</p>
+                <p class="text-xs font-semibold text-slate-400 mt-0.5 leading-relaxed">Ubah soal, artikel, gambar, dan video untuk kelasmu sendiri — siswa guru lain tetap melihat konten bawaan.</p>
+              </div>
+            </div>
+            <span class="text-primary font-extrabold text-sm shrink-0">Buka →</span>
+          </div>
+        </NuxtLink>
+
         <div class="grid lg:grid-cols-2 gap-4 mb-6">
           <!-- Progres per fenomena -->
           <div class="bg-white rounded-[20px] p-5 shadow-[0_8px_24px_rgba(31,42,55,0.06)]">

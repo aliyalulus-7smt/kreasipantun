@@ -276,7 +276,6 @@
 </template>
 
 <script setup lang="ts">
-import { cariRevisi } from '~/data/revisi'
 import { FENOMENA } from '~/data/fenomena'
 import { GAYA_FENOMENA, GAYA_MISI } from '~/utils/fenomena-ui'
 
@@ -285,7 +284,9 @@ const emit = defineEmits(['selesai'])
 const { antrekan } = useOutbox()
 const { tandai } = usePernahSalah()
 
-const revisi = computed(() => cariRevisi(props.fenomenaId))
+// Misi dari konten gabungan (override guru bila ada, fallback bawaan).
+const { cariRevisiMerged } = useFenomena()
+const revisi = computed(() => cariRevisiMerged(props.fenomenaId))
 const misi = computed(() => revisi.value?.misi || [])
 // Aksen dasar: warna + ikon fenomena; aksen misi: warna + emoji per misi
 // (GAYA_MISI, indeks 0–3, sama di semua fenomena).

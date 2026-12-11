@@ -8,6 +8,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "uji-anotasi": "node --test scripts/uji-anotasi.mjs",
+    "uji-konten-guru": "node --test scripts/uji-konten-guru.mjs",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
