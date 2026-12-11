@@ -10,7 +10,7 @@
         </h1>
         <p class="font-semibold text-slate-500 mt-1 text-sm md:text-base flex items-center gap-1.5">
           <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
-          Siswa Aktif
+          Peserta Didik Aktif
         </p>
         <div class="mt-4">
           <RingkasanProgres :fenomena-selesai="fenomenaSelesai" :total-tahap="totalTahap" :siap="pernahMuat" />

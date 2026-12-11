@@ -80,7 +80,7 @@
               </span>
               <div class="min-w-0">
                 <p class="font-bold text-slate-800">Konten Saya</p>
-                <p class="text-xs font-semibold text-slate-400 mt-0.5 leading-relaxed">Ubah soal, artikel, gambar, dan video untuk kelasmu sendiri — siswa guru lain tetap melihat konten bawaan.</p>
+                <p class="text-xs font-semibold text-slate-400 mt-0.5 leading-relaxed">Ubah soal, artikel, gambar, dan video untuk kelasmu sendiri — peserta didik guru lain tetap melihat konten bawaan.</p>
               </div>
             </div>
             <span class="text-primary font-extrabold text-sm shrink-0">Buka →</span>
@@ -91,7 +91,7 @@
           <!-- Progres per fenomena -->
           <div class="bg-white rounded-[20px] p-5 shadow-[0_8px_24px_rgba(31,42,55,0.06)]">
             <p class="font-bold text-slate-800 mb-1">Progres per Fenomena</p>
-            <p class="text-xs text-slate-400 mb-4">Rata-rata tahap selesai per siswa (%)</p>
+            <p class="text-xs text-slate-400 mb-4">Rata-rata tahap selesai per peserta didik (%)</p>
             <div class="space-y-3">
               <div v-for="f in progresFenomena" :key="f.id">
                 <div class="flex justify-between text-xs font-semibold mb-1">
@@ -106,7 +106,7 @@
           </div>
           <!-- Distribusi rekomendasi -->
           <div class="bg-white rounded-[20px] p-5 shadow-[0_8px_24px_rgba(31,42,55,0.06)]">
-            <p class="font-bold text-slate-800 mb-1">Kategori Siswa</p>
+            <p class="font-bold text-slate-800 mb-1">Kategori Peserta Didik</p>
             <p class="text-xs text-slate-400 mb-4">Berdasarkan progres pengerjaan</p>
             <div class="space-y-3">
               <div v-for="k in distribusi" :key="k.label" class="flex items-center gap-3">
@@ -131,7 +131,7 @@
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <div v-for="k in daftarKelas" :key="k.kelas.id" class="border border-convariant/60 bg-conlow rounded-[20px] p-4">
               <p class="font-bold text-slate-800">{{ k.kelas.nama }}</p>
-              <p class="text-xs text-slate-400 mt-0.5">{{ k.siswa.length }} siswa · {{ rataKelas(k) }}% rata-rata</p>
+              <p class="text-xs text-slate-400 mt-0.5">{{ k.siswa.length }} peserta didik · {{ rataKelas(k) }}% rata-rata</p>
               <p class="font-mono text-lg font-bold text-primary tracking-widest mt-2">{{ k.kelas.kode }}</p>
             </div>
           </div>
@@ -141,8 +141,8 @@
         <div class="mt-8">
           <div class="mb-6">
             <span class="pill bg-violet-100 text-violet-700">👩‍🏫 DASHBOARD GURU</span>
-            <h2 class="page-title mt-2">Pantau Karya Siswa 📊</h2>
-            <p class="page-sub">Lihat semua karya pantun, filter per kelas, dan pantau progres siswa.</p>
+            <h2 class="page-title mt-2">Pantau Karya Peserta Didik 📊</h2>
+            <p class="page-sub">Lihat semua karya pantun, filter per kelas, dan pantau progres peserta didik.</p>
           </div>
 
           <!-- Kartu statistik karya -->
@@ -150,7 +150,7 @@
             <div class="card p-4 md:p-5 text-center">
               <div class="text-3xl mb-1">🧑‍🎓</div>
               <p class="font-display text-2xl md:text-3xl font-extrabold text-slate-800">{{ statsKarya.siswa }}</p>
-              <p class="text-xs font-bold text-slate-400">SISWA</p>
+              <p class="text-xs font-bold text-slate-400">PESERTA DIDIK</p>
             </div>
             <div class="card p-4 md:p-5 text-center">
               <div class="text-3xl mb-1">📜</div>
@@ -194,7 +194,7 @@
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-500 mb-1.5">CARI NAMA</label>
-                <input v-model="cariNama" class="input-cute" placeholder="Ketik nama siswa..." autocomplete="off" />
+                <input v-model="cariNama" class="input-cute" placeholder="Ketik nama peserta didik..." autocomplete="off" />
               </div>
             </div>
             <div class="flex items-center justify-between mt-4">
@@ -227,7 +227,7 @@
                 <table class="w-full text-sm min-w-[640px]">
                 <thead>
                   <tr class="text-left text-xs text-slate-400 border-b border-slate-100">
-                    <th class="pb-2 pr-3 font-bold">SISWA</th>
+                    <th class="pb-2 pr-3 font-bold">PESERTA DIDIK</th>
                     <th class="pb-2 pr-3 font-bold">KELAS</th>
                     <th class="pb-2 pr-3 font-bold">FENOMENA</th>
                     <th class="pb-2 pr-3 font-bold">NILAI</th>
@@ -279,7 +279,7 @@
 
           <!-- Tabel siswa -->
           <div class="card p-4 md:p-6">
-            <p class="font-display font-bold text-lg text-slate-700 mb-4">🧑‍🎓 Daftar Siswa</p>
+            <p class="font-display font-bold text-lg text-slate-700 mb-4">🧑‍🎓 Daftar Peserta Didik</p>
             <div v-if="memuat && !siswaPantau.length" class="space-y-3">
               <div v-for="i in 4" :key="i" class="flex items-center gap-4 py-2">
                 <SkeletonBlock height="2.5rem" width="2.5rem" borderRadius="9999px" />
@@ -290,7 +290,7 @@
               </div>
             </div>
             <div v-else-if="!siswaPantau.length" class="text-center text-slate-400 font-bold py-8">
-              Belum ada siswa terdaftar.
+              Belum ada peserta didik terdaftar.
             </div>
             <div v-else>
               <!-- Desktop: tabel -->
@@ -360,7 +360,7 @@
               <tr>
                 <th class="text-left px-5 py-3 font-bold">Kelas</th>
                 <th class="text-left px-5 py-3 font-bold">Kode</th>
-                <th class="text-left px-5 py-3 font-bold">Siswa</th>
+                <th class="text-left px-5 py-3 font-bold">Peserta Didik</th>
                 <th class="text-left px-5 py-3 font-bold">Rata-rata</th>
                 <th class="text-right px-5 py-3 font-bold">Aksi</th>
               </tr>
@@ -384,7 +384,7 @@
 
       <!-- ===== SISWA ===== -->
       <div v-if="tab === 'siswa'">
-        <h1 class="font-display text-2xl font-extrabold text-ink mb-6">Siswa</h1>
+        <h1 class="font-display text-2xl font-extrabold text-ink mb-6">Peserta Didik</h1>
         <div class="bg-white rounded-[20px] p-4 shadow-[0_8px_24px_rgba(31,42,55,0.06)] mb-4 flex flex-wrap gap-3">
           <input v-model="cari" class="flex-1 min-w-[200px] bg-conlow rounded-xl px-4 py-2.5 text-sm font-semibold placeholder:text-muted placeholder:font-medium focus:bg-white focus:outline-none focus:shadow-md transition" placeholder="Cari nama atau username..." />
           <select v-model="filterKelas" class="bg-conlow rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 focus:bg-white focus:outline-none focus:shadow-md transition">
@@ -397,7 +397,7 @@
             <table class="w-full text-sm min-w-[640px]">
               <thead class="bg-conlow text-slate-500 text-xs uppercase">
                 <tr>
-                  <th class="text-left px-5 py-3 font-bold">Siswa</th>
+                  <th class="text-left px-5 py-3 font-bold">Peserta Didik</th>
                   <th class="text-left px-5 py-3 font-bold">Kelas</th>
                   <th class="text-left px-5 py-3 font-bold">Progres</th>
                   <th class="text-left px-5 py-3 font-bold">Kategori</th>
@@ -425,7 +425,7 @@
                     <!-- Tombol Nilai disembunyikan (3 Des 2026): penilaian lewat detail karya saja. -->
                   </td>
                 </tr>
-                <tr v-if="!siswaTampil.length"><td colspan="5" class="px-5 py-8 text-center text-slate-400">Tidak ada siswa.</td></tr>
+                <tr v-if="!siswaTampil.length"><td colspan="5" class="px-5 py-8 text-center text-slate-400">Tidak ada peserta didik.</td></tr>
               </tbody>
             </table>
           </div>
@@ -459,7 +459,7 @@
     <div v-if="siswaDinilai" class="fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50" @click.self="siswaDinilai = null">
       <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-xl">
         <p class="font-extrabold text-slate-900 mb-1">Penilaian — {{ siswaDinilai.nama_lengkap }}</p>
-        <p class="text-xs text-slate-400 mb-4">Tersimpan terpisah, tidak mengubah karya siswa.</p>
+        <p class="text-xs text-slate-400 mb-4">Tersimpan terpisah, tidak mengubah karya peserta didik.</p>
         <label class="block text-xs font-bold text-slate-500 mb-1">Fenomena</label>
         <select v-model="formFenomena" class="w-full bg-conlow rounded-xl px-3 py-2.5 text-sm font-semibold focus:bg-white focus:outline-none focus:shadow-md transition mb-3">
           <option v-for="f in FENOMENA" :key="f.id" :value="f.id">{{ f.nama }}</option>
@@ -467,7 +467,7 @@
         <label class="block text-xs font-bold text-slate-500 mb-1">Nilai</label>
         <input v-model="formNilai" class="w-full bg-conlow rounded-xl px-3 py-2.5 text-sm font-semibold focus:bg-white focus:outline-none focus:shadow-md transition mb-3" placeholder="Contoh: 85 / Baik Sekali" />
         <label class="block text-xs font-bold text-slate-500 mb-1">Komentar</label>
-        <textarea v-model="formKomentar" rows="3" class="w-full bg-conlow rounded-xl px-3 py-2.5 text-sm font-semibold placeholder:text-muted placeholder:font-medium focus:bg-white focus:outline-none focus:shadow-md transition mb-4" placeholder="Masukan untuk siswa..." />
+        <textarea v-model="formKomentar" rows="3" class="w-full bg-conlow rounded-xl px-3 py-2.5 text-sm font-semibold placeholder:text-muted placeholder:font-medium focus:bg-white focus:outline-none focus:shadow-md transition mb-4" placeholder="Masukan untuk peserta didik..." />
         <p v-if="pesanNilaiError" class="text-xs font-bold text-red-600 bg-red-50 rounded-lg px-3 py-2 mb-3">{{ pesanNilaiError }}</p>
         <div class="flex gap-2">
           <button @click="siswaDinilai = null" class="flex-1 border border-slate-200 rounded-lg py-2.5 text-sm font-bold text-slate-600">Batal</button>
@@ -490,7 +490,7 @@ const supabase = useSupabase()
 const menu = [
   { id: 'dash', label: 'Dashboard', icon: 'dashboard' },
   { id: 'kelas', label: 'Kelas', icon: 'school' },
-  { id: 'siswa', label: 'Siswa', icon: 'group' },
+  { id: 'siswa', label: 'Peserta Didik', icon: 'group' },
 ]
 const ikonStat = ['group', 'school', 'trending_up', 'stars']
 // Tab awal dari query (?tab=kelas / ?tab=siswa) agar tautan sidebar
@@ -580,10 +580,10 @@ const stats = computed(() => {
   const n = semuaSiswa.value.length
   const avg = n ? Math.round(semuaSiswa.value.reduce((a, s) => a + persen(s), 0) / n) : 0
   return [
-    { label: 'Total Siswa', nilai: n, sub: `${daftarKelas.value.length} kelas` },
+    { label: 'Total Peserta Didik', nilai: n, sub: `${daftarKelas.value.length} kelas` },
     { label: 'Total Kelas', nilai: daftarKelas.value.length, sub: 'kelas aktif' },
     { label: 'Rata-rata Progres', nilai: avg + '%', sub: 'dari 40 tahap' },
-    { label: 'Siap Pengayaan', nilai: semuaSiswa.value.filter(s => rekom(s).k === 'siap').length, sub: 'siswa' },
+    { label: 'Siap Pengayaan', nilai: semuaSiswa.value.filter(s => rekom(s).k === 'siap').length, sub: 'peserta didik' },
   ]
 })
 

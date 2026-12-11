@@ -11,7 +11,7 @@
     </NuxtLink>
     <h1 class="font-display text-2xl font-extrabold text-ink">Konten Saya</h1>
     <p class="text-sm font-semibold text-slate-500 mt-1 leading-relaxed">
-      Ubah soal, artikel, gambar, dan video untuk kelasmu sendiri. Siswa di kelas
+      Ubah soal, artikel, gambar, dan video untuk kelasmu sendiri. Peserta Didik di kelas
       guru lain tetap melihat konten bawaan. Tahap yang belum diubah memakai
       konten bawaan aplikasi.
     </p>
@@ -518,7 +518,7 @@ async function simpan(tahap: TahapEdit) {
     overrides.value[kunci(tahap)] = { id: r.data.konten.id, konten: salin(draf.value) }
     editTahap.value = ''
     draf.value = null
-    pesan.value = 'Konten tersimpan. Siswa di kelasmu akan melihat versi ini.'
+    pesan.value = 'Konten tersimpan. Peserta Didik di kelasmu akan melihat versi ini.'
     setTimeout(() => { pesan.value = '' }, 5000)
   } catch (e: any) {
     galatSimpan.value = e?.data?.message || e?.message || 'Gagal menyimpan.'

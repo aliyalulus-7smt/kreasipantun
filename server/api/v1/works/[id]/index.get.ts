@@ -20,7 +20,7 @@ export default defineEventHandler(async (event) => {
   const work = await ambilKarya(db, id)
   if (!work) throw createError({ statusCode: 404, message: 'Karya tidak ditemukan.' })
   const peran = await aksesKarya(db, user, work)
-  if (peran !== 'guru') throw createError({ statusCode: 403, message: 'Bukan siswa kelasmu.' })
+  if (peran !== 'guru') throw createError({ statusCode: 403, message: 'Bukan peserta didik kelasmu.' })
 
   // Coba varian lengkap dulu; bila kolom penilaian belum ada, mundur
   // ke varian tanpa kolom itu.

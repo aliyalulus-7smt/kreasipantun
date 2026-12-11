@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) => {
   const { data: kelasSaya } = await db.from('classes').select('id').eq('guru_id', user.id)
   const ids = (kelasSaya || []).map(k => k.id)
   const { data: rel } = await db.from('class_members').select('id').eq('user_id', siswaId).in('class_id', ids).maybeSingle()
-  if (!rel) throw createError({ statusCode: 403, message: 'Bukan siswa kelasmu.' })
+  if (!rel) throw createError({ statusCode: 403, message: 'Bukan peserta didik kelasmu.' })
 
   const { data, error } = await db.from('evaluations').insert({
     user_id: siswaId,

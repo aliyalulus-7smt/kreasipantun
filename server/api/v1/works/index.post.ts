@@ -5,7 +5,7 @@ import { cekPantunBenar } from '../../../../utils/validatePantun'
 /** POST /api/v1/works — siswa menyimpan karya pantun. */
 export default defineEventHandler(async (event) => {
   const user = await getSessionUser(event)
-  if (!user || user.role !== 'siswa') throw createError({ statusCode: 403, message: 'Hanya siswa.' })
+  if (!user || user.role !== 'siswa') throw createError({ statusCode: 403, message: 'Hanya peserta didik.' })
 
   const body = await readBody(event)
   const larik = [1, 2, 3, 4].map(i => String(body[`larik${i}`] || '').trim())

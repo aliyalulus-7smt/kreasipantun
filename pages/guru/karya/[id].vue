@@ -33,7 +33,7 @@
 
       <!-- Identitas siswa -->
       <div class="card p-5 md:p-6">
-        <p class="font-display font-bold text-slate-700 mb-3">🧑‍🎓 Identitas Siswa</p>
+        <p class="font-display font-bold text-slate-700 mb-3">🧑‍🎓 Identitas Peserta Didik</p>
         <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm">
           <div><p class="text-xs font-bold text-slate-400">NAMA</p><p class="font-bold text-slate-700">{{ karya.siswa?.nama_lengkap ?? '—' }}</p></div>
           <div><p class="text-xs font-bold text-slate-400">KELAS</p><p class="font-bold text-slate-700">{{ karya.siswa?.kelas || '—' }}</p></div>
@@ -191,7 +191,7 @@
           <div>
             <label class="block text-xs font-bold text-slate-500 mb-1.5">KOMENTAR / MASUKAN</label>
             <textarea v-model="komentarInput" rows="3" maxlength="500" class="input-cute"
-              placeholder="Tulis apresiasi atau saran perbaikan untuk siswa..."></textarea>
+              placeholder="Tulis apresiasi atau saran perbaikan untuk peserta didik..."></textarea>
           </div>
           <p v-if="pesanError" class="text-rose-500 text-sm font-bold">{{ pesanError }}</p>
           <p v-if="pesanSukses" class="text-emerald-600 text-sm font-bold">{{ pesanSukses }}</p>

@@ -72,7 +72,7 @@ export default defineEventHandler(async (event) => {
   const work = await ambilKarya(db, id)
   if (!work) throw createError({ statusCode: 404, message: 'Karya tidak ditemukan.' })
   const peran = await aksesKarya(db, user, work)
-  if (peran !== 'guru') throw createError({ statusCode: 403, message: 'Bukan siswa kelasmu.' })
+  if (peran !== 'guru') throw createError({ statusCode: 403, message: 'Bukan peserta didik kelasmu.' })
 
   // Anotasi per kata (opsional, migrasi 007): validasi terhadap larik
   // karya ASLI — kata harus cocok dengan substring pada offset itu.

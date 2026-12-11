@@ -73,7 +73,7 @@
             <button type="button" @click="peran = 'siswa'"
               class="py-2 rounded-lg font-display font-bold text-sm transition-all flex items-center justify-center gap-1.5"
               :class="peran === 'siswa' ? 'bg-white text-primary shadow-sm' : 'text-muted hover:text-ink'">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">backpack</span> Siswa
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">backpack</span> Peserta Didik
             </button>
             <button type="button" @click="peran = 'guru'"
               class="py-2 rounded-lg font-display font-bold text-sm transition-all flex items-center justify-center gap-1.5"
