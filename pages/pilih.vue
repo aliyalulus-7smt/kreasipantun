@@ -24,7 +24,7 @@
         <span class="pill bg-amber-100 text-amber-700">🔍 Fenomena</span>
         <span class="pill bg-rose-100 text-rose-700">🎡 Pola</span>
         <span class="pill bg-emerald-100 text-emerald-700">🌳 Rima</span>
-        <span class="pill bg-sky-100 text-sky-700">✍️ Susun</span>
+        <span class="pill bg-lime-100 text-lime-800">✍️ Susun</span>
       </div>
       <span class="btn-warm mt-6">Mulai Berkreasi →</span>
     </NuxtLink>
@@ -36,8 +36,8 @@
       <div class="flex justify-center gap-2 mt-4 flex-wrap">
         <span class="pill bg-emerald-100 text-emerald-700">Kenali Fenomena</span>
         <span class="pill bg-amber-100 text-amber-700">Eksplorasi Fenomena</span>
-        <span class="pill bg-violet-100 text-violet-700">Ekspresikan Pengetahuan</span>
-        <span class="pill bg-sky-100 text-sky-700">Kreasikan Karya</span>
+        <span class="pill bg-lime-100 text-lime-800">Ekspresikan Pengetahuan</span>
+        <span class="pill bg-lime-100 text-lime-800">Kreasikan Karya</span>
         <span class="pill bg-rose-100 text-rose-700">Evaluasi Karya</span>
       </div>
       <span class="btn-primary mt-6">Mulai Belajar →</span>
@@ -53,8 +53,8 @@
       <div class="flex justify-center gap-2 mt-4 flex-wrap">
         <span class="pill bg-emerald-100 text-emerald-700">Kenali Fenomena</span>
         <span class="pill bg-amber-100 text-amber-700">Eksplorasi Fenomena</span>
-        <span class="pill bg-violet-100 text-violet-700">Ekspresikan Pengetahuan</span>
-        <span class="pill bg-sky-100 text-sky-700">Kreasikan Karya</span>
+        <span class="pill bg-lime-100 text-lime-800">Ekspresikan Pengetahuan</span>
+        <span class="pill bg-lime-100 text-lime-800">Kreasikan Karya</span>
         <span class="pill bg-rose-100 text-rose-700">Evaluasi Karya</span>
       </div>
       <span class="btn-primary mt-6">Mulai Belajar →</span>

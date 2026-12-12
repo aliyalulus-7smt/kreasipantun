@@ -38,12 +38,12 @@
         <p class="pill bg-amber-200 text-amber-800 mb-3">🎴 Kartu Pola Nomor {{ hasilPola.id }}</p>
         <h2 class="font-display text-2xl font-extrabold text-slate-800 mb-3">{{ hasilPola.nama }}</h2>
         <div class="space-y-2 text-sm font-semibold text-slate-600">
-          <p><span class="text-sky-700 font-bold">Pola sampiran:</span> {{ hasilPola.deskripsi_sampiran }}</p>
+          <p><span class="text-lime-800 font-bold">Pola sampiran:</span> {{ hasilPola.deskripsi_sampiran }}</p>
           <p><span class="text-emerald-700 font-bold">Pola isi:</span> {{ hasilPola.deskripsi_isi }}</p>
         </div>
-        <div class="mt-3 bg-violet-50 border border-violet-200 rounded-2xl p-3">
-          <p class="text-xs font-bold text-violet-600">ATURAN</p>
-          <p class="text-sm font-bold text-violet-800">{{ hasilPola.aturan }}</p>
+        <div class="mt-3 bg-lime-50 border border-lime-200 rounded-2xl p-3">
+          <p class="text-xs font-bold text-lime-700">ATURAN</p>
+          <p class="text-sm font-bold text-lime-900">{{ hasilPola.aturan }}</p>
         </div>
         <div class="mt-4">
           <p class="font-bold text-slate-700 text-sm mb-2">Contoh:</p>

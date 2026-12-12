@@ -46,8 +46,8 @@
       <div class="card p-6 md:p-8 relative overflow-hidden">
         <div class="absolute -top-6 -right-6 text-[90px] opacity-10 select-none">🌸</div>
         <div class="flex flex-wrap gap-2 mb-4">
-          <span v-if="karya.fenomena?.nama" class="pill bg-violet-100 text-violet-700">🔍 {{ karya.fenomena.nama }}</span>
-          <span v-if="karya.pola?.nama" class="pill bg-sky-100 text-sky-700">🎡 {{ karya.pola.nama }}</span>
+          <span v-if="karya.fenomena?.nama" class="pill bg-lime-100 text-lime-800">🔍 {{ karya.fenomena.nama }}</span>
+          <span v-if="karya.pola?.nama" class="pill bg-lime-100 text-lime-800">🎡 {{ karya.pola.nama }}</span>
         </div>
         <div class="space-y-1.5 relative">
           <p v-for="(b, i) in barisPantun" :key="i"
@@ -72,7 +72,7 @@
         <div class="card p-5 flex items-center justify-between">
           <p class="font-display font-bold text-slate-700">🎓 Nilai Guru</p>
           <span v-if="karya.nilai_guru !== null && karya.nilai_guru !== undefined"
-            class="font-display text-3xl font-extrabold text-violet-600">{{ karya.nilai_guru }}<span class="text-base text-slate-400">/100</span></span>
+            class="font-display text-3xl font-extrabold text-lime-700">{{ karya.nilai_guru }}<span class="text-base text-slate-400">/100</span></span>
           <span v-else class="font-bold text-slate-400">Belum dinilai</span>
         </div>
       </div>
@@ -82,7 +82,7 @@
         <p class="font-display font-bold text-slate-700 mb-3">🗺️ Peta Ide Terakhir <span class="text-xs font-bold text-slate-400">({{ formatTanggal(peta.created_at) }})</span></p>
         <div class="space-y-2 text-sm">
           <div class="bg-amber-50 rounded-xl p-3"><p class="text-xs font-bold text-amber-600">FENOMENA INI TENTANG APA?</p><p class="font-semibold text-slate-700 mt-0.5">{{ peta.gagasan || '—' }}</p></div>
-          <div class="bg-sky-50 rounded-xl p-3"><p class="text-xs font-bold text-sky-600">PESAN YANG INGIN DISAMPAIKAN</p><p class="font-semibold text-slate-700 mt-0.5">{{ peta.pesan || '—' }}</p></div>
+          <div class="bg-lime-50 rounded-xl p-3"><p class="text-xs font-bold text-lime-700">PESAN YANG INGIN DISAMPAIKAN</p><p class="font-semibold text-slate-700 mt-0.5">{{ peta.pesan || '—' }}</p></div>
         </div>
       </div>
 
@@ -98,13 +98,13 @@
       </div>
 
       <!-- Penilaian guru -->
-      <div class="card p-5 md:p-6 border-2 border-violet-100">
+      <div class="card p-5 md:p-6 border-2 border-lime-100">
         <p class="font-display font-bold text-lg text-slate-700 mb-1">🎓 Penilaian Guru</p>
         <p class="text-sm font-semibold text-slate-400 mb-4">Beri nilai dan masukan untuk karya ini.</p>
 
-        <div v-if="penilaianTersimpan" class="bg-violet-50 rounded-2xl p-4 mb-4 text-sm">
+        <div v-if="penilaianTersimpan" class="bg-lime-50 rounded-2xl p-4 mb-4 text-sm">
           <div class="flex items-center justify-between flex-wrap gap-2">
-            <p class="font-extrabold text-violet-700 text-lg">Nilai: {{ karya.nilai_guru }}/100</p>
+            <p class="font-extrabold text-lime-800 text-lg">Nilai: {{ karya.nilai_guru }}/100</p>
             <p class="text-xs font-bold text-slate-400">Dinilai {{ formatTanggalWaktu(karya.dinilai_at) }}</p>
           </div>
           <p v-if="karya.komentar_guru" class="font-semibold text-slate-600 mt-2 whitespace-pre-wrap">💬 {{ karya.komentar_guru }}</p>

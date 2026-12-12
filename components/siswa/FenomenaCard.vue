@@ -79,5 +79,5 @@ import { GAYA_FENOMENA, GAYA_DEFAULT, HEX_FENOMENA } from '~/utils/fenomena-ui'
 
 const props = defineProps<{ fenomena: Fenomena; progres: number; terkunci?: boolean; nomor?: number; aktif?: boolean }>()
 const gaya = computed(() => GAYA_FENOMENA[props.fenomena.warna] || GAYA_DEFAULT)
-const hex = computed(() => HEX_FENOMENA[props.fenomena.warna] || '#38BDF8')
+const hex = computed(() => HEX_FENOMENA[props.fenomena.warna] || '#a3e635')
 </script>

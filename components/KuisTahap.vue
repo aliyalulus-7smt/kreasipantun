@@ -5,7 +5,7 @@
      terbuka (model kartu bolak-balik) hanya setelah semua jawaban benar. -->
 <template>
   <div class="space-y-5">
-    <div v-if="data.instruksi" class="card !rounded-2xl p-4 bg-teal-50/70 border !border-teal-100">
+    <div v-if="data.instruksi" class="card !rounded-2xl p-4 bg-lime-50/70 border !border-lime-100">
       <p class="font-semibold text-slate-700 text-sm">{{ data.instruksi }}</p>
     </div>
 
@@ -48,7 +48,7 @@
           </span>
           <!-- Wadah bergambar: gambar + label HTML di bawahnya -->
           <template v-if="data.wadah && data.wadah[k]">
-            <div class="relative rounded-2xl overflow-hidden" :class="kelompokAktif === k ? 'ring-4 ring-sky-400' : 'ring-2 ring-slate-200'">
+            <div class="relative rounded-2xl overflow-hidden" :class="kelompokAktif === k ? 'ring-4 ring-lime-400' : 'ring-2 ring-slate-200'">
               <img :src="data.wadah[k]" :alt="k" class="w-full block" />
             </div>
             <p class="mt-2 text-center font-bold text-sm" :class="kelasLabelWadah(k)">{{ k }}</p>
@@ -89,8 +89,8 @@
       <div class="flex flex-wrap gap-2 justify-center">
         <button v-for="(it, i) in sisa" :key="i" @click="tempatkan(i, $event)"
           :class="it.gambar
-            ? 'card overflow-hidden !p-0 text-left basis-[46%] max-w-[260px] border-2 hover:border-sky-300 transition'
-            : 'pill !px-4 !py-2 bg-white border-2 hover:border-sky-300 transition inline-flex items-center gap-2'">
+            ? 'card overflow-hidden !p-0 text-left basis-[46%] max-w-[260px] border-2 hover:border-lime-300 transition'
+            : 'pill !px-4 !py-2 bg-white border-2 hover:border-lime-300 transition inline-flex items-center gap-2'">
           <template v-if="it.gambar">
             <img :src="it.gambar" class="w-full block" :alt="it.teks" />
             <span class="block p-3 text-sm font-semibold text-slate-700">{{ it.teks }}</span>
@@ -110,7 +110,7 @@
       <!-- Hantu kartu: kartu membesar lalu meluncur ke wadah saat ditempatkan -->
       <div v-if="hantu" class="hantu-terbang" :style="gayaHantu">
         <img v-if="hantu.gambar" :src="hantu.gambar" class="w-full block rounded-xl" alt="" />
-        <span v-else class="block bg-white border-2 border-sky-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 shadow-lg">{{ hantu.teks }}</span>
+        <span v-else class="block bg-white border-2 border-lime-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 shadow-lg">{{ hantu.teks }}</span>
       </div>
     </div>
 
@@ -134,7 +134,7 @@
     </div>
 
     <!-- Aksi periksa (simpan ada di paling bawah, di bawah Kartu Fakta) -->
-    <div v-if="tampilSedihKuis" class="card !rounded-2xl p-4 bg-sky-50/60">
+    <div v-if="tampilSedihKuis" class="card !rounded-2xl p-4 bg-lime-50/60">
       <AnimasiSedih />
       <p class="text-center font-bold text-slate-600 text-sm mt-1">Jawaban yang masih salah belum bisa membawamu lanjut. Ulangi sampai semuanya benar ya.</p>
     </div>
@@ -233,7 +233,7 @@ function tampilHasil(i: number) {
   return diperiksa.value && jawaban.value[i] !== undefined && snapshot.value[i] === jawaban.value[i]
 }
 function kelasDasar(aktif: boolean) {
-  return ['pill !px-5 !py-2 border-2 transition', aktif ? '!bg-teal-100 !border-teal-400' : 'hover:border-teal-300']
+  return ['pill !px-5 !py-2 border-2 transition', aktif ? '!bg-lime-100 !border-lime-500' : 'hover:border-lime-300']
 }
 function kelasPilihanBs(i: number, nilai: boolean) {
   const dipilih = jawaban.value[i] === nilai
@@ -250,7 +250,7 @@ function kelasPilihanKuis(si: number, pi: number) {
     if (dipilih) return [dasar, benarItem(si) ? '!bg-emerald-100 !border-emerald-400' : '!bg-rose-100 !border-rose-400']
     if (kunciItem(si) === pi) return [dasar, '!bg-emerald-50 !border-emerald-300']
   }
-  return [dasar, dipilih ? '!bg-teal-100 !border-teal-400' : 'hover:border-teal-300']
+  return [dasar, dipilih ? '!bg-lime-100 !border-lime-500' : 'hover:border-lime-300']
 }
 
 function jawab(i: number, v: any) {
@@ -303,12 +303,12 @@ function ikonKelompok(k: string) {
 function kelasWadah(k: string) {
   if (['Organik', 'Tidak menyakiti', 'Positif', 'Sesuai'].includes(k)) return '!border-emerald-300 bg-emerald-50/70'
   if (['Menyakiti', 'Negatif', 'Tidak sesuai'].includes(k)) return '!border-rose-300 bg-rose-50/70'
-  return '!border-sky-300 bg-sky-50/70'
+  return '!border-lime-300 bg-lime-50/70'
 }
 function kelasTutup(k: string) {
   if (['Organik', 'Tidak menyakiti', 'Positif', 'Sesuai'].includes(k)) return 'bg-emerald-400 text-white'
   if (['Menyakiti', 'Negatif', 'Tidak sesuai'].includes(k)) return 'bg-rose-400 text-white'
-  return 'bg-sky-400 text-white'
+  return 'bg-lime-400 text-white'
 }
 // Animasi penempatan: kartu membesar lalu meluncur ke wadah, wadah
 // bereaksi (melompat) saat menerima kartu. State ditempatkan langsung

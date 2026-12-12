@@ -5,15 +5,15 @@
     <h1 class="page-title">🌳 Eksplorasi Rima</h1>
     <p class="page-sub">
       Pilih <b>1 akhiran</b> dan <b>minimal 2 kata</b> untuk tiap rima.<br />
-      <span class="text-sky-700">Rima A</span> untuk baris 1 &amp; 3, <span class="text-emerald-700">Rima B</span> untuk baris 2 &amp; 4.
+      <span class="text-lime-800">Rima A</span> untuk baris 1 &amp; 3, <span class="text-emerald-700">Rima B</span> untuk baris 2 &amp; 4.
     </p>
   </div>
 
   <div class="grid lg:grid-cols-2 gap-6 max-w-5xl mx-auto items-start">
     <div v-for="panel in panels" :key="panel.key"
-      class="card p-5" :class="panel.key === 'A' ? '!border-sky-200' : '!border-emerald-200'">
+      class="card p-5" :class="panel.key === 'A' ? '!border-lime-200' : '!border-emerald-200'">
       <div class="flex items-center justify-between mb-1">
-        <p class="font-display text-xl font-extrabold" :class="panel.key === 'A' ? 'text-sky-700' : 'text-emerald-700'">
+        <p class="font-display text-xl font-extrabold" :class="panel.key === 'A' ? 'text-lime-800' : 'text-emerald-700'">
           {{ panel.title }}
         </p>
         <span class="pill text-sm" :class="kataTerpilih(panel.key).length >= 2 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'">
@@ -21,7 +21,7 @@
         </span>
       </div>
       <p class="text-xs font-bold text-slate-400 mb-3">Akhiran terpilih:
-        <span class="pill bg-violet-100 text-violet-700 ml-1">{{ pilihan[panel.key].suffix || '—' }}</span>
+        <span class="pill bg-lime-100 text-lime-800 ml-1">{{ pilihan[panel.key].suffix || '—' }}</span>
       </p>
 
       <!-- Grid akhiran -->
@@ -30,7 +30,7 @@
         <button v-for="s in suffixAktif(panel.key)" :key="s" @click="pilihSuffix(panel.key, s)"
           class="pill !text-sm border-2 transition hover:scale-105"
           :class="pilihan[panel.key].suffix === s
-            ? (panel.key === 'A' ? 'bg-sky-500 text-white border-sky-500 shadow' : 'bg-emerald-500 text-white border-emerald-500 shadow')
+            ? (panel.key === 'A' ? 'bg-lime-600 text-white border-lime-600 shadow' : 'bg-emerald-500 text-white border-emerald-500 shadow')
             : 'bg-slate-50 text-slate-600 border-slate-200'"
           :disabled="sudahDipakaiLain(panel.key, s)">
           {{ s }}

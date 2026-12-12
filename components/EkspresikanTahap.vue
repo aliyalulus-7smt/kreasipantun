@@ -1,7 +1,7 @@
 <!-- Ekspresikan: susun larik / identifikasi sampiran-isi / pasang rima / hitung suku kata / dst. -->
 <template>
   <div class="space-y-5">
-    <div v-if="data.instruksi" class="card !rounded-2xl p-4 bg-violet-50/70 border !border-violet-100">
+    <div v-if="data.instruksi" class="card !rounded-2xl p-4 bg-lime-50/70 border !border-lime-100">
       <p class="font-semibold text-slate-700 text-sm">{{ data.instruksi }}</p>
     </div>
 
@@ -10,13 +10,13 @@
       <p class="text-sm font-bold text-slate-500">Ketuk baris sesuai urutan yang benar:</p>
       <div class="space-y-2">
         <div v-for="(b, i) in urutan" :key="i" class="card !rounded-2xl p-3.5 flex items-center gap-3">
-          <span class="w-7 h-7 rounded-full bg-violet-100 text-violet-700 font-bold text-sm flex items-center justify-center">{{ i + 1 }}</span>
+          <span class="w-7 h-7 rounded-full bg-lime-100 text-lime-800 font-bold text-sm flex items-center justify-center">{{ i + 1 }}</span>
           <p class="font-display font-semibold text-slate-700">{{ b }}</p>
         </div>
       </div>
       <div class="flex flex-wrap gap-2">
         <button v-for="(b, i) in sisaAcak" :key="i" @click="pilih(i)"
-          class="pill !px-4 !py-2 bg-white border-2 hover:border-violet-300 transition text-sm">{{ b }}</button>
+          class="pill !px-4 !py-2 bg-white border-2 hover:border-lime-300 transition text-sm">{{ b }}</button>
       </div>
       <button v-if="urutan.length" class="btn-soft w-full" @click="batalSatu">↩️ Batalkan terakhir</button>
       <p v-if="cekHasil !== null" class="text-center font-bold" :class="cekHasil ? 'text-emerald-600' : 'text-rose-500'">
@@ -87,7 +87,7 @@
       <div v-for="(l, i) in data.larik" :key="i" class="card !rounded-2xl p-4">
         <p class="font-display font-semibold text-slate-700 mb-2">{{ l.teks }}</p>
         <div class="flex items-center gap-2 flex-wrap">
-          <button :disabled="tersimpan" class="pill !px-4 !py-2 bg-white border-2 hover:border-violet-300 transition text-sm font-bold disabled:opacity-50" @click="tepuk(i)">👏 Tepuk</button>
+          <button :disabled="tersimpan" class="pill !px-4 !py-2 bg-white border-2 hover:border-lime-300 transition text-sm font-bold disabled:opacity-50" @click="tepuk(i)">👏 Tepuk</button>
           <span class="bg-conlow rounded-xl px-3 py-2.5 font-semibold text-ink text-center min-w-14">{{ jawaban[i] ?? 0 }}</span>
           <span class="text-sm font-bold text-slate-500">suku kata</span>
           <span v-if="dicek" class="text-sm font-bold" :class="Number(jawaban[i]) === l.kunci ? 'text-emerald-600' : 'text-rose-500'">
@@ -111,7 +111,7 @@
         <div class="space-y-2">
           <button v-for="(p, pi) in s.pilihan" :key="pi" @click="jawab(si, pi)"
             :class="['w-full text-left rounded-xl px-4 py-2.5 border-2 transition text-sm bg-white flex items-center gap-2.5 font-semibold text-slate-700',
-              jawaban[si] === pi ? (pi === s.kunci ? '!bg-emerald-100 !border-emerald-400' : '!bg-rose-100 !border-rose-400') : 'hover:border-violet-300']">
+              jawaban[si] === pi ? (pi === s.kunci ? '!bg-emerald-100 !border-emerald-400' : '!bg-rose-100 !border-rose-400') : 'hover:border-lime-300']">
 <span class="w-6 h-6 rounded-full bg-con text-primary font-display font-bold text-xs flex items-center justify-center shrink-0">{{ ['a', 'b', 'c'][pi] }}</span>
             <span>{{ p }}</span>
           </button>
@@ -121,13 +121,13 @@
 
     <!-- Pasang sampiran-isi -->
     <div v-if="tipe === 'pasang-sampiran-isi'" class="space-y-3">
-      <div class="bg-violet-50 rounded-xl p-4 space-y-1">
+      <div class="bg-lime-50 rounded-xl p-4 space-y-1">
         <p v-for="(b, i) in data.sampiran" :key="i" class="font-display font-semibold text-slate-700">{{ b }}</p>
       </div>
       <div class="space-y-2">
         <button v-for="(p, i) in data.pilihan" :key="i" @click="jawab(0, i)"
           :class="['w-full text-left card !rounded-2xl p-4 border-2 transition',
-            jawaban[0] === i ? (p.benar ? '!border-emerald-400 bg-emerald-50' : '!border-rose-400 bg-rose-50') : 'hover:border-violet-300']">
+            jawaban[0] === i ? (p.benar ? '!border-emerald-400 bg-emerald-50' : '!border-rose-400 bg-rose-50') : 'hover:border-lime-300']">
           <p v-for="(b, j) in p.isi" :key="j" class="font-display font-semibold text-slate-700 text-sm">{{ b }}</p>
         </button>
       </div>
@@ -143,14 +143,14 @@
         <div class="space-y-2">
           <button v-for="(p, pi) in s.pilihan" :key="pi" @click="jawab(si, pi)"
             :class="['w-full text-left rounded-xl px-4 py-2.5 border-2 transition text-sm bg-white flex items-center gap-2.5 font-semibold text-slate-700',
-              jawaban[si] === pi ? (pi === s.kunci ? '!bg-emerald-100 !border-emerald-400' : '!bg-rose-100 !border-rose-400') : 'hover:border-violet-300']">
+              jawaban[si] === pi ? (pi === s.kunci ? '!bg-emerald-100 !border-emerald-400' : '!bg-rose-100 !border-rose-400') : 'hover:border-lime-300']">
             {{ p }}
           </button>
         </div>
       </div>
     </div>
 
-    <div v-if="tampilSedih" class="card !rounded-2xl p-4 bg-sky-50/60">
+    <div v-if="tampilSedih" class="card !rounded-2xl p-4 bg-lime-50/60">
       <AnimasiSedih />
       <p class="text-center font-bold text-slate-600 text-sm mt-1">Jawabanmu belum semuanya benar. Perbaiki yang masih salah sampai benar, baru bisa lanjut ya.</p>
     </div>
@@ -342,13 +342,13 @@ const bisaSimpan = computed(() => {
 // larik terjawab — baru sesudah itu warna benar/salah muncul.
 function klsIdentifikasi(i: number, nilai: string) {
   const dasar = 'pill !px-5 !py-2 border-2 transition text-sm'
-  if (jawaban.value[i] !== nilai) return [dasar, 'hover:border-violet-300']
+  if (jawaban.value[i] !== nilai) return [dasar, 'hover:border-lime-300']
   const semua = (props.data.larik || []).length > 0
     && Object.keys(jawaban.value).length === (props.data.larik || []).length
   if (semua || tersimpan.value) {
     return [dasar, jawaban.value[i] === props.data.larik[i]?.kunci ? '!bg-emerald-100 !border-emerald-400' : '!bg-rose-100 !border-rose-400']
   }
-  return [dasar, nilai === 'sampiran' ? '!bg-sky-100 !border-sky-400' : '!bg-amber-100 !border-amber-400']
+  return [dasar, nilai === 'sampiran' ? '!bg-lime-100 !border-lime-400' : '!bg-amber-100 !border-amber-400']
 }
 function jawab(i: number, v: any) { jawaban.value = { ...jawaban.value, [i]: v } }
 // Hitung suku kata: sekali tepuk = 1 suku kata; hitungan per larik.

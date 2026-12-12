@@ -244,7 +244,7 @@ async function daftar() {
 
 <style scoped>
 .rainbow-teks {
-  background: linear-gradient(90deg, #0EA5E9, #10B981, #F59E0B, #EC4899, #8B5CF6, #0EA5E9);
+  background: linear-gradient(90deg, #65a30d, #10B981, #F59E0B, #EC4899, #8B5CF6, #65a30d);
   background-size: 300% 300%;
   -webkit-background-clip: text;
   background-clip: text;

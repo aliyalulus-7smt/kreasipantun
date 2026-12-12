@@ -40,7 +40,7 @@
       <div class="space-y-2.5">
         <template v-for="i in 4" :key="i">
           <div v-if="!barisDariSoal.has(i - 1)">
-            <label class="text-xs font-bold" :class="i <= 2 ? 'text-sky-600' : 'text-amber-600'">
+            <label class="text-xs font-bold" :class="i <= 2 ? 'text-lime-700' : 'text-amber-600'">
               Baris {{ i }} {{ i <= 2 ? '(sampiran)' : '(isi)' }}
             </label>
             <input v-model="baris[i - 1]" :disabled="tersimpan" @focus="barisFokus = i - 1" class="w-full bg-conlow rounded-xl px-4 py-2.5 font-semibold text-ink placeholder:text-muted placeholder:font-medium focus:bg-white focus:outline-none focus:shadow-md transition disabled:bg-slate-100 disabled:text-slate-500" :placeholder="`Tulis baris ${i}...`" maxlength="120" />

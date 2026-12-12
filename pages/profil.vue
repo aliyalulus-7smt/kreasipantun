@@ -5,7 +5,7 @@
     <section class="kp-card p-5 md:p-6">
       <div class="flex items-center gap-4">
         <span class="relative shrink-0">
-          <span class="block w-16 h-16 md:w-20 md:h-20 rounded-full p-1 bg-gradient-to-tr from-psky-light via-primary to-violet-500 shadow-md">
+          <span class="block w-16 h-16 md:w-20 md:h-20 rounded-full p-1 bg-gradient-to-tr from-psky-light via-primary to-lime-600 shadow-md">
             <span class="w-full h-full rounded-full bg-primary text-white font-display font-extrabold text-3xl flex items-center justify-center">{{ inisial }}</span>
           </span>
           <span class="absolute bottom-0 right-0 w-5 h-5 bg-emerald-500 rounded-full border-2 border-white flex items-center justify-center text-white" aria-hidden="true">

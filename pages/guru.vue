@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-[#FFFBF3] flex">
+  <div class="min-h-screen flex">
     <!-- Sidebar -->
     <aside class="w-64 bg-white text-slate-800 border-r border-slate-200/80 flex-col hidden md:flex shrink-0 min-h-screen sticky top-0 h-screen">
       <div class="p-6 flex items-center gap-3">
@@ -121,11 +121,11 @@
       <div v-if="tab === 'kelas'">
         <div class="flex items-center justify-between mb-6">
           <h1 class="font-display text-2xl font-extrabold text-ink">Kelas</h1>
-          <button @click="tampilBuat = !tampilBuat" class="bg-psky text-white px-4 py-2 rounded-full text-sm font-display font-bold hover:brightness-105 transition shadow-lg shadow-sky-200">+ Buat Kelas</button>
+          <button @click="tampilBuat = !tampilBuat" class="bg-psky text-white px-4 py-2 rounded-full text-sm font-display font-bold hover:brightness-105 transition shadow-lg shadow-lime-200">+ Buat Kelas</button>
         </div>
         <div v-if="tampilBuat" class="bg-white rounded-[20px] p-5 shadow-[0_8px_24px_rgba(31,42,55,0.06)] mb-4 flex gap-2">
           <input v-model="namaKelas" class="flex-1 bg-conlow rounded-xl px-4 py-2.5 text-sm font-semibold placeholder:text-muted placeholder:font-medium focus:bg-white focus:outline-none focus:shadow-md transition" placeholder="Nama kelas, contoh: VII-A" />
-          <button @click="buatKelas" :disabled="!namaKelas.trim() || membuat" class="bg-psky text-white px-5 rounded-full text-sm font-display font-bold hover:brightness-105 disabled:opacity-40 shadow-lg shadow-sky-200">Buat</button>
+          <button @click="buatKelas" :disabled="!namaKelas.trim() || membuat" class="bg-psky text-white px-5 rounded-full text-sm font-display font-bold hover:brightness-105 disabled:opacity-40 shadow-lg shadow-lime-200">Buat</button>
         </div>
         <div class="bg-white rounded-[20px] shadow-[0_8px_24px_rgba(31,42,55,0.06)] overflow-hidden">
           <table class="w-full text-sm">
@@ -305,7 +305,7 @@ const stats = computed(() => {
 const progresFenomena = computed(() => FENOMENA.map(f => {
   const vals = semuaSiswa.value.map(s => new Set((s.progres || []).filter((p: any) => p.phenomenon_id === f.id).map((p: any) => p.stage_id)).size)
   const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length / 5 * 100) : 0
-  return { id: f.id, nama: f.nama, persen: avg, hex: HEX_FENOMENA[f.warna] || '#0EA5E9' }
+  return { id: f.id, nama: f.nama, persen: avg, hex: HEX_FENOMENA[f.warna] || '#65a30d' }
 }))
 
 const distribusi = computed(() => {
@@ -314,7 +314,7 @@ const distribusi = computed(() => {
   return [
     { label: 'Belum mulai', jumlah: hit.kosong, warna: 'bg-slate-300' },
     { label: 'Baru mulai', jumlah: hit.awal, warna: 'bg-amber-400' },
-    { label: 'Sedang berkembang', jumlah: hit.jalan, warna: 'bg-sky-400' },
+    { label: 'Sedang berkembang', jumlah: hit.jalan, warna: 'bg-lime-400' },
     { label: 'Siap pengayaan', jumlah: hit.siap, warna: 'bg-emerald-400' },
   ]
 })
@@ -336,7 +336,7 @@ function rekom(s: any): { k: string; label: string } {
   return { k: 'siap', label: 'Siap pengayaan' }
 }
 function warnaRekom(k: string) {
-  return { kosong: 'bg-slate-100 text-slate-500', awal: 'bg-amber-100 text-amber-700', jalan: 'bg-sky-100 text-sky-700', siap: 'bg-emerald-100 text-emerald-700' }[k]
+  return { kosong: 'bg-slate-100 text-slate-500', awal: 'bg-amber-100 text-amber-700', jalan: 'bg-lime-100 text-lime-800', siap: 'bg-emerald-100 text-emerald-700' }[k]
 }
 
 async function buatKelas() {

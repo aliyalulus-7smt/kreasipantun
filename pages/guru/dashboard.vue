@@ -1,6 +1,6 @@
 <template>
   <div class="mb-8">
-    <span class="pill bg-violet-100 text-violet-700">👩‍🏫 DASHBOARD GURU</span>
+    <span class="pill bg-lime-100 text-lime-800">👩‍🏫 DASHBOARD GURU</span>
     <h1 class="page-title mt-2">Pantau Karya Siswa 📊</h1>
     <p class="page-sub">Lihat semua karya pantun, filter per kelas, dan pantau progres siswa.</p>
   </div>
@@ -34,7 +34,7 @@
       </div>
       <div class="card p-4 md:p-5 text-center col-span-2 lg:col-span-1">
         <div class="text-3xl mb-1">🪞</div>
-        <p class="font-display text-2xl md:text-3xl font-extrabold text-violet-600">{{ stats.refleksi }}</p>
+        <p class="font-display text-2xl md:text-3xl font-extrabold text-lime-700">{{ stats.refleksi }}</p>
         <p class="text-xs font-bold text-slate-400">REFLEKSI</p>
       </div>
     </div>
@@ -117,7 +117,7 @@
                 <span class="inline-flex items-center gap-1.5">
                   <NuxtLink :to="`/guru/karya/${k.id}`" class="btn-soft !px-3 !py-1.5 text-xs whitespace-nowrap">👁️ Lihat</NuxtLink>
                   <span v-if="k.nilai_guru !== null && k.nilai_guru !== undefined" title="Sudah dinilai guru"
-                    class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-violet-100 text-violet-700 text-xs font-extrabold">✓</span>
+                    class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-lime-100 text-lime-800 text-xs font-extrabold">✓</span>
                 </span>
               </td>
             </tr>
@@ -139,7 +139,7 @@
               <p class="text-xs font-bold text-slate-400">{{ formatTanggal(k.created_at) }}</p>
               <p class="text-sm font-extrabold flex items-center gap-1.5">
                 <span v-if="adaSkor" :class="skorClass(k.skor)">Skor {{ k.skor ?? '—' }}</span>
-                <span v-if="k.nilai_guru !== null && k.nilai_guru !== undefined" class="text-violet-600">✓</span>
+                <span v-if="k.nilai_guru !== null && k.nilai_guru !== undefined" class="text-lime-700">✓</span>
                 <span>👁️</span>
               </p>
             </div>
@@ -181,7 +181,7 @@
               <td class="py-2.5 pr-3 font-bold text-slate-700">{{ s.nama_lengkap }}</td>
               <td class="py-2.5 pr-3 font-semibold text-slate-500">{{ s.kelas || '—' }}</td>
               <td class="py-2.5 pr-3 font-semibold text-slate-500">{{ s.no_absen || '—' }}</td>
-              <td class="py-2.5 pr-3"><span class="pill bg-sky-100 text-sky-700">{{ s.jmlKarya }} karya</span></td>
+              <td class="py-2.5 pr-3"><span class="pill bg-lime-100 text-lime-800">{{ s.jmlKarya }} karya</span></td>
               <td class="py-2.5 font-semibold text-slate-500 whitespace-nowrap">{{ s.terakhir ? formatTanggal(s.terakhir) : '—' }}</td>
             </tr>
           </tbody>
@@ -195,7 +195,7 @@
                 <p class="font-extrabold text-slate-700 truncate">{{ s.nama_lengkap }}</p>
                 <p class="text-xs font-bold text-slate-400 mt-0.5">Kelas {{ s.kelas || '—' }} • No. absen {{ s.no_absen || '—' }}</p>
               </div>
-              <span class="pill bg-sky-100 text-sky-700 shrink-0">{{ s.jmlKarya }} karya</span>
+              <span class="pill bg-lime-100 text-lime-800 shrink-0">{{ s.jmlKarya }} karya</span>
             </div>
             <p class="text-xs font-bold text-slate-400 mt-3">Terakhir aktif: {{ s.terakhir ? formatTanggal(s.terakhir) : '—' }}</p>
           </div>
