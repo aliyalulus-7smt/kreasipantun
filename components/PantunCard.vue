@@ -5,7 +5,7 @@
     <div class="space-y-1.5 relative">
       <p v-for="(b, i) in baris" :key="i"
         class="font-display text-lg md:text-xl font-semibold text-slate-700 leading-relaxed"
-        :class="{ 'text-emerald-700': highlightIsi && i >= 2, 'text-sky-700': !highlightIsi && i < 2 }">
+        :class="{ 'text-emerald-700': highlightIsi && i >= 2, 'text-lime-800': !highlightIsi && i < 2 }">
         {{ b }}
       </p>
     </div>

@@ -1,7 +1,7 @@
 <template>
   <div class="mb-6 flex items-center justify-between">
     <NuxtLink to="/limar/explain" class="btn-soft !px-4 !py-2 text-sm">← Menu Explain</NuxtLink>
-    <span class="pill bg-violet-100 text-violet-700">Permainan 6 dari 6</span>
+    <span class="pill bg-lime-100 text-lime-800">Permainan 6 dari 6</span>
   </div>
 
   <div class="text-center mb-6">
@@ -57,7 +57,7 @@
         </div>
       </div>
 
-      <div v-if="hasil" class="card p-5 bg-sky-50/60">
+      <div v-if="hasil" class="card p-5 bg-lime-50/60">
         <p class="font-display font-bold text-slate-700 mb-2">🔑 Kunci Jawaban dan Pembahasan</p>
         <ul class="text-sm font-semibold text-slate-600 space-y-2">
           <li v-for="(p, i) in pernyataan" :key="i">

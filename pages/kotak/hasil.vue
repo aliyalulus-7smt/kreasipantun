@@ -18,10 +18,10 @@
     </div>
 
     <!-- Penilaian guru (bila sudah dinilai) -->
-    <div v-if="penilaian" class="card p-4 mb-4 border-2 border-violet-100">
+    <div v-if="penilaian" class="card p-4 mb-4 border-2 border-lime-100">
       <div class="flex items-center justify-between">
         <p class="font-display font-bold text-slate-700">🎓 Nilai Guru</p>
-        <span class="font-display text-3xl font-extrabold text-violet-600">{{ penilaian.nilai_guru }}<span class="text-base text-slate-400">/100</span></span>
+        <span class="font-display text-3xl font-extrabold text-lime-700">{{ penilaian.nilai_guru }}<span class="text-base text-slate-400">/100</span></span>
       </div>
       <p v-if="penilaian.komentar_guru" class="text-sm font-semibold text-slate-500 mt-2 whitespace-pre-wrap">💬 {{ penilaian.komentar_guru }}</p>
     </div>
@@ -45,7 +45,7 @@
           <div class="bg-white/60 rounded-xl p-3"><p class="font-bold text-slate-400 text-xs">POLA</p><p class="font-bold text-slate-700">{{ karya?.pola }}</p></div>
         </div>
         <div v-if="karya?.rimaA?.suffix" class="grid grid-cols-2 gap-2 mt-2 text-left text-sm">
-          <div class="bg-sky-50 rounded-xl p-3"><p class="font-bold text-sky-500 text-xs">RIMA A (b1&3) {{ karya.rimaA.suffix }}</p><p class="font-bold text-slate-700">{{ karya.rimaA.words.join(', ') }}</p></div>
+          <div class="bg-lime-50 rounded-xl p-3"><p class="font-bold text-lime-600 text-xs">RIMA A (b1&3) {{ karya.rimaA.suffix }}</p><p class="font-bold text-slate-700">{{ karya.rimaA.words.join(', ') }}</p></div>
           <div class="bg-emerald-50 rounded-xl p-3"><p class="font-bold text-emerald-500 text-xs">RIMA B (b2&4) {{ karya.rimaB.suffix }}</p><p class="font-bold text-slate-700">{{ karya.rimaB.words.join(', ') }}</p></div>
         </div>
         <p v-else class="text-xs font-bold text-slate-400 mt-4">Kata rima: {{ karya?.rima?.join(', ') }}</p>

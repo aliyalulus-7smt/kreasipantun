@@ -19,7 +19,7 @@
       </template>
       <p v-else class="p-6 text-center text-slate-500 font-semibold">
         🖼️ {{ data.catatan || 'Lihat gambar pada tautan:' }}<br />
-        <a :href="data.pinUrl || data.gambarUrl" target="_blank" class="text-sky-600 underline break-all">{{ data.pinUrl || data.gambarUrl }}</a>
+        <a :href="data.pinUrl || data.gambarUrl" target="_blank" class="text-lime-700 underline break-all">{{ data.pinUrl || data.gambarUrl }}</a>
       </p>
     </figure>
     <!-- Pilih makanan sehat ke piring (Kenali Hidup Sehat) -->

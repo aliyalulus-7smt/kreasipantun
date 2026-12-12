@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-[#FFFBF3] flex">
+  <div class="min-h-screen flex">
     <!-- Sidebar -->
     <aside class="w-64 bg-white text-slate-800 border-r border-slate-200/80 flex-col hidden md:flex shrink-0 min-h-screen sticky top-0 h-screen">
       <div class="p-6 flex items-center gap-3">
@@ -123,7 +123,7 @@
         <!-- ===== PANTAU KARYA (pindahan dari /guru/dashboard, 3 Des 2026) ===== -->
         <div class="mt-8">
           <div class="mb-6">
-            <span class="pill bg-violet-100 text-violet-700">👩‍🏫 DASHBOARD GURU</span>
+            <span class="pill bg-lime-100 text-lime-800">👩‍🏫 DASHBOARD GURU</span>
             <h2 class="page-title mt-2">Pantau Karya Siswa 📊</h2>
             <p class="page-sub">Lihat semua karya pantun, filter per kelas, dan pantau progres siswa.</p>
           </div>
@@ -142,7 +142,7 @@
             </div>
             <div class="card p-4 md:p-5 text-center">
               <div class="text-3xl mb-1">✅</div>
-              <p class="font-display text-2xl md:text-3xl font-extrabold text-violet-600">{{ statsKarya.dinilai }}</p>
+              <p class="font-display text-2xl md:text-3xl font-extrabold text-lime-700">{{ statsKarya.dinilai }}</p>
               <p class="text-xs font-bold text-slate-400">SUDAH DINILAI</p>
             </div>
             <div class="card p-4 md:p-5 text-center">
@@ -152,7 +152,7 @@
             </div>
             <div class="card p-4 md:p-5 text-center col-span-2 lg:col-span-1">
               <div class="text-3xl mb-1">🪞</div>
-              <p class="font-display text-2xl md:text-3xl font-extrabold text-violet-600">{{ statsKarya.refleksi }}</p>
+              <p class="font-display text-2xl md:text-3xl font-extrabold text-lime-700">{{ statsKarya.refleksi }}</p>
               <p class="text-xs font-bold text-slate-400">REFLEKSI</p>
             </div>
           </div>
@@ -223,13 +223,13 @@
                     <td class="py-2.5 pr-3 font-bold text-slate-700">{{ k.siswa?.nama_lengkap ?? '—' }}</td>
                     <td class="py-2.5 pr-3 font-semibold text-slate-500">{{ k.siswa?.kelas ?? '—' }}</td>
                     <td class="py-2.5 pr-3 font-semibold text-slate-500">{{ fenomenaMap[k.phenomenon_id] ?? '—' }}</td>
-                    <td class="py-2.5 pr-3 font-extrabold" :class="k.nilai_guru !== null && k.nilai_guru !== undefined ? 'text-violet-600' : 'text-slate-400'">{{ k.nilai_guru ?? '—' }}</td>
+                    <td class="py-2.5 pr-3 font-extrabold" :class="k.nilai_guru !== null && k.nilai_guru !== undefined ? 'text-lime-700' : 'text-slate-400'">{{ k.nilai_guru ?? '—' }}</td>
                     <td class="py-2.5 pr-3 font-semibold text-slate-500 whitespace-nowrap">{{ formatTanggal(k.created_at) }}</td>
                     <td class="py-2.5">
                       <span class="inline-flex items-center gap-1.5">
                         <NuxtLink :to="`/guru/karya/${k.id}`" class="btn-soft !px-3 !py-1.5 text-xs whitespace-nowrap">👁️ Lihat</NuxtLink>
                         <span v-if="k.nilai_guru !== null && k.nilai_guru !== undefined" title="Sudah dinilai guru"
-                          class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-violet-100 text-violet-700 text-xs font-extrabold">✓</span>
+                          class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-lime-100 text-lime-800 text-xs font-extrabold">✓</span>
                       </span>
                     </td>
                   </tr>
@@ -250,7 +250,7 @@
                   <div class="flex items-center justify-between mt-3">
                     <p class="text-xs font-bold text-slate-400">{{ formatTanggal(k.created_at) }}</p>
                     <p class="text-sm font-extrabold flex items-center gap-1.5">
-                      <span v-if="k.nilai_guru !== null && k.nilai_guru !== undefined" class="text-violet-600">Nilai {{ k.nilai_guru }} ✓</span>
+                      <span v-if="k.nilai_guru !== null && k.nilai_guru !== undefined" class="text-lime-700">Nilai {{ k.nilai_guru }} ✓</span>
                       <span v-else class="text-slate-400">Belum dinilai</span>
                       <span>👁️</span>
                     </p>
@@ -292,7 +292,7 @@
                   <tr v-for="s in siswaPantau" :key="s.id" class="border-b border-slate-50 last:border-0">
                     <td class="py-2.5 pr-3 font-bold text-slate-700">{{ s.nama_lengkap }}</td>
                     <td class="py-2.5 pr-3 font-semibold text-slate-500">{{ s.kelas || '—' }}</td>
-                    <td class="py-2.5 pr-3"><span class="pill bg-sky-100 text-sky-700">{{ s.jmlKarya }} karya</span></td>
+                    <td class="py-2.5 pr-3"><span class="pill bg-lime-100 text-lime-800">{{ s.jmlKarya }} karya</span></td>
                     <td class="py-2.5 pr-3">
                       <span v-if="(lencanaPerSiswa[s.id] || []).length" class="flex flex-wrap gap-1">
                         <span v-for="fid in lencanaPerSiswa[s.id]" :key="fid" class="pill bg-amber-100 text-amber-700" :title="fenomenaMap[fid] ?? fid">🏅 {{ namaLencana(fid) }}</span>
@@ -312,7 +312,7 @@
                       <p class="font-extrabold text-slate-700 truncate">{{ s.nama_lengkap }}</p>
                       <p class="text-xs font-bold text-slate-400 mt-0.5">Kelas {{ s.kelas || '—' }}</p>
                     </div>
-                    <span class="pill bg-sky-100 text-sky-700 shrink-0">{{ s.jmlKarya }} karya</span>
+                    <span class="pill bg-lime-100 text-lime-800 shrink-0">{{ s.jmlKarya }} karya</span>
                   </div>
                   <p class="text-xs font-bold text-slate-400 mt-3">Terakhir aktif: {{ s.terakhir ? formatTanggal(s.terakhir) : '—' }}</p>
                   <p class="text-xs font-bold text-slate-400 mt-1.5">
@@ -331,11 +331,11 @@
       <div v-if="tab === 'kelas'">
         <div class="flex items-center justify-between mb-6">
           <h1 class="font-display text-2xl font-extrabold text-ink">Kelas</h1>
-          <button @click="tampilBuat = !tampilBuat" class="bg-psky text-white px-4 py-2 rounded-full text-sm font-display font-bold hover:brightness-105 transition shadow-lg shadow-sky-200">+ Buat Kelas</button>
+          <button @click="tampilBuat = !tampilBuat" class="bg-psky text-white px-4 py-2 rounded-full text-sm font-display font-bold hover:brightness-105 transition shadow-lg shadow-lime-200">+ Buat Kelas</button>
         </div>
         <div v-if="tampilBuat" class="bg-white rounded-[20px] p-5 shadow-[0_8px_24px_rgba(31,42,55,0.06)] mb-4 flex gap-2">
           <input v-model="namaKelas" class="flex-1 bg-conlow rounded-xl px-4 py-2.5 text-sm font-semibold placeholder:text-muted placeholder:font-medium focus:bg-white focus:outline-none focus:shadow-md transition" placeholder="Nama kelas, contoh: VII-A" />
-          <button @click="buatKelas" :disabled="!namaKelas.trim() || membuat" class="bg-psky text-white px-5 rounded-full text-sm font-display font-bold hover:brightness-105 disabled:opacity-40 shadow-lg shadow-sky-200">Buat</button>
+          <button @click="buatKelas" :disabled="!namaKelas.trim() || membuat" class="bg-psky text-white px-5 rounded-full text-sm font-display font-bold hover:brightness-105 disabled:opacity-40 shadow-lg shadow-lime-200">Buat</button>
         </div>
         <div class="bg-white rounded-[20px] shadow-[0_8px_24px_rgba(31,42,55,0.06)] overflow-hidden">
           <table class="w-full text-sm">
@@ -573,7 +573,7 @@ const stats = computed(() => {
 const progresFenomena = computed(() => FENOMENA.map(f => {
   const vals = semuaSiswa.value.map(s => new Set((s.progres || []).filter((p: any) => p.phenomenon_id === f.id).map((p: any) => p.stage_id)).size)
   const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length / 5 * 100) : 0
-  return { id: f.id, nama: f.nama, persen: avg, hex: HEX_FENOMENA[f.warna] || '#0EA5E9' }
+  return { id: f.id, nama: f.nama, persen: avg, hex: HEX_FENOMENA[f.warna] || '#65a30d' }
 }))
 
 // ── Pantau Karya (pindahan dari /guru/dashboard) ──
@@ -634,7 +634,7 @@ const distribusi = computed(() => {
   return [
     { label: 'Belum mulai', jumlah: hit.kosong, warna: 'bg-slate-300' },
     { label: 'Baru mulai', jumlah: hit.awal, warna: 'bg-amber-400' },
-    { label: 'Sedang berkembang', jumlah: hit.jalan, warna: 'bg-sky-400' },
+    { label: 'Sedang berkembang', jumlah: hit.jalan, warna: 'bg-lime-400' },
     { label: 'Siap pengayaan', jumlah: hit.siap, warna: 'bg-emerald-400' },
   ]
 })
@@ -656,7 +656,7 @@ function rekom(s: any): { k: string; label: string } {
   return { k: 'siap', label: 'Siap pengayaan' }
 }
 function warnaRekom(k: string) {
-  return { kosong: 'bg-slate-100 text-slate-500', awal: 'bg-amber-100 text-amber-700', jalan: 'bg-sky-100 text-sky-700', siap: 'bg-emerald-100 text-emerald-700' }[k]
+  return { kosong: 'bg-slate-100 text-slate-500', awal: 'bg-amber-100 text-amber-700', jalan: 'bg-lime-100 text-lime-800', siap: 'bg-emerald-100 text-emerald-700' }[k]
 }
 
 async function buatKelas() {

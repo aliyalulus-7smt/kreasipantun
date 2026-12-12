@@ -1,13 +1,13 @@
 <template>
   <div class="min-h-screen flex flex-col">
-    <header class="sticky top-0 z-40 backdrop-blur bg-[#FFFBF3]/85 border-b border-slate-200/70">
+    <header class="sticky top-0 z-40 backdrop-blur bg-[#fff9db]/85 border-b border-slate-200/70">
       <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
         <!-- Kiri: ikon user (dropdown menu) + speaker -->
         <div class="flex items-center gap-2">
           <div class="relative" ref="dropdownRef">
             <button @click="menuBuka = !menuBuka" aria-label="Menu pengguna"
-              class="w-10 h-10 rounded-full flex items-center justify-center text-lg font-display font-extrabold text-white shadow-md shadow-sky-200 transition active:scale-95"
-              :class="guruAuthed ? 'bg-gradient-to-br from-violet-400 to-violet-600' : 'bg-gradient-to-br from-sky-400 to-[#006591]'">
+              class="w-10 h-10 rounded-full flex items-center justify-center text-lg font-display font-extrabold text-white shadow-md shadow-lime-200 transition active:scale-95"
+              :class="guruAuthed ? 'bg-gradient-to-br from-lime-500 to-lime-700' : 'bg-gradient-to-br from-lime-400 to-[#006591]'">
               {{ inisial }}
             </button>
             <!-- Dropdown menu -->
@@ -40,7 +40,7 @@
           <!-- Status koneksi & sinkronisasi -->
           <button @click="sinkronManual" :title="judulStatus"
             class="h-10 px-3 rounded-full flex items-center gap-1.5 text-sm font-display font-extrabold shadow-md transition active:scale-95"
-            :class="sedangSinkron ? 'bg-sky-100 text-sky-700 shadow-sky-200'
+            :class="sedangSinkron ? 'bg-lime-100 text-lime-800 shadow-lime-200'
               : !isOnline ? 'bg-orange-100 text-orange-700 shadow-orange-200'
               : pendingCount > 0 ? 'bg-amber-100 text-amber-700 shadow-amber-200'
               : 'bg-emerald-100 text-emerald-700 shadow-emerald-200'">

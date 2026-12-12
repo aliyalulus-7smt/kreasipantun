@@ -1,6 +1,6 @@
 <template>
   <div v-if="tampilBanner"
-    class="bg-gradient-to-r from-emerald-500 to-teal-500 px-4 py-2.5 shadow-md">
+    class="bg-gradient-to-r from-emerald-500 to-lime-600 px-4 py-2.5 shadow-md">
     <div class="max-w-5xl mx-auto flex items-center gap-3">
       <span class="text-2xl shrink-0">📲</span>
       <div class="flex-1 min-w-0">

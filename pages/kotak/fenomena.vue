@@ -20,7 +20,7 @@
     <p class="font-display font-bold text-lg text-slate-800">{{ dipilih.icon }} {{ dipilih.name }}</p>
     <p class="text-slate-600 font-semibold text-sm mt-2">{{ dipilih.description }}</p>
     <div class="mt-3 bg-white/70 rounded-2xl p-3">
-      <button @click="tampilContoh = !tampilContoh" class="text-sm font-bold text-sky-700 flex items-center gap-1">
+      <button @click="tampilContoh = !tampilContoh" class="text-sm font-bold text-lime-800 flex items-center gap-1">
         💡 Contoh kejadian {{ tampilContoh ? '▾' : '▸' }}
       </button>
       <p v-if="tampilContoh" class="text-sm font-semibold text-slate-600 mt-2 italic">"{{ dipilih.contoh }}"</p>

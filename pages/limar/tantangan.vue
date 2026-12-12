@@ -1,6 +1,6 @@
 <template>
   <div class="mb-6">
-    <span class="pill bg-sky-100 text-sky-700">Tantangan Pantun</span>
+    <span class="pill bg-lime-100 text-lime-800">Tantangan Pantun</span>
   </div>
 
   <div class="text-center mb-6">
@@ -14,7 +14,7 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
       <button v-for="f in fenomena5e" :key="f.id" @click="fenomenaDipilih = f"
         class="rounded-2xl border-2 p-2 text-center transition hover:scale-[1.03]"
-        :class="fenomenaDipilih?.id === f.id ? '!border-sky-400 !ring-4 !ring-sky-100 !bg-sky-50/70' : 'border-slate-100'">
+        :class="fenomenaDipilih?.id === f.id ? '!border-lime-400 !ring-4 !ring-lime-100 !bg-lime-50/70' : 'border-slate-100'">
         <img v-if="f.gambar" :src="f.gambar" :alt="f.nama" loading="lazy"
           class="rounded-xl w-full aspect-[4/3] object-cover mb-1" />
         <div v-else class="text-4xl mb-1 rounded-xl bg-slate-50 py-4">{{ f.icon }}</div>
@@ -53,9 +53,9 @@
       <label class="block text-xs font-bold text-slate-500 mb-1">PESAN</label>
       <textarea v-model="pesan" rows="2" class="input-cute" maxlength="300"
         placeholder="Pesan yang ingin disampaikan..."></textarea>
-      <div class="mt-3 rounded-2xl bg-sky-50 border border-sky-200 p-3">
-        <p class="text-xs font-bold text-sky-600">🎯 TANTANGANMU</p>
-        <p class="text-sm font-bold text-sky-800">{{ tantanganTerpilih.judul }}</p>
+      <div class="mt-3 rounded-2xl bg-lime-50 border border-lime-200 p-3">
+        <p class="text-xs font-bold text-lime-700">🎯 TANTANGANMU</p>
+        <p class="text-sm font-bold text-lime-900">{{ tantanganTerpilih.judul }}</p>
       </div>
     </div>
 
@@ -63,7 +63,7 @@
       <p class="font-display font-bold text-slate-700 mb-3">📝 Pantun Keduamu</p>
       <div class="space-y-3">
         <div>
-          <label class="text-xs font-bold text-sky-600">Sampiran</label>
+          <label class="text-xs font-bold text-lime-700">Sampiran</label>
           <input v-model="baris[0]" class="input-cute !py-2.5" placeholder="Baris 1 (sampiran)..." maxlength="120" />
           <input v-model="baris[1]" class="input-cute !py-2.5 mt-2" placeholder="Baris 2 (sampiran)..." maxlength="120" />
         </div>
@@ -90,15 +90,15 @@
       </p>
       <div v-if="tampilKamus" class="mt-4 grid gap-4">
         <div v-for="panel in rimaPanels" :key="panel.key"
-          class="border-2 rounded-2xl p-4" :class="panel.key === 'A' ? 'border-sky-200 bg-sky-50/50' : 'border-emerald-200 bg-emerald-50/50'">
-          <p class="font-display font-bold mb-1 text-sm" :class="panel.key === 'A' ? 'text-sky-700' : 'text-emerald-700'">
+          class="border-2 rounded-2xl p-4" :class="panel.key === 'A' ? 'border-lime-200 bg-lime-50/50' : 'border-emerald-200 bg-emerald-50/50'">
+          <p class="font-display font-bold mb-1 text-sm" :class="panel.key === 'A' ? 'text-lime-800' : 'text-emerald-700'">
             {{ panel.title }}
           </p>
           <div class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto pr-1 mb-3">
             <button v-for="s in rhymeSuffixes" :key="s" @click="rimaPilihan[panel.key].suffix = s"
               class="pill !text-xs border-2 transition"
               :class="rimaPilihan[panel.key].suffix === s
-                ? (panel.key === 'A' ? 'bg-sky-500 text-white border-sky-500' : 'bg-emerald-500 text-white border-emerald-500')
+                ? (panel.key === 'A' ? 'bg-lime-600 text-white border-lime-600' : 'bg-emerald-500 text-white border-emerald-500')
                 : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'">
               {{ s }}
             </button>
