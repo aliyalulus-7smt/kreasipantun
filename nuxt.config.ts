@@ -20,10 +20,10 @@ export default defineNuxtConfig({
     manifest: {
       name: 'Kreasi Pantun',
       short_name: 'Kreasi Pantun',
-      description: 'Aplikasi belajar membuat pantun: Kotak Kreasi dan Kreasi Pantun 5E.',
+      description: 'Aplikasi interaktif pembelajaran menulis pantun',
       lang: 'id',
-      theme_color: '#10b981',
-      background_color: '#fef3c7',
+      theme_color: '#65a30d',
+      background_color: '#fff9db',
       display: 'standalone',
       scope: '/',
       start_url: '/',
@@ -87,12 +87,17 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'Kreasi Pantun — Belajar Membuat Pantun',
+      title: 'KREASI — Ciptakan Pantunmu dengan BerKREASI',
       htmlAttrs: { lang: 'id' },
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Aplikasi pembelajaran membuat pantun: Kotak Kreasi dan Kreasi Pantun 5E.' }
+        { name: 'description', content: 'Aplikasi interaktif pembelajaran menulis pantun' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:title', content: 'KREASI — Ciptakan Pantunmu dengan BerKREASI' },
+        { property: 'og:description', content: 'Aplikasi interaktif pembelajaran menulis pantun' },
+        { property: 'og:url', content: 'https://mediakreasi.vercel.app' },
+        { property: 'og:image', content: 'https://mediakreasi.vercel.app/icon-512.png' }
       ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
