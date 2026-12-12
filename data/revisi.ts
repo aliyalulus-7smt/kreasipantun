@@ -622,7 +622,6 @@ export const REVISI: RevisiFenomena[] = [
           labelSalah: 'Mitos',
           pernyataan: [
             { teks: 'Olahraga hanya perlu dilakukan ketika ingin menurunkan berat badan.', benar: false, penjelasan: 'Olahraga secara teratur bermanfaat untuk menjaga kebugaran dan kesehatan tubuh.' },
-            { teks: 'Melewatkan sarapan dapat membantu tubuh menjadi lebih sehat dan bugar.', benar: false, penjelasan: 'Sarapan memberi energi untuk beraktivitas dan belajar, jadi melewatkannya justru membuat tubuh lemas.' },
             { teks: 'Tidur yang cukup membantu tubuh memulihkan energi dan menjaga konsentrasi saat belajar.', benar: true, penjelasan: 'Saat tidur, tubuh memulihkan energi dan memperbaiki diri, sehingga kita lebih fokus saat belajar.' },
             { teks: 'Mencuci tangan dengan sabun dan air mengalir dapat membantu mencegah penyebaran kuman penyebab penyakit.', benar: true, penjelasan: 'Sabun dan air mengalir membersihkan kuman di tangan, sehingga penyakit lebih sulit menyebar.' },
             { teks: 'Minum air putih hanya diperlukan ketika kita merasa haus.', benar: false, penjelasan: 'Tubuh membutuhkan air secara teratur sepanjang hari, bukan hanya saat merasa haus.' },
