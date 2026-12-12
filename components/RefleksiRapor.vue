@@ -41,7 +41,7 @@
     </div>
 
     <!-- Rapor -->
-    <div class="card !rounded-2xl p-5 md:p-6 text-center border-2" :class="punyaLencana ? '!border-amber-300 bg-gradient-to-br from-amber-50 to-yellow-50' : '!border-sky-200 bg-sky-50/60'">
+    <div class="card !rounded-2xl p-5 md:p-6 text-center border-2" :class="punyaLencana ? '!border-amber-300 bg-gradient-to-br from-amber-50 to-yellow-50' : '!border-lime-200 bg-lime-50/60'">
       <p class="font-display font-bold text-slate-700 mb-3">📜 Rapor Menulis Pantun</p>
       <template v-if="punyaLencana && lencana">
         <img :src="lencana.gambar" :alt="'Lencana ' + lencana.nama" class="w-36 mx-auto mb-2" />
@@ -52,7 +52,7 @@
       </template>
       <template v-else>
         <p class="font-display font-extrabold text-xl text-slate-800">{{ motivasi.judul }}</p>
-        <p class="font-display font-bold text-sky-700">{{ motivasi.subjudul }}</p>
+        <p class="font-display font-bold text-lime-800">{{ motivasi.subjudul }}</p>
         <p class="text-sm font-semibold text-slate-600 mt-2 leading-relaxed">{{ motivasi.isi }}</p>
       </template>
     </div>

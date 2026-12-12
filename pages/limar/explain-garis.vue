@@ -1,7 +1,7 @@
 <template>
   <div class="mb-6 flex items-center justify-between">
     <NuxtLink to="/limar/explain" class="btn-soft !px-4 !py-2 text-sm">← Menu Explain</NuxtLink>
-    <span class="pill bg-violet-100 text-violet-700">Permainan 3 dari 6</span>
+    <span class="pill bg-lime-100 text-lime-800">Permainan 3 dari 6</span>
   </div>
 
   <div class="text-center mb-6">
@@ -20,7 +20,7 @@
         <div class="flex gap-2">
           <button @click="setJawaban(i, 'sampiran')"
             class="pill !py-2 !px-4 border-2 transition"
-            :class="jawaban[i] === 'sampiran' ? 'bg-sky-500 text-white border-sky-500' : 'bg-white text-sky-700 border-sky-200'">
+            :class="jawaban[i] === 'sampiran' ? 'bg-lime-600 text-white border-lime-600' : 'bg-white text-lime-800 border-lime-200'">
             Sampiran
           </button>
           <button @click="setJawaban(i, 'isi')"
@@ -43,7 +43,7 @@
           {{ hasil.pesan }}
         </p>
       </div>
-      <div class="bg-sky-50 rounded-2xl p-4 mt-3 text-sm font-semibold text-slate-600">
+      <div class="bg-lime-50 rounded-2xl p-4 mt-3 text-sm font-semibold text-slate-600">
         <p class="font-display font-bold text-slate-700 mb-1">🔑 Kunci Jawaban dan Pembahasan</p>
         <p><b>Jawaban:</b> Baris 1 dan 2 = Sampiran; Baris 3 dan 4 = Isi.</p>
         <p class="mt-1"><b>Pembahasan:</b> Sampiran berfungsi menggambarkan suasana, sedangkan isi menyampaikan pesan atau maksud pantun.</p>

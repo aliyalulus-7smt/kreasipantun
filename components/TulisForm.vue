@@ -40,7 +40,7 @@
       <div class="space-y-2.5">
         <template v-for="i in 4" :key="i">
           <div v-if="!soal.has(i - 1)">
-            <label class="text-xs font-bold" :class="i <= 2 ? 'text-sky-600' : 'text-amber-600'">
+            <label class="text-xs font-bold" :class="i <= 2 ? 'text-lime-700' : 'text-amber-600'">
               Baris {{ i }} {{ i <= 2 ? '(sampiran)' : '(isi)' }}
             </label>
             <input :value="modelValue[i - 1]" :disabled="disabled" @focus="barisFokus = i - 1" @input="ubah(i - 1, ($event.target as HTMLInputElement).value)"

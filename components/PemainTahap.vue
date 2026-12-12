@@ -15,7 +15,7 @@
           <p class="text-xs font-bold uppercase tracking-wide text-rose-500">{{ tahap.label5E || aktivitas.nama }}</p>
           <h3 class="text-lg font-extrabold">{{ aktivitas.nama }}</h3>
           <p v-if="aktivitas.instruksi" class="text-sm text-slate-600">{{ aktivitas.instruksi }}</p>
-          <p v-if="tahap.template === 'eksplorasi4'" class="text-xs font-bold text-sky-600">Misi {{ misiIdx + 1 }} dari {{ misiList.length }}</p>
+          <p v-if="tahap.template === 'eksplorasi4'" class="text-xs font-bold text-lime-700">Misi {{ misiIdx + 1 }} dari {{ misiList.length }}</p>
         </div>
         <span v-if="sudahSelesai" class="badge bg-emerald-100 text-emerald-700">✓ Selesai</span>
       </div>
@@ -89,7 +89,7 @@
         <div v-for="(so, i) in aktivitas.data.soal" :key="i" class="card !rounded-2xl p-4 mt-3">
           <p class="text-sm font-bold">{{ i + 1 }}. {{ so.teks }}</p>
           <div class="flex flex-col gap-2 mt-2">
-            <button v-for="(p, j) in so.pilihan" :key="j" class="btn-secondary text-left" :disabled="s.kuisTerbukti[i]" :class="s.kuisJawaban[i] === j ? '!bg-sky-500 !text-white' : ''" @click="s.kuisJawaban[i] = j">{{ String.fromCharCode(65 + j) }}. {{ p }}</button>
+            <button v-for="(p, j) in so.pilihan" :key="j" class="btn-secondary text-left" :disabled="s.kuisTerbukti[i]" :class="s.kuisJawaban[i] === j ? '!bg-lime-600 !text-white' : ''" @click="s.kuisJawaban[i] = j">{{ String.fromCharCode(65 + j) }}. {{ p }}</button>
           </div>
           <p v-if="s.kuisTerbukti[i]" class="text-sm font-bold text-emerald-600 mt-2">✓ Terbukti benar</p>
           <p v-if="s.kuisTerbukti[i] && (so.pembahasan || so.penjelasan)" class="text-xs text-slate-500 mt-1">💡 {{ so.pembahasan || so.penjelasan }}</p>
@@ -114,14 +114,14 @@
       <div v-else-if="aktivitas.template === 'pasangRima'">
         <div class="grid grid-cols-2 gap-3 mt-3">
           <div class="flex flex-col gap-2">
-            <button v-for="(k, i) in kiriPool" :key="'k' + i" class="btn-secondary" :class="s.pasangKiri === k ? '!bg-sky-500 !text-white' : ''" @click="s.pasangKiri = s.pasangKiri === k ? '' : k">{{ k }}</button>
+            <button v-for="(k, i) in kiriPool" :key="'k' + i" class="btn-secondary" :class="s.pasangKiri === k ? '!bg-lime-600 !text-white' : ''" @click="s.pasangKiri = s.pasangKiri === k ? '' : k">{{ k }}</button>
           </div>
           <div class="flex flex-col gap-2">
-            <button v-for="(k, i) in kananPool" :key="'n' + i" class="btn-secondary" :class="s.pasangKanan === k ? '!bg-sky-500 !text-white' : ''" @click="pasangKanan(k)">{{ k }}</button>
+            <button v-for="(k, i) in kananPool" :key="'n' + i" class="btn-secondary" :class="s.pasangKanan === k ? '!bg-lime-600 !text-white' : ''" @click="pasangKanan(k)">{{ k }}</button>
           </div>
         </div>
         <div class="flex flex-wrap gap-2 mt-3">
-          <span v-for="(p, i) in s.pasangPasangan" :key="i" class="chip !bg-violet-100 !text-violet-700">{{ p[0] }} ↔ {{ p[1] }} <button @click="s.pasangPasangan.splice(i, 1)">✕</button></span>
+          <span v-for="(p, i) in s.pasangPasangan" :key="i" class="chip !bg-lime-100 !text-lime-800">{{ p[0] }} ↔ {{ p[1] }} <button @click="s.pasangPasangan.splice(i, 1)">✕</button></span>
         </div>
         <p v-if="s.pasangPesan" class="mt-3 text-sm font-bold" :class="s.pasangPesanOk ? 'text-emerald-600' : 'text-amber-600'">{{ s.pasangPesan }}</p>
         <button class="btn-primary mt-3" :disabled="sudahSelesai || s.pasangTerbukti.length === aktivitas.data.pasangan.length" @click="periksaPasang">Periksa</button>
@@ -131,7 +131,7 @@
       <div v-else-if="aktivitas.template === 'pasangKelompok'">
         <p class="text-sm mt-2">Kata utama: <b class="text-lg">{{ aktivitas.data.utama }}</b> — ketuk semua kata yang berima dengannya.</p>
         <div class="flex flex-wrap gap-2 mt-3">
-          <button v-for="k in kataKelompokAcak" :key="k" class="chip" :class="s.kelDipilih.includes(k) ? '!bg-violet-500 !text-white' : ''" @click="toggleKel(k)">{{ k }}</button>
+          <button v-for="k in kataKelompokAcak" :key="k" class="chip" :class="s.kelDipilih.includes(k) ? '!bg-lime-600 !text-white' : ''" @click="toggleKel(k)">{{ k }}</button>
         </div>
         <p v-if="s.kelPesan" class="mt-3 text-sm font-bold" :class="s.kelPesanOk ? 'text-emerald-600' : 'text-amber-600'">{{ s.kelPesan }}</p>
         <button class="btn-primary mt-3" :disabled="sudahSelesai" @click="periksaKelompok">Periksa</button>
@@ -170,7 +170,7 @@
       <div v-else-if="aktivitas.template === 'perbaikiSuku'">
         <p class="text-sm mt-2">Baris bermasalah: <b>{{ aktivitas.data.baris }}</b> (kata yang diganti: <b>{{ aktivitas.data.kataTarget }}</b>)</p>
         <div class="flex flex-wrap gap-2 mt-3">
-          <button v-for="p in aktivitas.data.pilihan" :key="p" class="chip" :class="s.perbaikiDipilih === p ? '!bg-sky-500 !text-white' : ''" @click="s.perbaikiDipilih = p">{{ p }}</button>
+          <button v-for="p in aktivitas.data.pilihan" :key="p" class="chip" :class="s.perbaikiDipilih === p ? '!bg-lime-600 !text-white' : ''" @click="s.perbaikiDipilih = p">{{ p }}</button>
         </div>
         <p v-if="s.perbaikiHasil" class="mt-3 text-sm font-bold" :class="s.perbaikiHasilOk ? 'text-emerald-600' : 'text-amber-600'">{{ s.perbaikiHasil }}</p>
         <button class="btn-primary mt-3" :disabled="sudahSelesai || !!s.perbaikiTerbukti" @click="periksaPerbaiki">Periksa</button>
@@ -198,7 +198,7 @@
           <span class="text-sm font-bold">Kata kunci:</span>
           <span v-for="k in aktivitas.data.kataKunci" :key="k" class="chip !bg-amber-100 !text-amber-700">{{ k }}</span>
         </div>
-        <p v-if="aktivitas.data.mode === 'tantangan' && s.tulisTantanganDipilih" class="mt-3 text-sm font-bold text-violet-700">🎯 Tantanganmu: {{ aktivitas.data.tantangan[s.tulisTantanganKe] }}</p>
+        <p v-if="aktivitas.data.mode === 'tantangan' && s.tulisTantanganDipilih" class="mt-3 text-sm font-bold text-lime-800">🎯 Tantanganmu: {{ aktivitas.data.tantangan[s.tulisTantanganKe] }}</p>
         <TulisForm :instruksi="aktivitas.instruksi || aktivitas.data.instruksi || 'Tuliskan sebuah pantun.'" :data="aktivitas.data" v-model="s.tulisBaris" :tantangan-ke="s.tulisTantanganKe" :tantangan-dipilih="s.tulisTantanganDipilih" :mode-akhir="modeAkhirTulis" @tantangan="s.tulisTantanganKe = $event; s.tulisTantanganDipilih = true" />
         <button class="btn-primary mt-4" :disabled="sudahSelesai || !tulisValid" @click="simpanTulis">Simpan Karya ✓</button>
       </div>
@@ -214,7 +214,7 @@
             <span class="text-sm font-bold">Kata kunci:</span>
             <span v-for="k in tg.kataKunci" :key="k" class="chip !bg-amber-100 !text-amber-700">{{ k }}</span>
           </div>
-          <p v-if="tg.mode === 'tantangan' && s.tulis2TantanganDipilih[ti]" class="mt-2 text-sm font-bold text-violet-700">🎯 Tantanganmu: {{ tg.tantangan[s.tulis2TantanganKe[ti]] }}</p>
+          <p v-if="tg.mode === 'tantangan' && s.tulis2TantanganDipilih[ti]" class="mt-2 text-sm font-bold text-lime-800">🎯 Tantanganmu: {{ tg.tantangan[s.tulis2TantanganKe[ti]] }}</p>
           <TulisForm :instruksi="tg.instruksi || 'Tuliskan sebuah pantun.'" :data="tg" v-model="s.tulis2Baris[ti]" :tantangan-ke="s.tulis2TantanganKe[ti]" :tantangan-dipilih="s.tulis2TantanganDipilih[ti]" :mode-akhir="modeAkhirTugas(tg)" @tantangan="s.tulis2TantanganKe[ti] = $event; s.tulis2TantanganDipilih[ti] = true" />
         </div>
         <div class="card !rounded-2xl p-4 mt-4">

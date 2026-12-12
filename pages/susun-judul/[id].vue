@@ -24,7 +24,7 @@
     <!-- Kepala editor: status + isi judul terlihat sekilas, aksi utama menonjol -->
     <div class="mb-6 flex flex-wrap items-start justify-between gap-3">
       <div class="min-w-0">
-        <span class="pill bg-sky-100 text-sky-700">✏️ EDITOR JUDUL</span>
+        <span class="pill bg-lime-100 text-lime-800">✏️ EDITOR JUDUL</span>
         <h1 class="page-title mt-2">{{ judul.nama }}</h1>
         <p class="page-sub mt-2">
           <span class="badge mr-2" :class="judul.status === 'terbit' ? 'bg-emerald-100 text-emerald-700' : judul.status === 'arsip' ? 'bg-slate-200 text-slate-600' : 'bg-amber-100 text-amber-700'">{{ judul.status === 'terbit' ? 'Terbit' : judul.status === 'arsip' ? 'Arsip' : 'Draf' }}</span>
@@ -84,7 +84,7 @@
       </div>
       <p class="text-sm text-slate-500 font-semibold mt-1">Pilih satu fenomena untuk mengatur tahap-tahap di dalamnya. Angka di chip = jumlah tahap fenomena itu.</p>
       <div class="flex flex-wrap gap-2 mt-3">
-        <button v-for="(f, i) in judul.fenomena" :key="f.id" class="chip" :class="fenId === f.id ? '!bg-sky-500 !text-white' : f.arsip ? '!bg-slate-200 !text-slate-500 line-through' : ''" @click="fenId = f.id; tahapId = null">
+        <button v-for="(f, i) in judul.fenomena" :key="f.id" class="chip" :class="fenId === f.id ? '!bg-lime-600 !text-white' : f.arsip ? '!bg-slate-200 !text-slate-500 line-through' : ''" @click="fenId = f.id; tahapId = null">
           {{ f.ikon }} {{ f.nama }} · {{ f.tahap.length }} tahap{{ f.arsip ? ' (arsip)' : '' }}
         </button>
       </div>
@@ -117,7 +117,7 @@
         <div class="border-t pt-4">
           <h3 class="font-extrabold">Tahap di fenomena ini ({{ fenomenaAktif.tahap.length }})</h3>
           <div class="flex flex-wrap gap-2 mt-2">
-            <button v-for="t in fenomenaAktif.tahap" :key="t.id" class="chip" :class="tahapId === t.id ? '!bg-violet-500 !text-white' : ''" @click="tahapId = t.id">
+            <button v-for="t in fenomenaAktif.tahap" :key="t.id" class="chip" :class="tahapId === t.id ? '!bg-lime-600 !text-white' : ''" @click="tahapId = t.id">
               {{ t.nama }} · {{ namaTemplate(t.template) }}
             </button>
           </div>
@@ -206,10 +206,10 @@
             <div v-for="g in GRUP_TEMPLATE" :key="g" class="mb-3">
               <p class="text-xs font-bold uppercase tracking-wide text-slate-500">{{ g }}</p>
               <div class="grid md:grid-cols-2 gap-2 mt-1">
-                <button v-for="t in TEMPLATE_GURU.filter(x => x.grup === g)" :key="t.id" class="card !rounded-2xl p-3 text-left hover:border-sky-400" @click="tambahTahap(t.id)">
+                <button v-for="t in TEMPLATE_GURU.filter(x => x.grup === g)" :key="t.id" class="card !rounded-2xl p-3 text-left hover:border-lime-400" @click="tambahTahap(t.id)">
                   <p class="font-bold text-sm">{{ t.nama }}</p>
                   <p class="text-xs text-slate-500">{{ t.desc }}</p>
-                  <p class="text-xs text-sky-600 mt-1">📄 {{ t.layout }}</p>
+                  <p class="text-xs text-lime-700 mt-1">📄 {{ t.layout }}</p>
                 </button>
               </div>
             </div>

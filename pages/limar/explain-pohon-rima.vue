@@ -1,7 +1,7 @@
 <template>
   <div class="mb-6 flex items-center justify-between">
     <NuxtLink to="/limar/explain" class="btn-soft !px-4 !py-2 text-sm">← Menu Explain</NuxtLink>
-    <span class="pill bg-violet-100 text-violet-700">Permainan 5 dari 6</span>
+    <span class="pill bg-lime-100 text-lime-800">Permainan 5 dari 6</span>
   </div>
 
   <div class="text-center mb-6">
@@ -60,7 +60,7 @@
     <div class="flex flex-wrap gap-1.5 mb-4">
       <button v-for="g in referensiRima" :key="g.akhiran" @click="akhiranAktif = g.akhiran"
         class="pill !text-xs border-2 transition"
-        :class="akhiranAktif === g.akhiran ? 'bg-violet-500 text-white border-violet-500' : 'bg-white text-slate-600 border-slate-200 hover:border-violet-300'">
+        :class="akhiranAktif === g.akhiran ? 'bg-lime-600 text-white border-lime-600' : 'bg-white text-slate-600 border-slate-200 hover:border-lime-300'">
         {{ g.akhiran }}
       </button>
     </div>
@@ -69,7 +69,7 @@
         <template v-if="kataKategori(kat).length">
           <p class="text-xs font-bold text-slate-400 mb-1.5">{{ labelKategori[kat] }}</p>
           <div class="flex flex-wrap gap-1.5">
-            <span v-for="w in kataKategori(kat)" :key="w.teks" class="pill bg-violet-50 text-slate-700 border border-violet-100 !text-xs">{{ w.teks }}</span>
+            <span v-for="w in kataKategori(kat)" :key="w.teks" class="pill bg-lime-50 text-slate-700 border border-lime-100 !text-xs">{{ w.teks }}</span>
           </div>
         </template>
       </div>

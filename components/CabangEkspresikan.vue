@@ -6,7 +6,7 @@
      Tanpa penanda (progres lama pra-revisi) → default Ruang Refleksi. -->
 <template>
   <div class="space-y-5">
-    <div class="card !rounded-2xl p-5 text-center" :class="ruang === 'apresiasi' ? 'bg-amber-50/70 border !border-amber-200' : 'bg-sky-50/70 border !border-sky-200'">
+    <div class="card !rounded-2xl p-5 text-center" :class="ruang === 'apresiasi' ? 'bg-amber-50/70 border !border-amber-200' : 'bg-lime-50/70 border !border-lime-200'">
       <img v-if="ruang === 'apresiasi' && lencana" :src="lencana.gambar" :alt="'Lencana ' + lencana.nama" class="w-14 mx-auto mb-2" />
       <p v-else class="text-3xl mb-2">🪞</p>
       <p class="font-display font-extrabold text-lg text-slate-800">

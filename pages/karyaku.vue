@@ -46,16 +46,16 @@
               <span class="pill" :class="k.app === 'kotak' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'">
                 {{ k.app === 'kotak' ? '📦 Kotak Kreasi' : '🌟 5E' }}
               </span>
-              <span v-if="adaSkor && k.skor !== null && k.skor !== undefined" class="pill bg-sky-100 text-sky-700">⭐ Skor {{ k.skor }}</span>
-              <span v-if="adaPenilaian && k.nilai_guru !== null && k.nilai_guru !== undefined" class="pill bg-violet-100 text-violet-700">🎓 Nilai Guru: {{ k.nilai_guru }}</span>
-              <span v-if="namaFenomena(k.fenomena_id)" class="pill bg-violet-100 text-violet-700">{{ namaFenomena(k.fenomena_id) }}</span>
+              <span v-if="adaSkor && k.skor !== null && k.skor !== undefined" class="pill bg-lime-100 text-lime-800">⭐ Skor {{ k.skor }}</span>
+              <span v-if="adaPenilaian && k.nilai_guru !== null && k.nilai_guru !== undefined" class="pill bg-lime-100 text-lime-800">🎓 Nilai Guru: {{ k.nilai_guru }}</span>
+              <span v-if="namaFenomena(k.fenomena_id)" class="pill bg-lime-100 text-lime-800">{{ namaFenomena(k.fenomena_id) }}</span>
               <span class="pill bg-slate-100 text-slate-500">{{ formatTanggal(k.created_at) }}</span>
               <span v-if="k.menunggu" class="pill bg-orange-100 text-orange-700">⏳ Menunggu sinkron</span>
             </div>
           </template>
         </PantunCard>
-        <div v-if="adaPenilaian && k.komentar_guru" class="card -mt-3 p-4 bg-violet-50/60 border-violet-100">
-          <p class="text-xs font-extrabold text-violet-600 mb-1">💬 KOMENTAR GURU</p>
+        <div v-if="adaPenilaian && k.komentar_guru" class="card -mt-3 p-4 bg-lime-50/60 border-lime-100">
+          <p class="text-xs font-extrabold text-lime-700 mb-1">💬 KOMENTAR GURU</p>
           <p class="text-sm font-semibold text-slate-600 whitespace-pre-wrap">{{ k.komentar_guru }}</p>
         </div>
       </template>

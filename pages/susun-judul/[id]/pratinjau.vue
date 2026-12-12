@@ -8,7 +8,7 @@
 
   <div v-else>
     <div class="mb-6">
-      <span class="pill bg-violet-100 text-violet-700">👀 COBA SEBAGAI SISWA — PRATINJAU</span>
+      <span class="pill bg-lime-100 text-lime-800">👀 COBA SEBAGAI SISWA — PRATINJAU</span>
       <h1 class="page-title mt-2">{{ judul.cover || '📘' }} {{ judul.nama }}</h1>
       <p class="page-sub">{{ judul.deskripsi || '—' }}</p>
       <p class="text-xs text-slate-500 mt-1">Status judul: <b>{{ judul.status }}</b> · mode: {{ judul.mode === 'wajib' ? 'wajib urut (kunci terkunci)' : 'bebas' }} · pratinjau bisa dibuka meski masih draf; progres pratinjau tersimpan di browser ini saja.</p>
@@ -42,7 +42,7 @@
         <h3 class="font-extrabold">{{ fenomena.ikon }} {{ fenomena.nama }}</h3>
         <p class="text-sm text-slate-500">{{ fenomena.deskripsi }}</p>
         <div class="flex flex-col gap-2 mt-3">
-          <button v-for="(t, ti) in fenomena.tahap" :key="t.id" class="btn-secondary text-left" :class="tahapIdx === ti ? '!bg-violet-500 !text-white' : ''" :disabled="tahapTerkunci(judul, fenIdx, ti)" @click="tahapIdx = ti">
+          <button v-for="(t, ti) in fenomena.tahap" :key="t.id" class="btn-secondary text-left" :class="tahapIdx === ti ? '!bg-lime-600 !text-white' : ''" :disabled="tahapTerkunci(judul, fenIdx, ti)" @click="tahapIdx = ti">
             {{ tahapTerkunci(judul, fenIdx, ti) ? '🔒 ' : '' }}{{ t.nama }}{{ prog.selesai[`${fenomena.id}:${t.id}`] ? ' ✓' : '' }}
             <span class="block text-xs opacity-70">{{ t.label5E || namaTemplate(t.template) }}</span>
           </button>

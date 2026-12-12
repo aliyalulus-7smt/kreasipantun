@@ -6,7 +6,7 @@
      cekPantunBenar (+ baris akhir pertanyaan untuk F7) dan checklist penuh. -->
 <template>
   <div class="space-y-5">
-    <div class="card !rounded-2xl p-4 bg-sky-50/70 border !border-sky-100">
+    <div class="card !rounded-2xl p-4 bg-lime-50/70 border !border-lime-100">
       <p class="font-display font-bold text-slate-700 text-sm">💡 {{ TIPS_ASAH.judul }}: {{ TIPS_ASAH.isi }}</p>
       <p class="text-sm font-semibold text-slate-500 mt-1">{{ TIPS_ASAH.penjelasan }}</p>
     </div>
@@ -20,7 +20,7 @@
 
     <div>
       <p class="font-display font-bold text-slate-700 mb-3">📝 Tugas 2 — Tulis Pantun dari Kenali</p>
-      <div v-if="kenaliJawaban" class="card !rounded-2xl p-4 bg-violet-50/70 border !border-violet-100 mb-5">
+      <div v-if="kenaliJawaban" class="card !rounded-2xl p-4 bg-lime-50/70 border !border-lime-100 mb-5">
         <p class="font-display font-bold text-slate-700 text-sm mb-2">Ingat tahap Kenali — pertanyaan & jawabanmu:</p>
         <ol v-if="kenaliPertanyaan.length" class="list-decimal ml-4 mb-2 space-y-1">
           <li v-for="(t, i) in kenaliPertanyaan" :key="i" class="text-sm font-semibold text-slate-500 leading-relaxed">{{ t }}</li>

@@ -1,7 +1,7 @@
 <template>
   <div class="mb-6 flex items-center justify-between">
     <NuxtLink to="/limar/explain" class="btn-soft !px-4 !py-2 text-sm">← Menu Explain</NuxtLink>
-    <span class="pill bg-violet-100 text-violet-700">Permainan 4 dari 6</span>
+    <span class="pill bg-lime-100 text-lime-800">Permainan 4 dari 6</span>
   </div>
 
   <div class="text-center mb-6">
@@ -17,7 +17,7 @@
           <button @click="blankAktif = i"
             class="inline-block min-w-[110px] rounded-xl px-3 py-0.5 font-extrabold border-b-4 transition"
             :class="[
-              blankAktif === i ? 'border-violet-400 bg-violet-100' : 'border-amber-300 bg-white',
+              blankAktif === i ? 'border-lime-500 bg-lime-100' : 'border-amber-300 bg-white',
               hasil && jawaban[i] ? (jawaban[i] === b.kunci ? '!border-emerald-400 !bg-emerald-100' : '!border-rose-400 !bg-rose-100') : ''
             ]">
             {{ jawaban[i] || '______' }}
@@ -45,14 +45,14 @@
           <button v-for="k in pilihan" :key="k" @click="pilihKata(k)"
             class="pill !text-base !px-5 !py-2.5 border-2 transition hover:scale-105"
             :class="jawaban.includes(k)
-              ? 'bg-violet-500 text-white border-violet-500'
-              : 'bg-white text-slate-700 border-violet-200'">
+              ? 'bg-lime-600 text-white border-lime-600'
+              : 'bg-white text-slate-700 border-lime-200'">
             {{ k }}
           </button>
         </div>
-        <p class="text-xs font-bold text-slate-400 mt-3">Bagian rumpang aktif: <b class="text-violet-600">baris {{ blankAktif + 1 }}</b></p>
+        <p class="text-xs font-bold text-slate-400 mt-3">Bagian rumpang aktif: <b class="text-lime-700">baris {{ blankAktif + 1 }}</b></p>
       </div>
-      <div v-if="hasil" class="card p-5 bg-sky-50/60">
+      <div v-if="hasil" class="card p-5 bg-lime-50/60">
         <p class="font-display font-bold text-slate-700 mb-1">🔑 Kunci Jawaban dan Pembahasan</p>
         <p class="text-sm font-semibold text-slate-600"><b>Jawaban:</b> 1. angsa, 2. pakaian, 3. bangsa, 4. zaman.</p>
         <p class="text-sm font-semibold text-slate-600 mt-1"><b>Pembahasan:</b> Kata yang tepat harus sesuai makna dan memperhatikan rima (angsa–bangsa, pakaian–zaman).</p>

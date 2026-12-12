@@ -1,7 +1,7 @@
 <template>
   <!-- Judul halaman -->
   <div class="mb-6">
-    <span class="pill bg-sky-100 text-sky-700">👩‍🏫 SUSUN JUDUL</span>
+    <span class="pill bg-lime-100 text-lime-800">👩‍🏫 SUSUN JUDUL</span>
     <h1 class="page-title mt-2">Judul Pembelajaran 📘</h1>
     <p class="page-sub">Buat judul pembelajaran sendiri, isi kontennya, pratinjau sebagai siswa, lalu terbitkan ke kelasmu. Judul yang kamu buat tersimpan di akunmu dan bisa dibuka dari perangkat mana saja.</p>
   </div>
@@ -11,7 +11,7 @@
   <!-- Alur terpandu: 5 langkah menyusun judul -->
   <ol class="card !rounded-3xl p-4 mb-6 flex flex-wrap items-center gap-x-2 gap-y-2">
     <li v-for="(s, i) in LANGKAH" :key="s" class="flex items-center gap-2">
-      <span class="w-7 h-7 rounded-full bg-sky-100 text-sky-700 text-sm font-extrabold flex items-center justify-center shrink-0">{{ i + 1 }}</span>
+      <span class="w-7 h-7 rounded-full bg-lime-100 text-lime-800 text-sm font-extrabold flex items-center justify-center shrink-0">{{ i + 1 }}</span>
       <span class="text-sm font-bold text-slate-700">{{ s }}</span>
       <span v-if="i < LANGKAH.length - 1" class="text-slate-300 font-bold hidden sm:inline" aria-hidden="true">→</span>
     </li>

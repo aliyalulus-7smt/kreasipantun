@@ -153,7 +153,7 @@ definePageMeta({ layout: 'siswa', middleware: 'auth-bff' })
 const route = useRoute()
 const fenomena = computed(() => cariFenomena(String(route.params.id)))
 const gaya = computed(() => (fenomena.value ? GAYA_FENOMENA[fenomena.value.warna] || GAYA_DEFAULT : GAYA_DEFAULT))
-const hex = computed(() => (fenomena.value ? HEX_FENOMENA[fenomena.value.warna] || '#38BDF8' : '#38BDF8'))
+const hex = computed(() => (fenomena.value ? HEX_FENOMENA[fenomena.value.warna] || '#a3e635' : '#a3e635'))
 
 const { selesai, muat, fenomenaTerbuka, tahapTerbuka } = useProgresSiswa()
 const sudah = (tahap: string) => !!selesai.value[`${route.params.id}:${tahap}`]

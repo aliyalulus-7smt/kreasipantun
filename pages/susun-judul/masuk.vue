@@ -15,7 +15,7 @@
           <span class="material-symbols-outlined text-[14px]">check</span>
         </span>
       </div>
-      <span class="pill bg-sky-100 text-sky-700">👩‍🏫 RUANG GURU</span>
+      <span class="pill bg-lime-100 text-lime-800">👩‍🏫 RUANG GURU</span>
       <h1 class="font-display text-3xl font-extrabold text-slate-800 mt-2">
         Susun <span class="text-primary">Judul</span>
       </h1>
@@ -27,15 +27,15 @@
       <!-- Apa yang bisa dilakukan di sini -->
       <ul class="text-left mt-5 space-y-2">
         <li class="flex items-start gap-2 text-sm font-semibold text-slate-600">
-          <span class="material-symbols-outlined text-[18px] text-sky-600 shrink-0" aria-hidden="true">edit_note</span>
+          <span class="material-symbols-outlined text-[18px] text-lime-700 shrink-0" aria-hidden="true">edit_note</span>
           Susun judul, fenomena, dan tahap sesuai kebutuhan kelasmu.
         </li>
         <li class="flex items-start gap-2 text-sm font-semibold text-slate-600">
-          <span class="material-symbols-outlined text-[18px] text-sky-600 shrink-0" aria-hidden="true">visibility</span>
+          <span class="material-symbols-outlined text-[18px] text-lime-700 shrink-0" aria-hidden="true">visibility</span>
           Coba dulu sebagai siswa sebelum diterbitkan.
         </li>
         <li class="flex items-start gap-2 text-sm font-semibold text-slate-600">
-          <span class="material-symbols-outlined text-[18px] text-sky-600 shrink-0" aria-hidden="true">save</span>
+          <span class="material-symbols-outlined text-[18px] text-lime-700 shrink-0" aria-hidden="true">save</span>
           Judulmu tersimpan di akunmu dan bisa dibuka dari perangkat mana saja.
         </li>
       </ul>

@@ -39,7 +39,7 @@
         <p class="font-bold text-slate-800">Menjaga kebersihan lingkungan sekolah.</p>
       </div>
       <div class="card p-5 border-l-8 !border-l-violet-400">
-        <p class="pill bg-violet-100 text-violet-700 mb-2">📜 Pesan</p>
+        <p class="pill bg-lime-100 text-lime-800 mb-2">📜 Pesan</p>
         <p class="font-semibold text-slate-600 text-sm">Jagalah kebersihan lingkungan sekolah agar dapat belajar dengan nyaman.</p>
       </div>
     </div>
