@@ -83,5 +83,11 @@ export default defineEventHandler(async (event) => {
     anotasiGuru = probeAnotasi.data.anotasi_guru
   }
   karya.anotasi_guru = anotasiGuru
+  // Skor otomatis validator (ditulis siswa saat mengumpulkan karya):
+  // bila kolom belum ada, kartu Skor Otomatis tampil "—".
+  const probeSkorOtomatis = await db.from('works').select('skor').eq('id', id).maybeSingle()
+  if (!probeSkorOtomatis.error && typeof probeSkorOtomatis.data?.skor === 'number') {
+    karya.skor = probeSkorOtomatis.data.skor
+  }
   return { data: { karya, fiturPenilaian } }
 })
